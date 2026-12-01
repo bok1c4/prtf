@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: "arena",
-    title: "Arena: browser game on a hand-written ECS engine",
+    title: "Arena: browser game on a custom-built ECS engine",
     problem:
       "A top-down arena shooter in one HTML file, on a small entity-component-system engine written in functional-style JavaScript with no libraries.",
     stack: ["JavaScript", "HTML", "CSS", "Canvas 2D"],
