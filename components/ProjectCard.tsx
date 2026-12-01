@@ -1,9 +1,8 @@
-import Image from "next/image";
 import SmartLink from "@/components/ui/SmartLink";
 import Tag from "@/components/ui/Tag";
 import type { Project } from "@/types";
 
-/** One row of an `ls -la work/` listing: problem, highlights, stack, repo, demo, screenshot. */
+/** One row of an `ls -la work/` listing: problem, highlights, stack, repo, demo. */
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <li
@@ -55,16 +54,6 @@ export default function ProjectCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        {project.image && (
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
-            sizes="(min-width: 768px) 28rem, 100vw"
-            className="mt-3 h-auto w-full max-w-md border border-line"
-          />
-        )}
       </div>
     </li>
   );

@@ -4,8 +4,8 @@
 
 The first of the owner's finished course projects; all text comes from the project's brief (`PORTFOLIO.md` in the owner's project folder, measured at commit 445ef22 of `bok1c4/fp-arena`), recorded in `CONTENT_REVIEW.md`.
 
-- **Projects**: Arena (browser game on a hand-written ECS engine in functional-style JavaScript) is added after Insightify, with links to the public repository and the live demo on GitHub Pages, and a screenshot (`public/projects/arena/neon.jpg`, copied from the project's `snimci/` folder).
-- **`Project` type**: three optional fields. `demo` (a "live demo ↗" link on the card and a `demo:` line in the shell's `open <slug>`), `image` (a screenshot under the card's stack tags), and `siteOnly` (the project is left off `/resume`).
+- **Projects**: Arena (browser game on a hand-written ECS engine in functional-style JavaScript) is added after Insightify, with links to the public repository and the live demo on GitHub Pages. No screenshot, on the owner's request.
+- **`Project` type**: two optional fields. `demo` (a "live demo ↗" link on the card and a `demo:` line in the shell's `open <slug>`) and `siteOnly` (the project is left off `/resume`).
 - **CV unchanged**: Arena is `siteOnly`, so `/resume` and the CV PDF are the same as before and the PDF is not regenerated.
 - Left out pending the owner's decision: the course context and how the project was made.
 

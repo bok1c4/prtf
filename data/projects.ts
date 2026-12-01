@@ -62,12 +62,6 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/bok1c4/fp-arena",
     demo: "https://bok1c4.github.io/fp-arena/",
-    image: {
-      src: "/projects/arena/neon.jpg",
-      alt: "Arena in its Neon theme with the autopilot on: the player, an enemy, and projectiles on a grid, with score, wave, health, seed, and speed in the HUD.",
-      width: 800,
-      height: 655,
-    },
     siteOnly: true,
   },
 ];
