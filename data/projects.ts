@@ -1,7 +1,8 @@
 import type { Project } from "@/types";
 
-/** In CV order. Problem statements come from each repository's README
- *  or from the owner's description; highlights are the CV's. */
+/** In CV order, then site-only projects (`siteOnly`, left off `/resume`).
+ *  Problem statements come from each repository's README, the owner's
+ *  description, or the project's brief; highlights are the CV's or the brief's. */
 export const projects: Project[] = [
   {
     slug: "rust-store",
@@ -47,6 +48,21 @@ export const projects: Project[] = [
       "Go (chi) service scrapes a submitted site with chromedp and passes the content to OpenAI's GPT-4o (first direct API calls, later the Assistants API) for an analysis of design, content, and UX; Next.js frontend.",
     ],
     repo: "https://github.com/bok1c4/website-scraper",
+  },
+  {
+    slug: "arena",
+    title: "Arena: browser game on a custom-built ECS engine",
+    problem:
+      "A top-down arena shooter in one HTML file, on a small entity-component-system engine written in functional-style JavaScript with no libraries.",
+    stack: ["JavaScript", "HTML", "CSS", "Canvas 2D"],
+    highlights: [
+      "The whole game state is one immutable value and every system is a pure function; each frame produces a new world, so time rewind is a list of past worlds.",
+      "Randomness comes from a seed stored in the world, so the same seed replays the same game; an autopilot produces the same command object as the keyboard.",
+      "70 browser tests cover the pure logic, including determinism and rewind-then-replay.",
+    ],
+    repo: "https://github.com/bok1c4/fp-arena",
+    demo: "https://bok1c4.github.io/fp-arena/",
+    siteOnly: true,
   },
 ];
 

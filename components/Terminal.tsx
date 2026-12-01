@@ -189,6 +189,7 @@ function projectDetail(slug: string): string[] | null {
     ...project.highlights.map((item) => `  - ${item}`),
     "",
     `stack: ${project.stack.join(", ")}`,
+    ...(project.demo ? [`demo:  ${project.demo}`] : []),
     project.repo ? `repo:  ${project.repo}` : `repo:  ${project.note ?? "none"}`,
   ];
 }

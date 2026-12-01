@@ -2,7 +2,7 @@ import SmartLink from "@/components/ui/SmartLink";
 import Tag from "@/components/ui/Tag";
 import type { Project } from "@/types";
 
-/** One row of an `ls -la work/` listing: problem, highlights, stack, repo. */
+/** One row of an `ls -la work/` listing: problem, highlights, stack, repo, demo. */
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <li
@@ -17,6 +17,13 @@ export default function ProjectCard({ project }: { project: Project }) {
           </SmartLink>
         ) : (
           project.note && <p>{project.note}</p>
+        )}
+        {project.demo && (
+          <p>
+            <SmartLink href={project.demo} external className="link-inline">
+              live demo ↗
+            </SmartLink>
+          </p>
         )}
       </div>
       <div className="min-w-0">

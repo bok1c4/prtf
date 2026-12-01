@@ -81,6 +81,10 @@ export interface Project {
   /** Two or three technical highlights. */
   highlights: string[];
   repo?: string;
+  /** Live demo URL. */
+  demo?: string;
+  /** Shown on the site only; left off `/resume` and the CV PDF. */
+  siteOnly?: boolean;
   note?: string;
 }
 

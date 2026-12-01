@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01: Arena project
+
+The first of the owner's finished course projects; all text comes from the project's brief (`PORTFOLIO.md` in the owner's project folder, measured at commit 445ef22 of `bok1c4/fp-arena`), recorded in `CONTENT_REVIEW.md`.
+
+- **Projects**: Arena (browser game on a custom-built ECS engine in functional-style JavaScript) is added after Insightify, with links to the public repository and the live demo on GitHub Pages. No screenshot, on the owner's request.
+- **`Project` type**: two optional fields. `demo` (a "live demo ↗" link on the card and a `demo:` line in the shell's `open <slug>`) and `siteOnly` (the project is left off `/resume`).
+- **CV unchanged**: Arena is `siteOnly`, so `/resume` and the CV PDF are the same as before and the PDF is not regenerated.
+- Left out pending the owner's decision: the course context and how the project was made.
+
 ## 2026-11-21: software engineer, not a client's developer
 
 The owner asked for the summary to stop introducing them as a Fairphone/Odoo developer and to use "engineer"; sources are in `CONTENT_REVIEW.md`.

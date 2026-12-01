@@ -106,7 +106,7 @@ export default function ResumePage() {
 
         <section aria-labelledby="resume-projects">
           <h2 id="resume-projects">Projects</h2>
-          {projects.map((project) => (
+          {projects.filter((project) => !project.siteOnly).map((project) => (
             <article key={project.slug} className="mt-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3>{project.title}</h3>
