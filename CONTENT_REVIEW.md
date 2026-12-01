@@ -31,7 +31,8 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 - Insightify (2024, owner's statement plus code): the app repository `bok1c4/Insightify` is private (Next.js 14, `openai` SDK), so the site links the public Go service `bok1c4/website-scraper` (chi router, chromedp in `go.mod`, Redis and WebSockets in `internal/analyze/scraper/`, an OpenAI client in `internal/analyze/openai/`). The problem statement draws on the Insightify README (analysis of design, content, and user experience).
 - Systems & networking in C/C++ (`HTTP-Proxy`, plus `micro-http-server` and `Password-Manager`; removed from the site on 2026-11-07 to keep the CV on one page): the CV's highlights; the proxy README marks its encryption phase as in progress.
 - RPG campaign manager (`rpg-campaign-manager`, removed from the site on 2026-11-07 to keep the CV on one page): Internet Software Architecture coursework; Java 21, Spring Boot 3, JWT access and refresh tokens, role-based authorization, React SPA.
-- None of the linked repositories contains a screenshot or an architecture diagram, so the project cards have no images.
+- Arena (`fp-arena`, public, with a live demo at `bok1c4.github.io/fp-arena`; added 2026-12-01): every statement on the card comes from the project's brief (`PORTFOLIO.md`, written and verified in the owner's project workspace, measured at commit 445ef22 on 2026-12-01): one HTML file with no libraries; an entity-component-system engine in functional-style JavaScript; the game state is one immutable value, systems are pure functions, each frame produces a new world, and time rewind is a list of past worlds; seeded randomness replays a game; the autopilot produces the same command object as the keyboard; 70 browser tests covering the pure logic, including determinism and rewind-then-replay. The 70 tests are the only figure used. The screenshot is the brief's `snimci/neon.jpg`. Site only: not on `/resume` or the CV PDF.
+- Apart from Arena, none of the linked repositories contains a screenshot or an architecture diagram, so the other project cards have no images.
 
 ## Deliberately not on the site
 
@@ -46,3 +47,4 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 1. Should the "How I work with AI" section stay? It is not on the CV.
 2. Employer names for the 2022 and 2023 internships, if they should appear.
 3. The `/resume` page mirrors the CV content in HTML; the download button serves the CV PDF itself. If the PDF changes, update `data/` to match, or drop `/resume`.
+4. Arena: should the card say it is an exam project for the Functional Programming course, and that the implementation was written by AI agents under the owner's design and review? Both are in the brief and both are off the site until the owner decides. Should Arena also go on the CV?

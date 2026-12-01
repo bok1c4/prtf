@@ -81,6 +81,12 @@ export interface Project {
   /** Two or three technical highlights. */
   highlights: string[];
   repo?: string;
+  /** Live demo URL. */
+  demo?: string;
+  /** Screenshot under `public/`, shown on the project card. */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** Shown on the site only; left off `/resume` and the CV PDF. */
+  siteOnly?: boolean;
   note?: string;
 }
 
