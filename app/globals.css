@@ -375,7 +375,9 @@
     --muted: #55555c;
     --gb-yellow: #7a4f00;
     --gb-aqua: #1f5f45;
-    font-family: ui-sans-serif, system-ui, Arial, sans-serif;
+    /* A bundled font (set in app/resume/page.tsx), not a system one: the
+       line breaks, and so the page count, must not depend on the OS. */
+    font-family: var(--font-cv), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     font-size: 8.6pt;
     line-height: 1.25;
     background: #ffffff;

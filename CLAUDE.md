@@ -11,7 +11,7 @@ A personal portfolio site. All content is hardcoded in `data/`; the CV in `publi
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** via `@import "tailwindcss"` in `app/globals.css` (no `tailwind.config`, no shadcn/ui)
 - **Bun** for local development; **npm + Node LTS** inside Docker
-- `next/font/google` (JetBrains Mono only), `next/og` for the Open Graph image and favicon, `@vercel/analytics`
+- `next/font/google` (JetBrains Mono for the site, Carlito for the printed CV only), `next/og` for the Open Graph image and favicon, `@vercel/analytics`
 
 ## Commands
 
@@ -73,7 +73,13 @@ Work lands on `chore/<topic>` (or `feat/<topic>`) branches merged into `main` by
 
 The one-page fit is a budget, not a guarantee: any added line in `data/experience.ts`, `data/projects.ts`, or `data/skills.ts` can spill onto a second page. The `@page` margins and the `pt` sizes in the `@media print` block of `app/globals.css` are the tuning knobs; that block sits outside every `@layer` on purpose, so it overrides Tailwind's utilities. When the content no longer fits, ask the owner what to cut (projects have been removed for this before) rather than shrinking the type further.
 
-One page in headless Chromium is not enough: visitors print `/resume` from their own browser, and Firefox has spilled onto a second page when Chromium did not (2026-12-02). Keep about one line of spare room at the bottom of the page, and check a Firefox print as well when the fit is tight. Two print rules exist for Firefox: the text bullet on `.resume ul` (its native disc makes bulleted lines taller) and `print:min-h-0` on `<body>` (its `min-h-dvh` adds a blank page).
+One page in headless Chromium on one machine is not enough: visitors print `/resume` from their own browser and OS, and it has spilled onto a second page there when the generated PDF did not (2026-12-02). Three things keep the print identical everywhere; do not undo them:
+
+- **A bundled print font.** `.resume` prints in Carlito (`--font-cv`, declared in `app/resume/page.tsx`), never a system font: `system-ui` is a different typeface per OS, so the same text wraps onto a different number of lines. A replacement font must cover Serbian Latin (č, ć, š, ž, đ); Google's Lato does not. `PrintButton` calls `document.fonts.load` on mount because a font used only in print is otherwise not loaded when the print dialog opens.
+- **A text bullet** on `.resume ul`: Firefox's native disc makes each bulleted line taller.
+- **`print:min-h-0` on `<body>`**: in Firefox `min-h-dvh` adds a blank page.
+
+Keep about one line of spare room at the bottom of the page, and check a Firefox print as well when the fit is tight.
 
 ## Docker
 

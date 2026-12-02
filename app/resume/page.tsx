@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Carlito } from "next/font/google";
 import Container from "@/components/ui/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Prompt from "@/components/ui/Prompt";
@@ -21,7 +22,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resume" },
 };
 
-const bareUrl = (url: string) =>
+/** The print font. A system font differs per OS in width, so the same text
+    wraps differently and the one-page fit holds on one machine only. */
+const cvFont = Carlito({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-cv",
+});
+
+const bareUrl =(url: string) =>
   url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 /** "a, b, c; working knowledge of d, e" (or "a, b; usage"), straight from the site's groups. */
@@ -50,7 +59,7 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <article className="resume rounded-[3px] border border-line-strong bg-canvas px-5 py-6 text-ink sm:px-8 sm:py-8 print:rounded-none print:border-0 print:p-0">
+      <article className={`resume ${cvFont.variable} rounded-[3px] border border-line-strong bg-canvas px-5 py-6 text-ink sm:px-8 sm:py-8 print:rounded-none print:border-0 print:p-0`}>
         <header>
           <h1 className="text-2xl leading-tight font-bold">{personal.name}</h1>
           <p className="mt-1 text-[15px] text-ink-2">
