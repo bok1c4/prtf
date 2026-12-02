@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02: Rootkit project
+
+The second of the owner's finished course projects; all text comes from the project's brief (`PORTFOLIO.md` in the owner's project folder, measured at commit `cabda86` of `bok1c4/rootkit`), recorded in `CONTENT_REVIEW.md`.
+
+- **Projects**: Rootkit (a bilingual plant shop UI prototype with a text agent, in React and TypeScript) is added after Arena, with links to the public repository and the live demo on GitHub Pages. Like Arena it has no screenshot and is `siteOnly`, so `/resume` and the CV PDF are unchanged and the PDF is not regenerated.
+- **Arena**: "70 browser tests" becomes "73 browser tests", following the project's updated brief (a Serbian and English interface switch was added with its tests).
+- Left out pending the owner's decision, as for Arena: the course context and how the project was made.
+
 ## 2026-12-01: Arena project
 
 The first of the owner's finished course projects; all text comes from the project's brief (`PORTFOLIO.md` in the owner's project folder, measured at commit 445ef22 of `bok1c4/fp-arena`), recorded in `CONTENT_REVIEW.md`.

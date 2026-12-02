@@ -58,10 +58,25 @@ export const projects: Project[] = [
     highlights: [
       "The whole game state is one immutable value and every system is a pure function; each frame produces a new world, so time rewind is a list of past worlds.",
       "Randomness comes from a seed stored in the world, so the same seed replays the same game; an autopilot produces the same command object as the keyboard.",
-      "70 browser tests cover the pure logic, including determinism and rewind-then-replay.",
+      "73 browser tests cover the pure logic, including determinism and rewind-then-replay.",
     ],
     repo: "https://github.com/bok1c4/fp-arena",
     demo: "https://bok1c4.github.io/fp-arena/",
+    siteOnly: true,
+  },
+  {
+    slug: "rootkit",
+    title: "Rootkit: bilingual plant shop prototype with a text agent",
+    problem:
+      "A high-fidelity UI prototype of an online plant shop for people who sit at a computer: every plant is presented like a hardware component, and a text agent called sudo finds and reserves it in Serbian or English.",
+    stack: ["React 19", "TypeScript", "React Router", "Vite", "Vitest"],
+    highlights: [
+      "Runs entirely in the browser with no server: the plants are local data in two languages, and accounts, reservations and ratings live in localStorage; the catalogue searches by seven criteria, alone or combined, and keeps the search in the address.",
+      "The agent works in two steps: a recognizer turns a message into an intent (keyword rules by default, optionally Ollama with a fallback to the rules), and a pure function decides what sudo says next.",
+      "Custom CSS and SVG plant drawings with no UI library; text contrast of at least 4.5:1 and full keyboard use; 220 tests cover the pure logic.",
+    ],
+    repo: "https://github.com/bok1c4/rootkit",
+    demo: "https://bok1c4.github.io/rootkit/",
     siteOnly: true,
   },
 ];
