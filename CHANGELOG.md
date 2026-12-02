@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-02: "How I build with AI agents" on the CV
+
+The owner asked for a short section on the CV about building with AI agents, with Arena and Rootkit as the examples, and approved its text and the cuts that keep the CV on one page; recorded in `CONTENT_REVIEW.md`.
+
+- **`/resume`**: a new section, "How I build with AI agents", between Projects and Skills: decisions first, in writing; agents build and separate agents review; the owner verifies, with Rootkit (React/TypeScript, 220 tests) and Arena (functional ECS game, 73 tests) as examples. The text lives in `data/resume.ts` (`aiAgents`) and is shown on `/resume` only. Arena and Rootkit stay `siteOnly` in the Projects list.
+- **Shortened to keep one A4 page** (the same text feeds the site, so the hero subline, the Fairphone descriptor, and the skills list change there too):
+  - Header subline: "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time backend, full-stack, or DevOps roles · B2B or employee" (drops "Based in", "friendly", "Looking for", "with flexible working hours", and "contractor"). The contact paragraph on the site keeps the full wording.
+  - Summary, last sentence: "I build daily with AI coding agents (Claude Code, Codex) and verify every change myself."
+  - Fairphone descriptor: "Owns the EU-side sustainability modules, both live."
+  - GHG bullet: "across GHG Protocol scopes 1–3" is removed.
+  - 2024 role: "plus their React frontends."
+  - Skills, Data: "Scheduled jobs" and "Query optimization" are removed.
+- **`resume.updated`**: December 2026.
+- **CV PDF** regenerated: one A4 page.
+
 ## 2026-12-02: Rootkit project
 
 The second of the owner's finished course projects; all text comes from the project's brief (`PORTFOLIO.md` in the owner's project folder, measured at commit `cabda86` of `bok1c4/rootkit`), recorded in `CONTENT_REVIEW.md`.

@@ -8,7 +8,7 @@ export const roles: Role[] = [
     period: "2025 – Present",
     meta: "Contracted via KIBNET, Belgrade",
     summary:
-      "Python · Odoo 16 · PostgreSQL · OWL · GitLab. Owns the EU-side sustainability modules, both in production.",
+      "Python · Odoo 16 · PostgreSQL · OWL · GitLab. Owns the EU-side sustainability modules, both live.",
     highlights: [
       "FairMaterials, designed and built from scratch (live since August 2026): turns received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, splits them across fair-sourcing programs with largest-remainder rounding at 1 µg, and posts them to a signed material ledger.",
       "GHG carbon accounting: backported Odoo's ESG module from v19 to v16 and built finance and supply collectors that turn journal items and received purchase lines into kgCO₂e, using rule-matched emission factors and per-period currency rates.",

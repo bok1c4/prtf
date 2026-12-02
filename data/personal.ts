@@ -20,7 +20,7 @@ export const positioning: Positioning = {
   taglineLead: "Software Engineer",
   taglineFocus: "Backend-focused Full-Stack (Python, Go, PostgreSQL, React)",
   subline:
-    "Based in Belgrade, Serbia · Remote friendly (CET) · Open to relocation within Europe · Looking for full-time or part-time backend, full-stack, or DevOps roles · B2B contractor or employee",
+    "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time backend, full-stack, or DevOps roles · B2B or employee",
   highlights: [
     "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",
