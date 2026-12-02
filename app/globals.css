@@ -375,7 +375,9 @@
     --muted: #55555c;
     --gb-yellow: #7a4f00;
     --gb-aqua: #1f5f45;
-    font-family: ui-sans-serif, system-ui, Arial, sans-serif;
+    /* A bundled font (set in app/resume/page.tsx), not a system one: the
+       line breaks, and so the page count, must not depend on the OS. */
+    font-family: var(--font-cv), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     font-size: 8.6pt;
     line-height: 1.25;
     background: #ffffff;
@@ -411,8 +413,14 @@
   .resume article {
     margin-top: 0.25rem;
   }
+  /* A text bullet in the body font: Firefox sets the native disc in its own
+     bullet font, which makes every bulleted line about 0.5pt taller than in
+     Chromium and pushes the last line onto a second page. */
+  .resume ul {
+    list-style-type: "•  ";
+  }
   .resume li {
-    margin-top: 0.04rem;
+    margin-top: 0;
   }
   a {
     color: inherit;

@@ -66,8 +66,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={mono.variable}>
-      {/* pb-8 keeps the footer clear of the fixed status line. */}
-      <body className="flex min-h-dvh flex-col pb-8 antialiased print:pb-0">
+      {/* pb-8 keeps the footer clear of the fixed status line. In print the
+          minimum height goes: in Firefox it adds a blank second page. */}
+      <body className="flex min-h-dvh flex-col pb-8 antialiased print:min-h-0 print:pb-0">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-accent focus:px-3 focus:py-1.5 focus:text-sm focus:font-bold focus:text-canvas"
