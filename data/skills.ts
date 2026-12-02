@@ -37,7 +37,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Change data capture" },
       { name: "Query optimization" },
       { name: "RabbitMQ" },
-      { name: "Scheduled jobs" },
     ],
   },
   {
