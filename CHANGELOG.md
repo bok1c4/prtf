@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-02: the CV prints on one page in Firefox too
+
+The owner reported that printing the CV gave two pages. Chrome and Edge printed one page with 3 pt to spare; Firefox printed two. No text changed.
+
+- **Bullets** (`app/globals.css`, print only): the lists use a text bullet in the body font. Firefox sets the native disc in its own bullet font, which made each bulleted line about 0.5 pt taller than in Chromium; over 28 bullets that pushed the languages line onto a second page.
+- **Blank page** (`app/layout.tsx`): the body's `min-h-dvh` is dropped in print (`print:min-h-0`); in Firefox it added an empty second page even when the content fit.
+- **Spare room**: the 0.04rem gap between list items is removed in print, which leaves about 14 pt (a little over one line) at the bottom of the page in Chrome, Edge, and Firefox.
+- **CV PDF** regenerated: one A4 page.
+
 ## 2026-12-02: "How I build with AI agents" on the CV
 
 The owner asked for a short section on the CV about building with AI agents, with Arena and Rootkit as the examples, and approved its text and the cuts that keep the CV on one page; recorded in `CONTENT_REVIEW.md`.

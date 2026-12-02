@@ -411,8 +411,14 @@
   .resume article {
     margin-top: 0.25rem;
   }
+  /* A text bullet in the body font: Firefox sets the native disc in its own
+     bullet font, which makes every bulleted line about 0.5pt taller than in
+     Chromium and pushes the last line onto a second page. */
+  .resume ul {
+    list-style-type: "•  ";
+  }
   .resume li {
-    margin-top: 0.04rem;
+    margin-top: 0;
   }
   a {
     color: inherit;

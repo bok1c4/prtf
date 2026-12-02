@@ -73,6 +73,8 @@ Work lands on `chore/<topic>` (or `feat/<topic>`) branches merged into `main` by
 
 The one-page fit is a budget, not a guarantee: any added line in `data/experience.ts`, `data/projects.ts`, or `data/skills.ts` can spill onto a second page. The `@page` margins and the `pt` sizes in the `@media print` block of `app/globals.css` are the tuning knobs; that block sits outside every `@layer` on purpose, so it overrides Tailwind's utilities. When the content no longer fits, ask the owner what to cut (projects have been removed for this before) rather than shrinking the type further.
 
+One page in headless Chromium is not enough: visitors print `/resume` from their own browser, and Firefox has spilled onto a second page when Chromium did not (2026-12-02). Keep about one line of spare room at the bottom of the page, and check a Firefox print as well when the fit is tight. Two print rules exist for Firefox: the text bullet on `.resume ul` (its native disc makes bulleted lines taller) and `print:min-h-0` on `<body>` (its `min-h-dvh` adds a blank page).
+
 ## Docker
 
 Multi-stage build on `node:lts-alpine`: stage 1 runs `npm install` and `npm run build` (Bun is not in the image), stage 2 runs `node server.js` from the standalone output on port 3000. The Dockerfile copies only `package.json` and `bun.lock`, so npm resolves versions from the ranges in `package.json`; `package-lock.json` is tracked but not used by the image. The `--frozen-lockfile` flag on that `npm install` is a Bun flag that npm ignores. To pin the image to the lockfile, copy `package-lock.json` and use `npm ci`.
