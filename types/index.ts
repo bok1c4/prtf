@@ -93,6 +93,8 @@ export interface ResumeData {
   url: string;
   label: string;
   updated: string;
+  /** "How I build with AI agents": shown on /resume only. */
+  aiAgents: { title: string; items: { lead: string; detail: string }[] };
 }
 
 export interface AiLoopStep {

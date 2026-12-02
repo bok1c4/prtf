@@ -20,7 +20,7 @@ export const positioning: Positioning = {
   taglineLead: "Software Engineer",
   taglineFocus: "Backend-focused Full-Stack (Python, Go, PostgreSQL, React)",
   subline:
-    "Based in Belgrade, Serbia · Remote friendly (CET) · Open to relocation within Europe · Looking for full-time or part-time backend, full-stack, or DevOps roles with flexible working hours · B2B contractor or employee",
+    "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time backend, full-stack, or DevOps roles · B2B or employee",
   highlights: [
     "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",
@@ -29,7 +29,7 @@ export const positioning: Positioning = {
   ],
   summary: [
     "Software engineer with a backend focus: Python, Go, Rust, and PostgreSQL. Building for the web since 2022.",
-    "I take features from stakeholder requirements to deployment, usually building something new while maintaining what is already in production, and I keep learning by building, at work and on my own projects. I build with AI coding agents daily, mostly Claude Code and Codex: I write the brief, and I read and verify every change.",
+    "I take features from stakeholder requirements to deployment, usually building something new while maintaining what is already in production, and I keep learning by building, at work and on my own projects. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
   ],
   university:
     "BSc Software Engineering, Singidunum University, Belgrade. Expected 2027, alongside the work; a master's degree is planned after.",
