@@ -128,6 +128,17 @@ export default function ResumePage() {
           ))}
         </section>
 
+        <section aria-labelledby="resume-ai-agents">
+          <h2 id="resume-ai-agents">{resume.aiAgents.title}</h2>
+          <ul className="text-[14px] leading-relaxed text-ink-2">
+            {resume.aiAgents.items.map((item) => (
+              <li key={item.lead}>
+                <strong className="font-bold text-ink">{item.lead}</strong> {item.detail}
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-labelledby="resume-skills">
           <h2 id="resume-skills">Skills</h2>
           <ul className="text-[14px] leading-relaxed text-ink-2">
