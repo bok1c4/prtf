@@ -62,3 +62,15 @@ describe("the built site", () => {
     }
   });
 });
+
+describe("hosting settings", () => {
+  it("r001_icon_and_sharing_image_are_served_as_png", () => {
+    // The two files have no extension; vercel.json gives them their type,
+    // as nginx.conf does for the Docker image.
+    const config = JSON.parse(readFileSync(join(process.cwd(), "vercel.json"), "utf8"));
+    for (const source of ["/icon", "/opengraph-image"]) {
+      const rule = config.headers.find((h: { source: string }) => h.source === source);
+      expect(rule?.headers).toContainEqual({ key: "Content-Type", value: "image/png" });
+    }
+  });
+});
