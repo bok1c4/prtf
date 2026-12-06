@@ -12,6 +12,8 @@ const chords: Record<string, { target: string; label: string }> = {
   a: { target: "/#ai", label: "ai workflow" },
   l: { target: "/#homelab", label: "home lab" },
   c: { target: "/#contact", label: "contact" },
+  p: { target: "/projects", label: "all projects and their documents" },
+  y: { target: "/system", label: "how the projects fit together" },
   r: { target: "/resume", label: "resume" },
   d: { target: resume.url, label: resume.label.toLowerCase() },
 };

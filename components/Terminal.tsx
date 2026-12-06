@@ -102,7 +102,7 @@ function help(): string[] {
     "  resume             open the resume page",
     "  clear              clear the screen (ctrl+l)",
     "",
-    "keys: ↑/↓ history · tab completion · : focuses this shell · g + h/w/e/s/a/l/c/r/d jumps · ? help",
+    "keys: ↑/↓ history · tab completion · : focuses this shell · g + h/w/e/s/a/l/c/p/y/r/d jumps · ? help",
   ];
 }
 
