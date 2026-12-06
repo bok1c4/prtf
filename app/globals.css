@@ -459,3 +459,6 @@
 .doc blockquote { border-left: 3px solid var(--line-strong); padding-left: 1em; color: var(--muted); }
 .doc tr[id] { scroll-margin-top: 4rem; }
 .doc td:first-child { white-space: nowrap; min-width: 0; }
+.doc .diagram { margin: 1em 0; overflow-x: auto; }
+.doc .diagram svg { max-width: 100%; height: auto; }
+.doc .diagram summary { cursor: pointer; font-size: 13px; color: var(--muted); }

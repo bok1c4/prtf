@@ -47,3 +47,7 @@ jobs:
         env:
           WORKSPACE_DIR: tests/fixtures/workspace
       - run: npm test
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run test:browser

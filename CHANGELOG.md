@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06: diagrams are drawn
+
+Task T-11 of the site's design in the portfolio workspace (R-012, R-019; ADR-0005 there).
+
+- **`components/workspace/Diagrams.tsx`**: on a page that holds a Mermaid block, the diagram is drawn in the browser, with its source under a "Diagram source" toggle. A block that cannot be drawn stays as text. Without scripts the text is shown. The library (`mermaid`) is loaded only on such pages, from the site itself.
+- **Browser tests**: Playwright, in `tests/browser/`, against the built folder; CI runs them after the unit tests.
+
 ## 2026-12-06: navigation to the portfolio pages
 
 Task T-12 of the site's design in the portfolio workspace (R-016 to R-018).
