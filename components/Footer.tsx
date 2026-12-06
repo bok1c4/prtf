@@ -33,6 +33,11 @@ export default function Footer() {
               source
             </SmartLink>
           </li>
+          <li>
+            <SmartLink href="/privacy" className="link-inline">
+              privacy
+            </SmartLink>
+          </li>
         </ul>
       </Container>
     </footer>

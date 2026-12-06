@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06: privacy note
+
+Task T-14 of the site's design in the portfolio workspace (R-022; the owner's answer to site OQ-024 there: page-view counts stay, with a note).
+
+- **`/privacy`**: who counts page views (Vercel Web Analytics) and what, that pages request nothing from other hosts, that questions and answers on the Ask page are not stored, and that a conversation lives only in the open page. The text is in `data/privacy.ts`, for the owner to approve.
+- **Footer**: a `privacy` link on every page. **Sitemap**: lists `/privacy`.
+
 ## 2026-12-06: diagrams are drawn
 
 Task T-11 of the site's design in the portfolio workspace (R-012, R-019; ADR-0005 there).
