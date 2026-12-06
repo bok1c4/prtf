@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06: tests and CI
+
+The site is now the `site` project of the portfolio workspace, whose brief, spec and design the owner approved on 2026-12-04 and 2026-12-06. This is the first task of its build (T-02 of `site/docs/design.md` there). Nothing visitors see changes.
+
+- **Tests**: Vitest for unit tests in `tests/unit/`, run by `npm test`; a `typecheck` script; a small static server in `tests/support/` that serves a built folder as production does, with its own test.
+- **CI**: `.github/workflows/test.yml` runs lint, type check, build and tests on every pull request and push to `main`, with a read-only token and no key.
+- **CLAUDE.md** and **README.md**: where the brief, spec and design live, how tests name their requirement, the new commands.
+
 ## 2026-12-02: the CV prints on one page in every browser
 
 The owner reported that printing the CV gave two pages, and sent a Firefox print preview from another machine in which the page overflowed by five lines. On Windows, Chrome and Edge printed one page with 3 pt to spare and Firefox printed two. No text changed.

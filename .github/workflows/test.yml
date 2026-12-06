@@ -1,0 +1,46 @@
+# The site's test run (portfolio workspace, site/docs/design.md, "Workflows";
+# ADR-0006). It holds no key and its token can only read. A failed run here
+# is what blocks a deploy (R-024) once the deploy jobs exist (task T-04).
+#
+# Rules for every workflow in this repository:
+#   1. Never `pull_request_target` or `workflow_run`.
+#   2. The token is read-only unless a job says otherwise, and only a job
+#      that runs none of this repository's code may hold a key.
+#   3. Every third-party action is pinned to a full commit, its version in a
+#      comment.
+#   4. Nothing from the event (branch names, titles) goes into a shell
+#      command except through `env:`.
+
+name: test
+
+on:
+  # Every pull request, also one stacked on another branch, gets a run.
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test

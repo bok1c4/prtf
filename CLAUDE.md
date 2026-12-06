@@ -6,6 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A personal portfolio site. All content is hardcoded in `data/`; the CV in `public/Boris_Nikolic_CV.pdf` is generated from it. There is no CMS, API, or database.
 
+## Portfolio workspace
+
+This site is the `site` project of the public repository `bok1c4/portfolio-workspace` (decision D-037 there). That repository's `site/` folder holds the approved brief, spec and design: `site/BRIEF.md` says why, `site/SPEC.md` says what (requirements `R-001` to `R-069`), `site/docs/design.md` and `site/docs/adr/` say how, and `site/OPEN_QUESTIONS.md` holds what is not known. Read them before changing what the site does.
+
+- **Where each thing is decided.** The workspace's `site/` decides what the site does and why. This repository holds the code, the tests, and the files that say how to work on it and where each statement about the owner comes from (`CONTENT_REVIEW.md`, `PROJECT_ARCHITECTURE.md`). Where the two disagree, the spec wins and the file here is corrected in the same pull request.
+- **Spec first.** Code that no requirement asks for is not written. A change of behaviour is a change to the spec first, approved by the owner.
+- **Tests name their requirement**, in the test's name or a comment at the top of the file: `r007_unreadable_status_is_said`. Test support code says that it proves no requirement.
+- **Tasks.** The build follows the task list at the end of `site/docs/design.md` (`T-01` to `T-28`), one pull request per task.
+- **Commits** for this work use the workspace's format, `<type>: <summary>` with the requirements in a footer (`Refs: R-005, T-07`). The `content:` prefix stays for copy changes.
+
 ## Stack
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
@@ -21,10 +31,14 @@ bun run dev                      # start dev server
 bun run build                    # production build
 bun run start                    # start production server
 bun run lint                     # run ESLint (next lint)
+bun run typecheck                # type check (tsc --noEmit)
+bun run test                     # unit tests (Vitest, tests/unit/)
 rm -rf .next && bun run build    # clean rebuild
 ```
 
-No test runner is configured, and there is no CI: lint and build run only locally or in the Docker command below. There is no separate `tsc` script; `bun run build` is the type check.
+`npm` works the same way (`npm ci`, `npm run build`, `npm test`); CI uses npm and `package-lock.json`.
+
+CI is `.github/workflows/test.yml`: on every pull request and push to `main` it runs lint, the type check, the build and the tests, with a read-only token and no key. The rules for every workflow are at the top of that file. `tests/support/static-server.mjs` serves a built folder the way production does (`/resume` is `resume.html`, unknown addresses get `404.html` with status 404); the tests use it.
 
 Regenerate the CV with the site running (any headless Chromium: Chrome, Edge, or Brave):
 
