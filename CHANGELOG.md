@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06: MIT licence
+
+Task T-03 of the site's design in the portfolio workspace (R-023; decision D-040 there, the owner's answer to site OQ-025). `LICENSE` is the MIT licence for the code, with a closing sentence that the owner's texts, CV and images are not covered. A test reads it.
+
 ## 2026-12-06: the site is exported as static files
 
 Task T-01 of the site's design in the portfolio workspace (R-001, R-060; ADR-0001 there). Every page was already made at build time; now the build writes the whole site as static files to `out/`, so nothing can run on a server. Every address answers as before.
