@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06: the icon and the sharing image are served as images again
+
+Since the static export (T-01) the two files have no extension, and Vercel served them as `application/octet-stream`; a site showing a link preview may refuse the sharing image. `vercel.json` now gives both `image/png`, as `nginx.conf` already does for the Docker image. A test checks the rule (R-001).
+
 ## 2026-12-06: the home page opens with the AI portfolio
 
 Task T-13 of the site's design in the portfolio workspace (R-001, R-002; the owner's answers to site OQ-028 and OQ-036 there).
