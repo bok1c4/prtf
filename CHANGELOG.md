@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-06: reading statuses and documents from the workspace
+
+Tasks T-07 and T-08 of the site's design in the portfolio workspace (R-003, R-005 to R-007, R-009, R-017, R-068). Nothing visitors see changes yet; the pages that use these come with T-10.
+
+- **`lib/workspace/projects.ts`**: the seven projects, and each one's purpose: the first sentence of its row in the workspace README's table "What is in here".
+- **`lib/workspace/status.ts`**: a project's phase and gate table from its `STATUS.md`. Anything not in the fixed form is "could not be read", never guessed.
+- **`lib/workspace/documents.ts`**: which workspace files become pages (each project's brief, spec, status, changelog, open questions and every Markdown file under `docs/` and `contracts/`; every Markdown file of `shared/`; the root README), their addresses, and a reader that refuses any other file. `CLAUDE.md` files get no page.
+- **`tests/fixtures/workspace/`**: a small synthetic workspace with the broken cases. Tried once against the real workspace as well: 78 documents, every status read.
+
 ## 2026-12-06: the build reads the portfolio workspace
 
 Task T-05 of the site's design in the portfolio workspace (R-020, R-021; ADR-0002 and ADR-0003 there), first half. Nothing visitors see changes yet.

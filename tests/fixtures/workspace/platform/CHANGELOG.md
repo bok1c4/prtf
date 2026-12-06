@@ -1,0 +1,3 @@
+# Changelog: platform
+
+Fixture.
