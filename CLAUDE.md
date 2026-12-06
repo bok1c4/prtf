@@ -84,6 +84,8 @@ Without local Bun or Node, build in a container: `docker run --rm -v "$PWD:/app"
 
 Work lands on `chore/<topic>` (or `feat/<topic>`) branches merged into `main` by pull request; do not commit to `main` directly. Copy changes use a `content:` commit prefix.
 
+A pull request is merged only once its own required checks (`test` and `Vercel`, required by the repository's rule on `main`) have passed. A stack of pull requests is merged in order, from the bottom, each with its own passing checks; never merge the top of a stack to bring the lower ones in. That lets a change skip a required check: on 2026-12-06 pull requests 28, 29 and 34 reached `main` that way without their own Vercel check passing (recorded in the workspace's `site/STATUS.md`). Stop at the first refused merge; do not carry on with the next.
+
 ## Resume and CV
 
 `/resume` renders the CV from `data/` with print styles sized for one A4 page; `public/Boris_Nikolic_CV.pdf` (path in `data/resume.ts`) is generated from that route with a headless Chromium (command under Commands). Regenerate it after any content change, check that it is still one page, and bump `resume.updated` in `data/resume.ts` when the month changes. By convention the PDF goes in its own `content: regenerate the CV PDF` commit after the content commit.
