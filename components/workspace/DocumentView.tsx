@@ -2,6 +2,7 @@ import SmartLink from "@/components/ui/SmartLink";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import Prompt from "@/components/ui/Prompt";
+import Diagrams from "@/components/workspace/Diagrams";
 import type { Document } from "@/lib/workspace/documents";
 import { documentTitle, githubUrl, renderDocument, shortCommit, siteData } from "@/lib/workspace/site-data";
 
@@ -9,6 +10,7 @@ import { documentTitle, githubUrl, renderDocument, shortCommit, siteData } from 
 export default function DocumentView({ doc, back }: { doc: Document; back: { href: string; label: string } }) {
   const title = documentTitle(doc);
   const commit = siteData().manifest.workspace_commit;
+  const html = renderDocument(doc);
   return (
     <Container width="full" className="py-8">
       <Pane title={doc.file.toLowerCase()} labelledBy="doc-source">
@@ -24,7 +26,8 @@ export default function DocumentView({ doc, back }: { doc: Document; back: { hre
             {shortCommit()}
           </SmartLink>
         </p>
-        <article className="doc mt-6" dangerouslySetInnerHTML={{ __html: renderDocument(doc) }} />
+        <article className="doc mt-6" dangerouslySetInnerHTML={{ __html: html }} />
+        {html.includes("language-mermaid") && <Diagrams />}
       </Pane>
     </Container>
   );

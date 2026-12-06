@@ -32,7 +32,8 @@ bun run build                    # production build
 bun run start                    # start production server
 bun run lint                     # run ESLint (next lint)
 bun run typecheck                # type check (tsc --noEmit)
-bun run test                     # unit tests (Vitest, tests/unit/)
+bun run test                     # unit and build tests (Vitest, tests/unit/ and tests/build/)
+bun run test:browser             # browser tests (Playwright, tests/browser/), on out/
 rm -rf .next && bun run build    # clean rebuild
 ```
 
@@ -40,7 +41,7 @@ rm -rf .next && bun run build    # clean rebuild
 
 `npm` works the same way (`npm ci`, `npm run build`, `npm test`); CI uses npm and `package-lock.json`.
 
-CI is `.github/workflows/test.yml`: on every pull request and push to `main` it runs lint, the type check, the build and the tests, with a read-only token and no key. The rules for every workflow are at the top of that file. `tests/support/static-server.mjs` serves a built folder the way production does (`/resume` is `resume.html`, unknown addresses get `404.html` with status 404); the tests use it.
+CI is `.github/workflows/test.yml`: on every pull request and push to `main` it runs lint, the type check, the build and the tests, with a read-only token and no key. The rules for every workflow are at the top of that file. Build and browser tests read `out/` built from the fixture: `WORKSPACE_DIR=tests/fixtures/workspace npm run build` first (`npx playwright install chromium` once for the browser tests). `tests/support/static-server.mjs` serves a built folder the way production does (`/resume` is `resume.html`, unknown addresses get `404.html` with status 404); the tests use it.
 
 Regenerate the CV with the site running (any headless Chromium: Chrome, Edge, or Brave):
 

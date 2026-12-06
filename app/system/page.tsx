@@ -3,6 +3,7 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import Diagrams from "@/components/workspace/Diagrams";
 import { documentFile, documentsOf, documentTitle, githubUrl, renderDocument, shortCommit, siteData } from "@/lib/workspace/site-data";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function SystemPage() {
             </SmartLink>
           </p>
           <article className="doc mt-6" dangerouslySetInnerHTML={{ __html: renderDocument(architecture) }} />
+          <Diagrams />
         </Pane>
       )}
     </Container>

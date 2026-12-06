@@ -27,3 +27,7 @@ next-env.d.ts
 
 # the portfolio workspace, fetched before each build
 .workspace/
+
+# browser test output
+/test-results/
+/playwright-report/

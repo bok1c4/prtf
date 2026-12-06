@@ -47,3 +47,9 @@ Already a link: [D-001](https://example.com).
 Inline <b onclick="x()">tag</b> stays text.
 
 [a bad link](javascript:alert(1)) and ![a picture](picture.png).
+
+## A diagram that cannot be drawn
+
+```mermaid
+this is not a diagram ((( 
+```
