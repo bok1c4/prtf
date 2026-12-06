@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06: workspace documents as page content
+
+Task T-09 of the site's design in the portfolio workspace (R-010 to R-014, R-064). Nothing visitors see changes yet; the pages come with T-10.
+
+- **`lib/workspace/markdown.ts`** turns a workspace document into HTML at build time, with `unified` and `remark`/`rehype` (build-time only, nothing is sent to the browser). The whole file is shown. Raw HTML in a document is shown as its characters and never passed through. Headings get GitHub-style anchors. A link to another document leads to its page on the site; a link to any other file leads to it on GitHub at the built commit. A link with an unsafe scheme is shown as text, and an image as a link to it, so a page loads nothing from another host. `D-NNN` and `C-NNN` in running text link to their row on the decisions or contracts page when that row exists, and register rows get those anchors. Mermaid blocks stay marked for drawing (T-11).
+- **Tests** on a fixture document with every kind of content, the broken cases included. Tried once on all 78 real documents: about two seconds.
+
 ## 2026-12-06: reading statuses and documents from the workspace
 
 Tasks T-07 and T-08 of the site's design in the portfolio workspace (R-003, R-005 to R-007, R-009, R-017, R-068). Nothing visitors see changes yet; the pages that use these come with T-10.
