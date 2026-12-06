@@ -1,0 +1,78 @@
+// Everything the pages read from the workspace, loaded once per build.
+// Pages never open a workspace file themselves (R-068).
+
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { readManifest, workspaceDir, type Manifest } from "@/lib/build/manifest";
+import { listDocuments, readDocument, readStatusFile, type Document } from "./documents";
+import { REPOSITORY_URL, registerIds, renderMarkdown } from "./markdown";
+import { PROJECTS, readPurposes, type Project } from "./projects";
+import { readStatus, type Status } from "./status";
+
+type Data = {
+  manifest: Manifest;
+  root: string;
+  documents: Document[];
+  purposes: Record<Project, string | null>;
+  statuses: Record<Project, Status>;
+  knownIds: Set<string>;
+};
+
+let cache: Data | undefined;
+
+export function siteData(): Data {
+  if (cache) return cache;
+  const manifest = readManifest();
+  const root = workspaceDir(manifest);
+  const documents = listDocuments(root);
+  const read = (file: string) => (documents.some((d) => d.file === file) ? readDocument(root, documents, file) : "");
+  cache = {
+    manifest,
+    root,
+    documents,
+    purposes: readPurposes(read("README.md")),
+    statuses: Object.fromEntries(PROJECTS.map((p) => [p, readStatus(readStatusFile(root, documents, p))])) as Record<Project, Status>,
+    knownIds: registerIds(read("shared/DECISIONS.md"), read("shared/CONTRACTS.md")),
+  };
+  return cache;
+}
+
+export function documentsOf(owner: Project | "system"): Document[] {
+  return siteData().documents.filter((d) => d.owner === owner);
+}
+
+export function documentAt(address: string): Document | undefined {
+  return siteData().documents.find((d) => d.address === address);
+}
+
+export function documentFile(file: string): Document | undefined {
+  return siteData().documents.find((d) => d.file === file);
+}
+
+/** The file's first level-one heading, or its name. */
+export function documentTitle(doc: Document): string {
+  const text = readDocument(siteData().root, siteData().documents, doc.file);
+  return text.match(/^# (.+)$/m)?.[1]?.trim() ?? doc.file.split("/").pop()!.replace(/\.md$/, "");
+}
+
+export function renderDocument(doc: Document): string {
+  const { root, documents, manifest, knownIds } = siteData();
+  return renderMarkdown(readDocument(root, documents, doc.file), {
+    file: doc.file,
+    commit: manifest.workspace_commit,
+    addresses: new Map(documents.map((d) => [d.file, d.address])),
+    knownIds,
+    exists: (path) => existsSync(join(root, path)),
+  });
+}
+
+/** The same file on GitHub at the built commit (R-011). */
+export function githubUrl(file: string): string {
+  return `${REPOSITORY_URL}/blob/${siteData().manifest.workspace_commit}/${file}`;
+}
+
+export function shortCommit(): string {
+  return siteData().manifest.workspace_commit.slice(0, 7);
+}
+
+export { PROJECTS, type Project };

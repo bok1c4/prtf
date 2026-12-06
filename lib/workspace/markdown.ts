@@ -123,14 +123,22 @@ function remarkWorkspace(context: RenderContext) {
   };
 }
 
-/** Gives a register row whose first cell is an ID, e.g. D-047, the anchor d-047. */
-function rehypeRowAnchors() {
+/**
+ * Gives a register row whose first cell is an ID, e.g. D-047, the anchor
+ * d-047, and puts every table in its own scrolling box (R-061).
+ */
+function rehypeTables() {
   return (tree: HastRoot) => {
     visit(tree, "element", (node: Element) => {
       if (node.tagName !== "tr") return;
       const first = node.children.find((child): child is Element => child.type === "element");
       const text = first?.children.find((child): child is HastText => child.type === "text")?.value.trim();
       if (text && /^[DC]-\d{3}$/.test(text)) node.properties = { ...node.properties, id: idAnchor(text) };
+    });
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "table" || !parent || index === undefined) return;
+      parent.children[index] = { type: "element", tagName: "div", properties: { className: ["table-box"] }, children: [node] };
+      return SKIP;
     });
   };
 }
@@ -143,7 +151,7 @@ export function renderMarkdown(source: string, context: RenderContext): string {
       .use(remarkWorkspace, context)
       .use(remarkRehype)
       .use(rehypeSlug)
-      .use(rehypeRowAnchors)
+      .use(rehypeTables)
       .use(rehypeStringify)
       .processSync(source),
   );

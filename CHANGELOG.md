@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-06: project, document and system pages
+
+Task T-10 of the site's design in the portfolio workspace (R-003 to R-011, R-015, R-019). New pages; the existing ones are unchanged. Navigation to them comes with T-12.
+
+- **`/projects`**: the seven projects, each with its purpose in one sentence and its phase.
+- **`/projects/<project>`**: the purpose, the phase and the gate table as written in the project's `STATUS.md` (or "could not be read" with a link to the file), and links to every document. No eval or demo part until one exists.
+- **`/projects/<project>/docs/<path>`** and **`/system/docs/<name>`**: each workspace document as a page, whole, naming the commit it was built from and linking to the file on GitHub at that commit.
+- **`/system`**: how the projects fit together, from `shared/ARCHITECTURE.md`, with links to the shared documents.
+- **Styles** for rendered documents in `app/globals.css`; wide tables scroll in their own box, and a row reached by its anchor stays clear of the top bar.
+- **CI** builds from the synthetic fixture workspace, so the tests do not depend on what the real workspace holds that day.
+- The new pages' short introductions (the lede of `/projects` and `/system`) are copy for the owner to approve.
+
 ## 2026-12-06: workspace documents as page content
 
 Task T-09 of the site's design in the portfolio workspace (R-010 to R-014, R-064). Nothing visitors see changes yet; the pages come with T-10.
