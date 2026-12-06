@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06: the home page opens with the AI portfolio
+
+Task T-13 of the site's design in the portfolio workspace (R-001, R-002; the owner's answers to site OQ-028 and OQ-036 there).
+
+- **`sections/AiPortfolio.tsx`**: a new first section above the hero: "AI portfolio", the text the owner approved (`data/portfolio.ts`), and links to the projects page and the system page. The hero and every other section are unchanged.
+- **`CLAUDE.md`**: the rule that keeps AI out of the hero stays; it now says that the page opens with this block above the hero. **`CONTENT_REVIEW.md`** records the approval and what the text rests on.
+- The block gains a link to the Ask page when that page is live (slice 3).
+
 ## 2026-12-06: accessibility, narrow screens and keyboard checked on every kind of page
 
 Task T-15 of the site's design in the portfolio workspace (R-025, R-061, R-062). An automatic check (axe, WCAG 2.2 level AA) now runs on one page of each kind in CI, and a fault fails the run; so do sideways scrolling at 360 pixels and the keyboard paths. It found faults on the existing pages too, fixed here with no change to the copy:
