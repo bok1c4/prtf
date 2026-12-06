@@ -25,6 +25,8 @@ bun run dev          # start dev server
 bun run build        # production build
 bun run start        # start production server
 bun run lint         # run ESLint
+bun run typecheck    # type check
+bun run test         # unit tests
 
 # clean rebuild
 rm -rf .next && bun run build
@@ -67,3 +69,4 @@ The page carries its own print stylesheet (A4, one page, navigation hidden), so 
 - `CONTENT_REVIEW.md`: what rests on the owner's word, what was verified, what is deliberately absent.
 - `PROJECT_ARCHITECTURE.md`: what may be said about each system and where it comes from.
 - `CLAUDE.md`: guidance for Claude Code when working in this repository.
+- The site's brief, spec and design: the `site/` folder of [`bok1c4/portfolio-workspace`](https://github.com/bok1c4/portfolio-workspace/tree/main/site).
