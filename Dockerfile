@@ -2,6 +2,9 @@
 FROM node:lts-alpine AS builder
 WORKDIR /app
 
+# The build fetches the portfolio workspace with Git (scripts/fetch-workspace.mjs).
+RUN apk add --no-cache git
+
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 

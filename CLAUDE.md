@@ -36,6 +36,8 @@ bun run test                     # unit tests (Vitest, tests/unit/)
 rm -rf .next && bun run build    # clean rebuild
 ```
 
+`npm run build` first runs `scripts/fetch-workspace.mjs` (`prebuild`), which fetches the public repository `bok1c4/portfolio-workspace` with Git into `.workspace/` at fixed commits and writes `.workspace/manifest.json`; the built site states those commits at `/build.json`. Set `WORKSPACE_DIR=<folder>` to build from a local folder instead, with no network; `WORKSPACE_COMMIT` and `RESULTS_COMMIT` pin the commits.
+
 `npm` works the same way (`npm ci`, `npm run build`, `npm test`); CI uses npm and `package-lock.json`.
 
 CI is `.github/workflows/test.yml`: on every pull request and push to `main` it runs lint, the type check, the build and the tests, with a read-only token and no key. The rules for every workflow are at the top of that file. `tests/support/static-server.mjs` serves a built folder the way production does (`/resume` is `resume.html`, unknown addresses get `404.html` with status 404); the tests use it.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-06: the build reads the portfolio workspace
+
+Task T-05 of the site's design in the portfolio workspace (R-020, R-021; ADR-0002 and ADR-0003 there), first half. Nothing visitors see changes yet.
+
+- **`scripts/fetch-workspace.mjs`** runs before every build: it fetches `bok1c4/portfolio-workspace` with Git at one commit of `main`, and its results branch `eval-results` without file contents when that branch exists (it does not yet), and writes `.workspace/manifest.json`. No key, no API.
+- **`/build.json`**: the built site names the commits it read.
+- **`lib/build/changed.mjs`**: the decision a timer will take, build only when the workspace moved on, with tests. The timer itself comes with the deploy workflow (T-04), since without a deploy it has nothing to start.
+- **Docker**: the build stage installs Git.
+
 ## 2026-12-06: MIT licence
 
 Task T-03 of the site's design in the portfolio workspace (R-023; decision D-040 there, the owner's answer to site OQ-025). `LICENSE` is the MIT licence for the code, with a closing sentence that the owner's texts, CV and images are not covered. A test reads it.
