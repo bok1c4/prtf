@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-06: navigation to the portfolio pages
+
+Task T-12 of the site's design in the portfolio workspace (R-016 to R-018).
+
+- **Top bar**: two new tabs, `projects` and `system`, on every page.
+- **Keyboard**: `g p` opens the projects page, `g y` the system page; the help dialog, the shell's `help` line and the README list them.
+- **Sitemap**: every page the build made, the project and document pages included.
+- **Not found**: links to the projects page as well; under `/projects/<project>/`, with scripts on, it also links that project's page, in case a document was renamed.
+
 ## 2026-12-06: project, document and system pages
 
 Task T-10 of the site's design in the portfolio workspace (R-003 to R-011, R-015, R-019). New pages; the existing ones are unchanged. Navigation to them comes with T-12.

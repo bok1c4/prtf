@@ -1,18 +1,28 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/data";
+import { PROJECTS, siteData } from "@/lib/workspace/site-data";
 
 /** Made once at build time: the site is exported as static files (ADR-0001). */
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+/** Every page the build made (R-018). */
+export function sitemapAddresses(): string[] {
   return [
-    { url: SITE.url, lastModified, changeFrequency: "monthly", priority: 1 },
-    {
-      url: `${SITE.url}/resume`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    "/",
+    "/resume",
+    "/projects",
+    ...PROJECTS.map((project) => `/projects/${project}`),
+    "/system",
+    ...siteData().documents.map((doc) => doc.address),
   ];
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date(siteData().manifest.built_at);
+  return sitemapAddresses().map((address) => ({
+    url: address === "/" ? SITE.url : `${SITE.url}${address}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: address === "/" ? 1 : 0.6,
+  }));
 }

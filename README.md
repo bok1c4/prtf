@@ -6,7 +6,7 @@ Personal portfolio with a terminal look: JetBrains Mono, a gruvbox dark palette,
 
 The hero contains a small shell (`components/Terminal.tsx`) whose commands read from `data/`: `help`, `ls work`, `open <slug>`, `git log`, `cat about.md`, `skills`, `infra`, `cv`, `neofetch`, and more. Tab completes, arrow keys browse history, Ctrl+L clears.
 
-Keyboard chords (`components/KeyboardNav.tsx`): `g` then `h/w/e/s/a/l/c/r/d` jumps to home, projects, experience, skills, AI workflow, home lab, contact, resume, or downloads the CV; `:` focuses the shell; `?` opens the help dialog. Shortcuts are ignored while typing in a field.
+Keyboard chords (`components/KeyboardNav.tsx`): `g` then `h/w/e/s/a/l/c/p/y/r/d` jumps to home, projects, experience, skills, AI workflow, home lab, contact, the portfolio's projects page, the system page, resume, or downloads the CV; `:` focuses the shell; `?` opens the help dialog. Shortcuts are ignored while typing in a field.
 
 ## Routes
 
