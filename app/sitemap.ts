@@ -13,6 +13,7 @@ export function sitemapAddresses(): string[] {
     "/projects",
     ...PROJECTS.map((project) => `/projects/${project}`),
     "/system",
+    "/privacy",
     ...siteData().documents.map((doc) => doc.address),
   ];
 }
