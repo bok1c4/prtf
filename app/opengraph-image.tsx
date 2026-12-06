@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { personal, positioning, SITE } from "@/data";
 
+/** Made once at build time: the site is exported as static files (ADR-0001). */
+export const dynamic = "force-static";
+
 export const alt = SITE.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

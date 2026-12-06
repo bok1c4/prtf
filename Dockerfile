@@ -1,29 +1,18 @@
-# Stage 1: Build
+# Stage 1: build the static files
 FROM node:lts-alpine AS builder
 WORKDIR /app
 
-COPY package.json bun.lock* ./
-RUN npm install --frozen-lockfile
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 COPY . .
 RUN npm run build
 
-# Stage 2: Production
-FROM node:lts-alpine AS runner
-WORKDIR /app
+# Stage 2: serve them. No Node at run time: the site is static files only
+# (R-060; ADR-0001 of the site's design).
+FROM nginx:alpine AS runner
 
-ENV NODE_ENV=production
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/out /usr/share/nginx/html
 
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
-
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-
-USER nextjs
 EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
-CMD ["node", "server.js"]

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-06: the site is exported as static files
+
+Task T-01 of the site's design in the portfolio workspace (R-001, R-060; ADR-0001 there). Every page was already made at build time; now the build writes the whole site as static files to `out/`, so nothing can run on a server. Every address answers as before.
+
+- **`next.config.ts`**: `output: "export"` instead of `"standalone"`.
+- **Route files**: `icon.tsx`, `opengraph-image.tsx`, `robots.ts` and `sitemap.ts` are marked static; the icon and the sharing image are made once at build, as PNG files.
+- **Docker**: the image builds with `npm ci` from `package-lock.json` and serves `out/` with nginx on port 3000 (`nginx.conf`). No Node at run time. Checked by hand: every existing address answers, an unknown one gets the 404 page.
+- **Tests** (`tests/build/`): the built folder holds no server code, every existing address answers, every existing home page section is there, and the two images are PNG files.
+
 ## 2026-12-06: tests and CI
 
 The site is now the `site` project of the portfolio workspace, whose brief, spec and design the owner approved on 2026-12-04 and 2026-12-06. This is the first task of its build (T-02 of `site/docs/design.md` there). Nothing visitors see changes.

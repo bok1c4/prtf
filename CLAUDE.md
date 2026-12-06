@@ -64,7 +64,7 @@ Without local Bun or Node, build in a container: `docker run --rm -v "$PWD:/app"
 - **Links**: use `components/ui/SmartLink.tsx` (or `ButtonLink`) rather than raw `<a>`/`Link`; it handles external links (new tab plus screen-reader note), hash and mailto links, and static files.
 - `lib/utils.ts` exports `cn()` (clsx + tailwind-merge), used by the ui primitives.
 - TypeScript path alias: `@/*` → project root
-- `next.config.ts` sets `output: "standalone"` for Docker
+- `next.config.ts` sets `output: "export"`: `npm run build` writes the whole site as static files to `out/`, and nothing runs on a server (R-060). A route file must therefore be static: `icon.tsx`, `opengraph-image.tsx`, `robots.ts` and `sitemap.ts` say `export const dynamic = "force-static"`, and a new route that needs a request at run time will not build.
 
 ## Content rules
 
@@ -97,7 +97,7 @@ Keep about one line of spare room at the bottom of the page, and check a Firefox
 
 ## Docker
 
-Multi-stage build on `node:lts-alpine`: stage 1 runs `npm install` and `npm run build` (Bun is not in the image), stage 2 runs `node server.js` from the standalone output on port 3000. The Dockerfile copies only `package.json` and `bun.lock`, so npm resolves versions from the ranges in `package.json`; `package-lock.json` is tracked but not used by the image. The `--frozen-lockfile` flag on that `npm install` is a Bun flag that npm ignores. To pin the image to the lockfile, copy `package-lock.json` and use `npm ci`.
+Multi-stage build: stage 1 on `node:lts-alpine` runs `npm ci` from `package-lock.json` and `npm run build`; stage 2 is `nginx:alpine` serving `out/` on port 3000 with `nginx.conf`, which answers addresses as production does (`/resume` is `resume.html`, unknown addresses get `404.html` with status 404, the icon and the sharing image are `image/png`). There is no Node at run time. Run it with `docker build -t prtf . && docker run --rm -p 3000:3000 prtf`.
 
 ## Engineering Approach
 
