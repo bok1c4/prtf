@@ -15,7 +15,7 @@ export default function ProjectHint() {
   return (
     <p className="mt-2 text-[14px] text-ink-2" data-project-hint>
       It may have been renamed: see the documents of{" "}
-      <SmartLink href={`/projects/${project}`} className="text-gb-aqua hover:underline">
+      <SmartLink href={`/projects/${project}`} className="text-gb-aqua underline underline-offset-2">
         {project}
       </SmartLink>
       .

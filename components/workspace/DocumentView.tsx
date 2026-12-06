@@ -16,13 +16,13 @@ export default function DocumentView({ doc, back }: { doc: Document; back: { hre
       <Pane title={doc.file.toLowerCase()} labelledBy="doc-source">
         <Prompt path="~/workspace" command={`cat ${doc.file}`} />
         <p id="doc-source" className="mt-3 text-[13px] text-muted">
-          <SmartLink href={back.href} className="text-gb-aqua hover:underline">
+          <SmartLink href={back.href} className="text-gb-aqua underline underline-offset-2">
             {back.label}
           </SmartLink>
           {" · "}
           <span className="sr-only">{title}: </span>
           {doc.file} at commit{" "}
-          <SmartLink href={githubUrl(doc.file)} className="text-gb-aqua hover:underline" data-commit={commit}>
+          <SmartLink href={githubUrl(doc.file)} className="text-gb-aqua underline underline-offset-2" data-commit={commit}>
             {shortCommit()}
           </SmartLink>
         </p>

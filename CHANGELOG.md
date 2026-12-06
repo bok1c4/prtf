@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-06: the home page opens with the AI portfolio
+
+Task T-13 of the site's design in the portfolio workspace (R-001, R-002; the owner's answers to site OQ-028 and OQ-036 there).
+
+- **`sections/AiPortfolio.tsx`**: a new first section above the hero: "AI portfolio", the text the owner approved (`data/portfolio.ts`), and links to the projects page and the system page. The hero and every other section are unchanged.
+- **`CLAUDE.md`**: the rule that keeps AI out of the hero stays; it now says that the page opens with this block above the hero. **`CONTENT_REVIEW.md`** records the approval and what the text rests on.
+- The block gains a link to the Ask page when that page is live (slice 3).
+
+## 2026-12-06: accessibility, narrow screens and keyboard checked on every kind of page
+
+Task T-15 of the site's design in the portfolio workspace (R-025, R-061, R-062). An automatic check (axe, WCAG 2.2 level AA) now runs on one page of each kind in CI, and a fault fails the run; so do sideways scrolling at 360 pixels and the keyboard paths. It found faults on the existing pages too, fixed here with no change to the copy:
+
+- **Contrast**: the line numbers of the home page's editor buffer use `--muted` instead of `bg4`; the status line's muted items (`? help`, `: shell`) use `fg3` on its lighter background; "(working knowledge)" in Skills uses `--muted`.
+- **Target size**: the `repository` and `live demo` links of the project cards are 24 pixels tall.
+- **Shell**: its output area can be reached and scrolled with the keyboard, and is named "Shell output".
+- **New pages**: links are underlined, and long file names wrap on a phone.
+
 ## 2026-12-06: privacy note
 
 Task T-14 of the site's design in the portfolio workspace (R-022; the owner's answer to site OQ-024 there: page-view counts stay, with a note).

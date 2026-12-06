@@ -30,10 +30,10 @@ export default function SystemPage() {
         <ul className="space-y-1" data-shared-documents>
           {others.map((doc) => (
             <li key={doc.file}>
-              <SmartLink href={doc.address} className="text-gb-aqua hover:underline">
+              <SmartLink href={doc.address} className="text-gb-aqua underline underline-offset-2">
                 {documentTitle(doc)}
               </SmartLink>
-              <span className="ml-2 text-[13px] text-muted">{doc.file}</span>
+              <span className="ml-2 break-all text-[13px] text-muted">{doc.file}</span>
             </li>
           ))}
         </ul>
@@ -43,7 +43,7 @@ export default function SystemPage() {
           <p id="architecture-source" className="text-[13px] text-muted">
             <span className="sr-only">System architecture: </span>
             {architecture.file} at commit{" "}
-            <SmartLink href={githubUrl(architecture.file)} className="text-gb-aqua hover:underline" data-commit={commit}>
+            <SmartLink href={githubUrl(architecture.file)} className="text-gb-aqua underline underline-offset-2" data-commit={commit}>
               {shortCommit()}
             </SmartLink>
           </p>

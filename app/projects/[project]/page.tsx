@@ -41,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
           lede={purposes[project] ?? "Purpose could not be read."}
         />
         <p className="text-[13px]">
-          <SmartLink href="/projects" className="text-gb-aqua hover:underline">
+          <SmartLink href="/projects" className="text-gb-aqua underline underline-offset-2">
             all projects
           </SmartLink>
         </p>
@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
           </p>
         ) : (
           <p className="mt-3" data-status-unreadable>
-            The status could not be read. <SmartLink href={statusLink} className="text-gb-aqua hover:underline">Read the status file</SmartLink>.
+            The status could not be read. <SmartLink href={statusLink} className="text-gb-aqua underline underline-offset-2">Read the status file</SmartLink>.
           </p>
         )}
         {status.gates ? (
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
         ) : (
           status.phase && (
             <p className="mt-3" data-gates-unreadable>
-              The gate table could not be read. <SmartLink href={statusLink} className="text-gb-aqua hover:underline">Read the status file</SmartLink>.
+              The gate table could not be read. <SmartLink href={statusLink} className="text-gb-aqua underline underline-offset-2">Read the status file</SmartLink>.
             </p>
           )
         )}
@@ -96,10 +96,10 @@ export default async function ProjectPage({ params }: Props) {
         <ul className="mt-4 space-y-1" data-documents>
           {documents.map((doc) => (
             <li key={doc.file}>
-              <SmartLink href={doc.address} className="text-gb-aqua hover:underline">
+              <SmartLink href={doc.address} className="text-gb-aqua underline underline-offset-2">
                 {documentTitle(doc)}
               </SmartLink>
-              <span className="ml-2 text-[13px] text-muted">{doc.file.slice(project.length + 1)}</span>
+              <span className="ml-2 break-all text-[13px] text-muted">{doc.file.slice(project.length + 1)}</span>
             </li>
           ))}
         </ul>
