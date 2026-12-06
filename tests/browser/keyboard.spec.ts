@@ -3,6 +3,12 @@
 // with slice 3.
 import { expect, test, type Page } from "@playwright/test";
 
+/** Shortcuts work once the page's scripts have loaded, as for a visitor. */
+async function ready(page: Page, address: string) {
+  await page.goto(address);
+  await page.waitForLoadState("networkidle");
+}
+
 async function tabTo(page: Page, name: RegExp, limit = 80) {
   for (let i = 0; i < limit; i++) {
     await page.keyboard.press("Tab");
@@ -24,20 +30,22 @@ test("r062_from_the_projects_list_to_a_document_by_keys", async ({ page }) => {
 });
 
 test("r062_new_shortcuts_open_the_new_pages", async ({ page }) => {
-  await page.goto("/");
+  await ready(page, "/");
   await page.keyboard.press("g");
   await page.keyboard.press("p");
   await expect(page).toHaveURL(/\/projects$/);
+  await page.waitForLoadState("networkidle");
   await page.keyboard.press("g");
   await page.keyboard.press("y");
   await expect(page).toHaveURL(/\/system$/);
 });
 
 test("r062_existing_shortcuts_still_work", async ({ page }) => {
-  await page.goto("/projects");
+  await ready(page, "/projects");
   await page.keyboard.press("g");
   await page.keyboard.press("r");
   await expect(page).toHaveURL(/\/resume$/);
+  await page.waitForLoadState("networkidle");
   await page.keyboard.press("?");
   await expect(page.getByRole("dialog")).toBeVisible();
 });
