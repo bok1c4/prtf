@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-06: project, document and system pages
+
+Task T-10 of the site's design in the portfolio workspace (R-003 to R-011, R-015, R-019). New pages; the existing ones are unchanged. Navigation to them comes with T-12.
+
+- **`/projects`**: the seven projects, each with its purpose in one sentence and its phase.
+- **`/projects/<project>`**: the purpose, the phase and the gate table as written in the project's `STATUS.md` (or "could not be read" with a link to the file), and links to every document. No eval or demo part until one exists.
+- **`/projects/<project>/docs/<path>`** and **`/system/docs/<name>`**: each workspace document as a page, whole, naming the commit it was built from and linking to the file on GitHub at that commit.
+- **`/system`**: how the projects fit together, from `shared/ARCHITECTURE.md`, with links to the shared documents.
+- **Styles** for rendered documents in `app/globals.css`; wide tables scroll in their own box, and a row reached by its anchor stays clear of the top bar.
+- **CI** builds from the synthetic fixture workspace, so the tests do not depend on what the real workspace holds that day.
+- The new pages' short introductions (the lede of `/projects` and `/system`) are copy for the owner to approve.
+
+## 2026-12-06: workspace documents as page content
+
+Task T-09 of the site's design in the portfolio workspace (R-010 to R-014, R-064). Nothing visitors see changes yet; the pages come with T-10.
+
+- **`lib/workspace/markdown.ts`** turns a workspace document into HTML at build time, with `unified` and `remark`/`rehype` (build-time only, nothing is sent to the browser). The whole file is shown. Raw HTML in a document is shown as its characters and never passed through. Headings get GitHub-style anchors. A link to another document leads to its page on the site; a link to any other file leads to it on GitHub at the built commit. A link with an unsafe scheme is shown as text, and an image as a link to it, so a page loads nothing from another host. `D-NNN` and `C-NNN` in running text link to their row on the decisions or contracts page when that row exists, and register rows get those anchors. Mermaid blocks stay marked for drawing (T-11).
+- **Tests** on a fixture document with every kind of content, the broken cases included. Tried once on all 78 real documents: about two seconds.
+
+## 2026-12-06: reading statuses and documents from the workspace
+
+Tasks T-07 and T-08 of the site's design in the portfolio workspace (R-003, R-005 to R-007, R-009, R-017, R-068). Nothing visitors see changes yet; the pages that use these come with T-10.
+
+- **`lib/workspace/projects.ts`**: the seven projects, and each one's purpose: the first sentence of its row in the workspace README's table "What is in here".
+- **`lib/workspace/status.ts`**: a project's phase and gate table from its `STATUS.md`. Anything not in the fixed form is "could not be read", never guessed.
+- **`lib/workspace/documents.ts`**: which workspace files become pages (each project's brief, spec, status, changelog, open questions and every Markdown file under `docs/` and `contracts/`; every Markdown file of `shared/`; the root README), their addresses, and a reader that refuses any other file. `CLAUDE.md` files get no page.
+- **`tests/fixtures/workspace/`**: a small synthetic workspace with the broken cases. Tried once against the real workspace as well: 78 documents, every status read.
+
 ## 2026-12-06: the build reads the portfolio workspace
 
 Task T-05 of the site's design in the portfolio workspace (R-020, R-021; ADR-0002 and ADR-0003 there), first half. Nothing visitors see changes yet.
