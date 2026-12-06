@@ -52,7 +52,7 @@ export default function Capabilities() {
                       </span>
                       {item.name}
                       {item.secondary && (
-                        <span className="text-gb-bg4"> (working knowledge)</span>
+                        <span className="text-muted"> (working knowledge)</span>
                       )}
                     </li>
                   );

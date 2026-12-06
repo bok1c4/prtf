@@ -27,7 +27,7 @@ export default function ProjectsPage() {
         <ul className="divide-y divide-line" data-projects>
           {PROJECTS.map((project) => (
             <li key={project} className="py-4" data-project={project}>
-              <SmartLink href={`/projects/${project}`} className="font-bold text-gb-aqua hover:underline">
+              <SmartLink href={`/projects/${project}`} className="font-bold text-gb-aqua underline underline-offset-2">
                 {project}
               </SmartLink>
               <span className="ml-3 text-[13px] text-muted" data-phase>

@@ -12,7 +12,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="text-xs leading-5 text-muted">
         <p className="text-gb-purple">{project.slug}/</p>
         {project.repo ? (
-          <SmartLink href={project.repo} external className="link-inline">
+          <SmartLink href={project.repo} external className="link-inline inline-block py-1">
             repository ↗
           </SmartLink>
         ) : (
@@ -20,7 +20,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
         {project.demo && (
           <p>
-            <SmartLink href={project.demo} external className="link-inline">
+            <SmartLink href={project.demo} external className="link-inline inline-block py-1">
               live demo ↗
             </SmartLink>
           </p>
@@ -29,7 +29,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="min-w-0">
         <h3 className="text-[15px] leading-snug font-bold text-ink">
           {project.repo ? (
-            <SmartLink href={project.repo} external className="link-inline">
+            <SmartLink href={project.repo} external className="link-inline inline-block py-1">
               {project.title}
             </SmartLink>
           ) : (

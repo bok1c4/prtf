@@ -203,7 +203,8 @@
     padding: 0.05rem 0;
   }
   .gutter {
-    color: var(--gb-bg4);
+    /* --muted, not bg4: line numbers must meet 4.5:1 (R-025). */
+    color: var(--muted);
     text-align: right;
     user-select: none;
     font-size: 0.8rem;
@@ -462,3 +463,6 @@
 .doc .diagram { margin: 1em 0; overflow-x: auto; }
 .doc .diagram svg { max-width: 100%; height: auto; }
 .doc .diagram summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+
+/* On the status line's lighter background --muted is under 4.5:1 (R-025). */
+.statusline .text-muted { color: var(--gb-fg3); }

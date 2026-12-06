@@ -595,6 +595,8 @@ export default function Terminal() {
       <div
         ref={scrollRef}
         role="log"
+        aria-label="Shell output"
+        tabIndex={0}
         aria-live="polite"
         aria-relevant="additions"
         className="term-out min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-4"
