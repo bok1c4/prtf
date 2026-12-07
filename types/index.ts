@@ -107,20 +107,5 @@ export interface AiItem {
   detail: string;
 }
 
-export interface AiWorkflow {
-  intro: string;
-  loop: AiLoopStep[];
-  prompting: { summary: string; practices: string[] };
-  claudeCode: { summary: string; items: AiItem[] };
-  mcp: { summary: string; items: AiItem[] };
-}
 
-export interface HomeLabItem {
-  label: string;
-  detail: string;
-}
 
-export interface HomeLab {
-  intro: string;
-  items: HomeLabItem[];
-}

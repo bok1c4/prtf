@@ -46,10 +46,13 @@ describe("the built site", () => {
     expect(found).toEqual({ file: join(OUT, file), status: 200 });
   });
 
-  it("r001_home_keeps_every_existing_section", () => {
+  it("r001_home_keeps_its_sections_and_drops_the_three_removed", () => {
     const home = readFileSync(join(OUT, "index.html"), "utf8");
-    for (const id of ["work", "experience", "capabilities", "ai", "homelab", "about", "contact"]) {
+    for (const id of ["work", "experience", "about", "contact"]) {
       expect(home, `section #${id}`).toContain(`id="${id}"`);
+    }
+    for (const id of ["capabilities", "ai", "homelab", "portfolio"]) {
+      expect(home, `section #${id}`).not.toContain(`id="${id}"`);
     }
     // The introduction: the hero with the shell.
     expect(home).toContain('id="terminal-input"');

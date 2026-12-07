@@ -1,23 +1,50 @@
-// R-002: the home page shows, before any other section, an introduction to
-// the AI portfolio that links to the projects list. R-001 is in
-// static-export.test.ts.
+// R-002 (S-2, S-4): the home page opens with the hero, then Work with every
+// project once under its category; R-078 rule 1: exactly these sections.
 import { describe, expect, it } from "vitest";
-import { portfolio } from "@/data/portfolio";
+import { work } from "@/data/work";
 import { page } from "../support/built-page";
 
+const sectionIds = (html: string) => [...html.matchAll(/<section[^>]*\sid="([a-z]+)"/g)].map((m) => m[1]);
+
 describe("home page", () => {
-  it("r002_first_section_is_the_ai_portfolio_with_a_link_to_projects", async () => {
+  it("r002_hero_comes_first_then_work", async () => {
     const main = (await page("/")).html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
-    const firstSection = main.match(/<section[\s\S]*?<\/section>/)?.[0] ?? "";
-    expect(firstSection).toContain('id="portfolio"');
-    expect(firstSection).toContain(portfolio.heading);
-    expect(firstSection).toContain('href="/projects"');
-    expect(main.indexOf('id="portfolio"')).toBeLessThan(main.indexOf('id="terminal-input"'));
+    expect(main.indexOf('id="terminal-input"')).toBeGreaterThan(0);
+    expect(main.indexOf('id="terminal-input"')).toBeLessThan(main.indexOf('id="work"'));
   });
 
-  it("r002_wording_is_the_approved_text", async () => {
+  it("r078_home_has_exactly_these_sections_in_order", async () => {
+    expect(sectionIds((await page("/")).html)).toEqual(["work", "experience", "about", "contact"]);
+  });
+
+  it("s4_work_has_the_four_categories_in_order", async () => {
+    const { html } = await page("/");
+    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["ai-systems", "web", "backend", "systems"]);
+  });
+
+  it("s4_every_project_appears_once", async () => {
+    const { html } = await page("/");
+    const cards = [...html.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
+    const expected = work.flatMap((c) => c.entries.map((e) => (e.kind === "workspace" ? e.project : e.name)));
+    expect(cards).toEqual(expected);
+    expect(new Set(cards).size).toBe(cards.length);
+    for (const p of ["platform", "evals", "site", "ask-boris", "odoo-copilot", "doc-intake", "incident-agent"]) expect(cards).toContain(p);
+  });
+
+  it("s4_tokos_is_under_web_and_links_its_page", async () => {
+    const { html } = await page("/");
+    const web = html.slice(html.indexOf('data-category="web"'), html.indexOf('data-category="backend"'));
+    expect(web).toContain('data-card="Tokos admin panel"');
+    expect(web).toContain('href="/projects/tokos-admin-panel"');
+  });
+
+  it("r070_crypto_store_is_not_shown", async () => {
     const { text } = await page("/");
-    expect(text).toContain(portfolio.text);
-    expect(portfolio.text).not.toMatch(/—/); // no em dash, the site's copy rule
+    expect(text.toLowerCase()).not.toContain("crypto payments");
+  });
+
+  it("s4_projects_page_shows_the_same_categories", async () => {
+    const { html } = await page("/projects");
+    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["ai-systems", "web", "backend", "systems"]);
   });
 });

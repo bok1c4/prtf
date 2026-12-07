@@ -54,7 +54,7 @@ test("r062_existing_shortcuts_still_work", async ({ page }) => {
 
 test("r062_top_bar_tabs_reach_the_new_pages", async ({ page }) => {
   await page.goto("/");
-  await tabTo(page, /^7:projects$/);
+  await tabTo(page, /^\d:projects$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projects$/);
 });

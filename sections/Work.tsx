@@ -1,11 +1,12 @@
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Prompt from "@/components/ui/Prompt";
-import ProjectCard from "@/components/ProjectCard";
-import { positioning, projects } from "@/data";
+import WorkList from "@/components/WorkList";
+import { positioning } from "@/data";
+import { work } from "@/data/work";
 
 export default function Work() {
-  const withCode = projects.filter((project) => project.repo).length;
+  const count = work.reduce((n, c) => n + c.entries.length, 0);
   return (
     <Pane id="work" title="~/work" labelledBy="work-title">
       <SectionHeader
@@ -13,13 +14,9 @@ export default function Work() {
         path="~/work"
         command="ls -la"
         title="Projects"
-        lede={`${projects.length} projects, ${withCode} with public code. Client work is under Experience.`}
+        lede={`${count} projects in ${work.length} groups. Each one's page shows its architecture and how it was built. Client work is under Experience.`}
       />
-      <ul className="divide-y divide-line border-y border-line">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </ul>
+      <WorkList />
 
       <div className="mt-8">
         <Prompt path="~/work" command="cat working-with-people.md" />

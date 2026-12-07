@@ -11,27 +11,21 @@ import {
 import { useRouter } from "next/navigation";
 import PixelIcon from "@/components/PixelIcon";
 import {
-  aiWorkflow,
   education,
-  homelab,
   personal,
   positioning,
   projects,
   roles,
   SITE,
-  skillGroups,
 } from "@/data";
 
 type Line = { id: number; kind: "cmd" | "out" | "err" | "sys"; text: string };
 
 const FILES = [
   "about.md",
-  "ai-workflow.md",
   "contact.md",
   "experience.md",
-  "infra.md",
   "resume.txt",
-  "skills/",
   "work/",
 ];
 
@@ -44,12 +38,9 @@ const COMMANDS = [
   "git",
   "neofetch",
   "whoami",
-  "skills",
-  "infra",
   "contact",
   "resume",
   "cv",
-  "ai",
   "clear",
   "pwd",
   "echo",
@@ -59,7 +50,7 @@ const COMMANDS = [
   "theme",
 ];
 
-const QUICK = ["help", "ls work", "git log", "skills", "cat about.md"];
+const QUICK = ["help", "ls work", "git log", "cat about.md"];
 
 const PALETTE = "__palette__";
 const NEOFETCH = "__neofetch__";
@@ -90,19 +81,17 @@ function help(): string[] {
   return [
     "prtf-sh: available commands",
     "  help               this list",
-    "  ls [work|skills]   list files, projects, or skill groups",
-    "  cat <file>         about.md · experience.md · ai-workflow.md · infra.md · contact.md · resume.txt · work/<slug>",
+    "  ls [work]          list files or projects",
+    "  cat <file>         about.md · experience.md · contact.md · resume.txt · work/<slug>",
     "  open <slug>        jump to a project (tab completes)",
     "  git log            experience as commits",
     "  neofetch           who is this",
-    "  skills             skill tree",
-    "  infra              home lab: self-hosted infrastructure and free-time projects",
     "  contact            how to reach me",
     "  cv                 download the CV",
     "  resume             open the resume page",
     "  clear              clear the screen (ctrl+l)",
     "",
-    "keys: ↑/↓ history · tab completion · : focuses this shell · g + h/w/e/s/a/l/c/p/y/r/d jumps · ? help",
+    "keys: ↑/↓ history · tab completion · : focuses this shell · g + h/w/e/c/p/y/r/d jumps · ? help",
   ];
 }
 
@@ -116,34 +105,7 @@ function listWork(): string[] {
   ];
 }
 
-function listSkills(): string[] {
-  return [
-    "skills/",
-    ...skillGroups.map(
-      (group) =>
-        `  ${pad(group.category.toLowerCase() + "/", 12)}${group.primary
-          .map((item) => item.name)
-          .join(", ")}`,
-    ),
-  ];
-}
 
-function skillTree(): string[] {
-  const out: string[] = ["skills/"];
-  skillGroups.forEach((group, gi) => {
-    const last = gi === skillGroups.length - 1;
-    out.push(`${last ? "└── " : "├── "}${group.category}`);
-    const items = [
-      ...group.primary.map((item) => item.name),
-      ...(group.secondary ?? []).map((item) => `${item.name} (working knowledge)`),
-    ];
-    items.forEach((item, ii) => {
-      const lastItem = ii === items.length - 1;
-      out.push(`${last ? "    " : "│   "}${lastItem ? "└── " : "├── "}${item}`);
-    });
-  });
-  return out;
-}
 
 function gitLog(): string[] {
   return [
@@ -170,14 +132,6 @@ function experience(): string[] {
   ];
 }
 
-function infra(): string[] {
-  const width = Math.max(...homelab.items.map((item) => item.label.length)) + 2;
-  return [
-    homelab.intro,
-    "",
-    ...homelab.items.map((item) => `${pad(item.label + ":", width)}${item.detail}`),
-  ];
-}
 
 function projectDetail(slug: string): string[] | null {
   const project = projects.find((item) => item.slug === slug);
@@ -208,31 +162,6 @@ function catFile(name: string): { out: string[]; err?: boolean; nav?: string } {
           ...positioning.person.map((fact) => `  - ${fact}`),
         ],
       };
-    case "ai-workflow.md":
-      return {
-        out: [
-          "# how I work with AI",
-          aiWorkflow.intro,
-          "",
-          "## loop",
-          ...aiWorkflow.loop.map(
-            (step, index) => `  ${index + 1}. ${pad(step.step, 9)} ${step.detail}`,
-          ),
-          "",
-          "## prompting",
-          ...aiWorkflow.prompting.practices.map((item) => `  - ${item}`),
-          "",
-          "## day to day",
-          ...aiWorkflow.claudeCode.items.map(
-            (item) => `  - ${item.name}: ${item.detail}`,
-          ),
-          "",
-          "## real systems",
-          ...aiWorkflow.mcp.items.map((item) => `  - ${item.name}: ${item.detail}`),
-        ],
-      };
-    case "infra.md":
-      return { out: infra() };
     case "contact.md":
       return {
         out: [
@@ -249,8 +178,6 @@ function catFile(name: string): { out: string[]; err?: boolean; nav?: string } {
     case "resume.txt":
     case "resume":
       return { out: ["opening /resume ..."], nav: "/resume" };
-    case "skills":
-    case "skills/":
     case "work":
     case "work/":
       return { out: [`cat: ${clean}: Is a directory`], err: true };
@@ -295,7 +222,6 @@ function run(raw: string, history: string[]): Result {
       const target = (args[0] ?? "~").replace(/\/$/, "");
       if (["~", ".", ""].includes(target)) return { out: [FILES.join("  ")] };
       if (target === "work") return { out: listWork() };
-      if (target === "skills") return { out: listSkills() };
       return {
         out: [`ls: cannot access '${args[0]}': No such file or directory`],
         err: true,
@@ -328,20 +254,12 @@ function run(raw: string, history: string[]): Result {
           `${personal.name}: ${positioning.taglineLead} · ${positioning.taglineFocus}. ${personal.location}.`,
         ],
       };
-    case "skills":
-    case "tree":
-      return { out: skillTree() };
-    case "infra":
-    case "homelab":
-      return { out: infra() };
     case "contact":
       return catFile("contact.md");
     case "resume":
       return catFile("resume.txt");
     case "cv":
       return { out: ["downloading Boris_Nikolic_CV.pdf ..."], download: "/Boris_Nikolic_CV.pdf" };
-    case "ai":
-      return catFile("ai-workflow.md");
     case "clear":
       return { out: [], clear: true };
     case "pwd":
@@ -480,7 +398,7 @@ export default function Terminal() {
       "",
       PALETTE,
       "",
-      "type `help` to list commands. try: ls work · git log · skills",
+      "type `help` to list commands. try: ls work · git log · cat about.md",
     ];
     setLines(
       intro.map((text, index) => ({

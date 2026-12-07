@@ -10,7 +10,7 @@ describe("projects list", () => {
     const { status, html } = await page("/projects");
     expect(status).toBe(200);
     for (const p of PROJECTS) expect(html).toContain(`href="/projects/${p}"`);
-    expect(html.match(/data-project="/g)).toHaveLength(7);
+    for (const p of PROJECTS) expect(html).toContain(`data-card="${p}"`);
   });
 
   it("r003_each_entry_has_its_phase_and_purpose", async () => {
@@ -18,7 +18,7 @@ describe("projects list", () => {
     expect(text).toContain("evals phase: Spec");
     expect(text).toContain("Fixture project evals, made up for the tests.");
     expect(text).not.toContain("It has a second sentence.");
-    expect(text).toContain("incident-agent status could not be read Purpose could not be read.");
+    expect(text).toContain("incident-agent Purpose could not be read.");
   });
 });
 
