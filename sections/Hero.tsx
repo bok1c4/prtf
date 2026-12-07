@@ -32,6 +32,14 @@ export default function Hero() {
         </p>
       ),
     },
+    {
+      key: "role-line",
+      content: (
+        <p className="text-[15px] leading-snug text-ink-2" data-role-line>
+          {positioning.roleLine}
+        </p>
+      ),
+    },
     { key: "subline", content: <p className="eyebrow">{positioning.subline}</p> },
     blank("b1"),
     ...positioning.highlights.map<BufferLine>((item) => ({

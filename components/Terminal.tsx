@@ -114,7 +114,7 @@ function gitLog(): string[] {
       (role) => `${pad(role.period, 16)}${role.title}, ${role.company}`,
     ),
     "",
-    `education  ${education.degree}, ${education.institution} (${education.status.toLowerCase()})`,
+    `education  ${education.degree}, ${education.institution}`,
   ];
 }
 
@@ -128,7 +128,7 @@ function experience(): string[] {
       ...role.highlights.map((item) => `  - ${item}`),
       "",
     ]),
-    `education: ${education.degree}, ${education.institution}, ${education.status.toLowerCase()}`,
+    `education: ${education.degree}, ${education.institution}`,
   ];
 }
 

@@ -9,12 +9,12 @@ import {
   languages,
   personal,
   positioning,
-  projects,
   resume,
   roles,
   SITE,
   skillGroups,
 } from "@/data";
+import { siteData, type Project } from "@/lib/workspace/site-data";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -30,7 +30,7 @@ const cvFont = Carlito({
   variable: "--font-cv",
 });
 
-const bareUrl =(url: string) =>
+const bareUrl = (url: string) =>
   url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 /** "a, b, c; working knowledge of d, e" (or "a, b; usage"), straight from the site's groups. */
@@ -39,6 +39,27 @@ function skillLine(group: (typeof skillGroups)[number]) {
   const secondary = (group.secondary ?? []).map((item) => item.name).join(", ");
   const line = secondary ? `${primary}; working knowledge of ${secondary}` : primary;
   return group.usage ? `${line}; ${group.usage}` : line;
+}
+
+/** A site address in full, so the link works in the PDF too. */
+const absolute = (href: string) => (href.startsWith("/") ? `${SITE.url}${href}` : href);
+
+/** R-079: ask-boris, evals and platform with their phase from the workspace
+    (the phase on their project page), then one or two others. */
+function selectedProjects() {
+  const { purposes, statuses } = siteData();
+  const workspace = resume.workspace.map((name) => {
+    const p = name as Project;
+    return {
+      name,
+      meta: statuses[p]?.phase ? `phase: ${statuses[p].phase}` : "phase could not be read",
+      phase: statuses[p]?.phase ?? "",
+      purpose: purposes[p] ?? "Purpose could not be read.",
+      href: absolute(`/projects/${name}`),
+    };
+  });
+  const others = resume.others.map((o) => ({ ...o, phase: undefined, href: absolute(o.href) }));
+  return [...workspace, ...others];
 }
 
 export default function ResumePage() {
@@ -62,9 +83,10 @@ export default function ResumePage() {
       <article className={`resume ${cvFont.variable} rounded-[3px] border border-line-strong bg-canvas px-5 py-6 text-ink sm:px-8 sm:py-8 print:rounded-none print:border-0 print:p-0`}>
         <header>
           <h1 className="text-2xl leading-tight font-bold">{personal.name}</h1>
-          <p className="mt-1 text-[15px] text-ink-2">
+          <p className="mt-1 text-[15px] text-ink-2" data-headline>
             {positioning.taglineLead} · {positioning.taglineFocus}
           </p>
+          <p className="mt-1 text-[13.5px] text-ink-2" data-role-line>{positioning.roleLine}</p>
           <p className="mt-1 text-[13.5px] text-ink-2">{positioning.subline}</p>
           <p className="mt-1 text-[13.5px] text-ink-2">
             <a href={`mailto:${personal.email}`}>{personal.email}</a> ·{" "}
@@ -80,9 +102,7 @@ export default function ResumePage() {
 
         <section aria-labelledby="resume-summary">
           <h2 id="resume-summary">Summary</h2>
-          <p className="text-[14px] leading-relaxed text-ink-2">
-            {positioning.summary.join(" ")}
-          </p>
+          <p className="text-[14px] leading-relaxed text-ink-2">{resume.summary}</p>
         </section>
 
         <section aria-labelledby="resume-experience">
@@ -114,35 +134,13 @@ export default function ResumePage() {
         </section>
 
         <section aria-labelledby="resume-projects">
-          <h2 id="resume-projects">Projects</h2>
-          {projects.filter((project) => !project.siteOnly).map((project) => (
-            <article key={project.slug} className="mt-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3>{project.title}</h3>
-                {project.repo ? (
-                  <p className="text-[13px]">
-                    <a href={project.repo}>{bareUrl(project.repo)}</a>
-                  </p>
-                ) : (
-                  project.note && <p className="text-[13px] text-muted">{project.note}</p>
-                )}
-              </div>
-              <p className="text-xs text-muted">{project.stack.join(", ")}</p>
-              <ul className="text-[14px] leading-relaxed text-ink-2">
-                {project.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </section>
-
-        <section aria-labelledby="resume-ai-agents">
-          <h2 id="resume-ai-agents">{resume.aiAgents.title}</h2>
+          <h2 id="resume-projects">Selected projects</h2>
           <ul className="text-[14px] leading-relaxed text-ink-2">
-            {resume.aiAgents.items.map((item) => (
-              <li key={item.lead}>
-                <strong className="font-bold text-ink">{item.lead}</strong> {item.detail}
+            {selectedProjects().map((project) => (
+              <li key={project.name} data-cv-project={project.name} data-phase={project.phase}>
+                <strong className="font-bold text-ink">{project.name}</strong>
+                <span className="text-muted"> · {project.meta}</span> · {project.purpose}{" "}
+                <a href={project.href} className="underline underline-offset-2 print:no-underline">{bareUrl(project.href)}</a>
               </li>
             ))}
           </ul>
@@ -163,8 +161,7 @@ export default function ResumePage() {
         <section aria-labelledby="resume-education">
           <h2 id="resume-education">Education &amp; languages</h2>
           <p className="text-[14px] leading-relaxed text-ink-2">
-            <strong className="font-bold text-ink">{education.degree}</strong> ·{" "}
-            {education.institution} · {education.status}
+            <strong className="font-bold text-ink">{education.degree}</strong> · {education.institution}
           </p>
           <p className="text-[14px] leading-relaxed text-ink-2">{languages.join(" · ")}</p>
         </section>

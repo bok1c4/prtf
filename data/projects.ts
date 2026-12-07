@@ -1,20 +1,10 @@
 import type { Project } from "@/types";
 
-/** In CV order, then site-only projects (`siteOnly`, left off `/resume`).
+/** Earlier projects, shown in Work (`data/work.ts`); the CV picks its own
+ *  in `data/resume.ts`.
  *  Problem statements come from each repository's README, the owner's
  *  description, or the project's brief; highlights are the CV's or the brief's. */
 export const projects: Project[] = [
-  {
-    slug: "rust-store",
-    title: "E-commerce store with crypto payments",
-    problem:
-      "An online store written in Rust that takes cryptocurrency payments, deployed and run on my own server.",
-    stack: ["Rust", "Forgejo", "CI/CD"],
-    highlights: [
-      "Deployed to my own server through a CI/CD pipeline on self-hosted Forgejo.",
-    ],
-    note: "Self-hosted on Forgejo",
-  },
   {
     slug: "snapsyncai",
     title: "SnapSyncAi: AI image-editing SaaS",
@@ -62,7 +52,6 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/bok1c4/fp-arena",
     demo: "https://bok1c4.github.io/fp-arena/",
-    siteOnly: true,
   },
   {
     slug: "rootkit",
@@ -77,7 +66,6 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/bok1c4/rootkit",
     demo: "https://bok1c4.github.io/rootkit/",
-    siteOnly: true,
   },
 ];
 

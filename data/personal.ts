@@ -18,9 +18,11 @@ export const personal: PersonalInfo = {
 
 export const positioning: Positioning = {
   taglineLead: "Software Engineer",
-  taglineFocus: "Backend-focused Full-Stack (Python, Go, PostgreSQL, React)",
+  taglineFocus: "AI systems, web and backend",
+  roleLine:
+    "For AI engineer, forward deployed engineer and full-stack roles · also systems work in C and C++",
   subline:
-    "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time backend, full-stack, or DevOps roles · B2B or employee",
+    "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time · B2B or employee",
   highlights: [
     "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",
@@ -32,14 +34,14 @@ export const positioning: Positioning = {
     "I take features from stakeholder requirements to deployment, usually building something new while maintaining what is already in production, and I keep learning by building, at work and on my own projects. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
   ],
   university:
-    "BSc Software Engineering, Singidunum University, Belgrade. Expected 2027, alongside the work; a master's degree is planned after.",
+    "BSc Software Engineering, Singidunum University, Belgrade, alongside the work; a master's degree is planned after.",
   person: [
     "Sim racing, Counter-Strike, and cars.",
     "The gym, trying to stay in shape.",
     "A good meal: pasta, or anything protein-rich.",
   ],
   contactLede:
-    "Looking for full-time or part-time backend, full-stack, or DevOps roles with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
+    "Looking for AI engineer, forward deployed engineer or full-stack roles, full-time or part-time with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
   workingWith: [
     "Requirements gathered directly from the people who use the software, then turned into a scope both sides understand.",
     "Technical terms and trade-offs explained in plain language, so non-technical stakeholders can decide on priorities and timelines with the full picture.",
@@ -80,11 +82,11 @@ export const positioning: Positioning = {
   ],
   currently: [
     { label: "role", value: "Software Engineer" },
-    { label: "open to", value: "Backend, full-stack, or DevOps · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
+    { label: "open to", value: "AI engineer, forward deployed engineer, or full-stack · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
     { label: "based", value: "Belgrade, Serbia" },
     {
       label: "degree",
-      value: "BSc Software Engineering, Singidunum University, expected 2027",
+      value: "BSc Software Engineering, Singidunum University",
     },
   ],
 };

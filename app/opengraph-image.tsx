@@ -94,7 +94,7 @@ export default async function OpenGraphImage() {
             </div>
           </div>
           <div style={{ display: "flex", fontSize: 22, lineHeight: 1.35, color: "#a89984", marginTop: 8, maxWidth: 1040 }}>
-            {positioning.subline}
+            {positioning.roleLine}
           </div>
         </div>
         <div

@@ -49,7 +49,7 @@ export default function Experience() {
       </ol>
       <p className="mt-6 text-[13.5px] text-muted">
         <span className="text-gb-blue">education:</span> {education.degree},{" "}
-        {education.institution}, {education.status.toLowerCase()}
+        {education.institution}
       </p>
     </Pane>
   );
