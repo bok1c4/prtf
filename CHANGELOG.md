@@ -4,6 +4,14 @@
 
 The name of the account that holds the Tokos repositories was written in `CONTENT_REVIEW.md` and in a test, both public, to keep it off the pages. It is removed from both. `scripts/check-private.mjs` now keeps private names only as SHA-256 hashes, hashes every word of every built page, and fails on a match; CI runs it on the fixture build and, in `verify`, on the real build before every deploy, which covers the workspace's document pages too (R-076). The name remains in this repository's history from the earlier commit.
 
+## 2026-12-07: the home page opens with who you are, then every project by category
+
+Tasks T-33 (part) of the site's design, from amendments S-2 and S-4 that the owner approved on 2026-12-07 (R-001, R-002, R-016, R-078 rules 1 and 2).
+
+- **Home**: the hero first, then Work, Experience, About, Contact. The AI portfolio block, Skills, "How I work with AI" and Home lab are removed, with their tabs (`skills`, `ai`, `lab`), chords (`g s`, `g a`, `g l`) and shell entries (`skills`, `infra`, `ai`, `skills/`, `infra.md`, `ai-workflow.md`).
+- **Work** (and `/projects`): every project once under AI systems, Web, Backend and infrastructure, and Systems (C and C++, Go), each a compact card: name, one sentence, phase or period, links. Tokos is under Web. The crypto-payments store is no longer shown here.
+- **Not yet**: the decoration trimming and the shell's other commands (R-078 rules 4 and 5), the hero's new role line and the CV (R-079), and the pages of the other repositories, each with its own task. The four C and C++ projects join Systems when ask-boris pins them.
+
 ## 2026-12-07: the Tokos admin panel page
 
 Task T-32 of the site's design, from amendments S-2 and S-3 that the owner approved on 2026-12-07 (R-070, R-073, R-076).
