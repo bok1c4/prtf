@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07: the site deploys from its own workflow
+
+Task T-04 of the site's design in the portfolio workspace, with the timer of T-05 (R-020, R-021, R-024, R-025, R-066; ADR-0003 and ADR-0006 there). Needs the owner's one-time setup first (environments, token, variables, required check).
+
+- **`.github/workflows/site.yml`** replaces `test.yml`. `test` as before; `verify` builds from the real workspace, checks one page of each kind for accessibility, and packs the build for Vercel; `deploy` uploads it to production from `main`; `preview` uploads a preview for a pull request after the owner approves the run. Only those two jobs hold the token, and they run none of this repository's code.
+- **Timer**: every 3 hours, `scripts/timer-decision.mjs` asks the live site which workspace commits it was built from and builds only when the workspace moved on.
+- **`vercel.json`**: Vercel no longer builds from Git. **`scripts/vercel-output.mjs`**: every page at its address without `.html`, the two images as PNG, unknown addresses the 404 page.
+- **Real pages** found two faults the fixture had not: tables wider than the page could not be scrolled from the keyboard (they are now focusable and named) and diagram edge labels had too little contrast (they now use the page's colours).
+- **Tests**: the workflow's rules are read from the file (`tests/unit/workflow.test.ts`), and the packing has its own tests.
+
 ## 2026-12-06: the icon and the sharing image are served as images again
 
 Since the static export (T-01) the two files have no extension, and Vercel served them as `application/octet-stream`; a site showing a link preview may refuse the sharing image. `vercel.json` now gives both `image/png`, as `nginx.conf` already does for the Docker image. A test checks the rule (R-001).

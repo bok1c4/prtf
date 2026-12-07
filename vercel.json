@@ -1,7 +1,26 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "headers": [
-    { "source": "/icon", "headers": [{ "key": "Content-Type", "value": "image/png" }] },
-    { "source": "/opengraph-image", "headers": [{ "key": "Content-Type", "value": "image/png" }] }
+    {
+      "source": "/icon",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    },
+    {
+      "source": "/opengraph-image",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    }
   ]
 }

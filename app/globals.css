@@ -466,3 +466,8 @@
 
 /* On the status line's lighter background --muted is under 4.5:1 (R-025). */
 .statusline .text-muted { color: var(--gb-fg3); }
+
+/* Mermaid's dark theme sets edge labels on a dark grey that fails 4.5:1;
+   they use the page's own colours instead (R-025). */
+.doc .diagram .edgeLabel, .doc .diagram .edgeLabel p, .doc .diagram .labelBkg { background-color: var(--canvas) !important; color: var(--ink) !important; }
+.doc .table-box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

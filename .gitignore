@@ -31,3 +31,6 @@ next-env.d.ts
 # browser test output
 /test-results/
 /playwright-report/
+
+# Vercel build output, made by scripts/vercel-output.mjs
+.vercel/

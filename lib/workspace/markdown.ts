@@ -137,7 +137,9 @@ function rehypeTables() {
     });
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "table" || !parent || index === undefined) return;
-      parent.children[index] = { type: "element", tagName: "div", properties: { className: ["table-box"] }, children: [node] };
+      // Focusable and named, so a table wider than the page can be scrolled
+      // from the keyboard (R-025, R-062).
+      parent.children[index] = { type: "element", tagName: "div", properties: { className: ["table-box"], tabIndex: 0, role: "region", ariaLabel: "Table" }, children: [node] };
       return SKIP;
     });
   };
