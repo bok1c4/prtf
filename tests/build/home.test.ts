@@ -19,7 +19,7 @@ describe("home page", () => {
 
   it("s4_work_has_the_four_categories_in_order", async () => {
     const { html } = await page("/");
-    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["ai-systems", "web", "backend", "systems"]);
+    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["systems", "backend", "web", "ai-systems"]);
   });
 
   it("s4_every_project_appears_once", async () => {
@@ -31,9 +31,18 @@ describe("home page", () => {
     for (const p of ["platform", "evals", "site", "ask-boris", "odoo-copilot", "doc-intake", "incident-agent"]) expect(cards).toContain(p);
   });
 
+  it("s5_systems_first_with_the_c_and_cpp_repositories", async () => {
+    const { html } = await page("/");
+    const systems = html.slice(html.indexOf('data-category="systems"'), html.indexOf('data-category="backend"'));
+    for (const repo of ["HTTP-Proxy", "Password-Manager", "micro-http-server", "Server-Client-Communication"]) {
+      expect(systems).toContain(`data-card="${repo}"`);
+      expect(systems).toContain(`href="https://github.com/bok1c4/${repo}"`);
+    }
+  });
+
   it("s4_tokos_is_under_web_and_links_its_page", async () => {
     const { html } = await page("/");
-    const web = html.slice(html.indexOf('data-category="web"'), html.indexOf('data-category="backend"'));
+    const web = html.slice(html.indexOf('data-category="web"'), html.indexOf('data-category="ai-systems"'));
     expect(web).toContain('data-card="Tokos admin panel"');
     expect(web).toContain('href="/projects/tokos-admin-panel"');
   });
@@ -45,6 +54,6 @@ describe("home page", () => {
 
   it("s4_projects_page_shows_the_same_categories", async () => {
     const { html } = await page("/projects");
-    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["ai-systems", "web", "backend", "systems"]);
+    expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["systems", "backend", "web", "ai-systems"]);
   });
 });

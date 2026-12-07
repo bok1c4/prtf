@@ -44,22 +44,21 @@ function skillLine(group: (typeof skillGroups)[number]) {
 /** A site address in full, so the link works in the PDF too. */
 const absolute = (href: string) => (href.startsWith("/") ? `${SITE.url}${href}` : href);
 
-/** R-079: ask-boris, evals and platform with their phase from the workspace
-    (the phase on their project page), then one or two others. */
+/** R-079 (S-5): the CV's projects in order; a workspace project with its
+    phase from the workspace (the phase on its project page). */
 function selectedProjects() {
   const { purposes, statuses } = siteData();
-  const workspace = resume.workspace.map((name) => {
-    const p = name as Project;
+  return resume.selected.map((entry) => {
+    if (!("project" in entry)) return { ...entry, phase: undefined, href: absolute(entry.href) };
+    const p = entry.project as Project;
     return {
-      name,
+      name: entry.project,
       meta: statuses[p]?.phase ? `phase: ${statuses[p].phase}` : "phase could not be read",
       phase: statuses[p]?.phase ?? "",
       purpose: purposes[p] ?? "Purpose could not be read.",
-      href: absolute(`/projects/${name}`),
+      href: absolute(`/projects/${entry.project}`),
     };
   });
-  const others = resume.others.map((o) => ({ ...o, phase: undefined, href: absolute(o.href) }));
-  return [...workspace, ...others];
 }
 
 export default function ResumePage() {

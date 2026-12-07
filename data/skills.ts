@@ -1,20 +1,33 @@
 import type { SkillGroup } from "@/types";
 
-/** Grouped as on the CV. Secondary items are working knowledge. */
+/** Grouped as on the CV (systems first, S-5). Secondary items are working knowledge. */
 export const skillGroups: SkillGroup[] = [
   {
     category: "Languages",
     primary: [
-      { name: "Python" },
-      { name: "Go" },
-      { name: "TypeScript/JavaScript" },
-      { name: "SQL" },
       { name: "C/C++" },
+      { name: "Go" },
+      { name: "Python" },
       { name: "Rust" },
+      { name: "SQL" },
+      { name: "TypeScript/JavaScript" },
     ],
     secondary: [
       { name: "Java (Spring Boot)" },
       { name: "PHP (Laravel)" },
+    ],
+  },
+  {
+    // S-5: from the C and C++ repositories' READMEs and the home lab.
+    category: "Systems & networking",
+    primary: [
+      { name: "POSIX sockets (TCP, poll, select)" },
+      { name: "threads" },
+      { name: "OpenSSL (AES-256-GCM)" },
+      { name: "GnuPG (gpgme)" },
+      { name: "TLS" },
+      { name: "Tor onion services" },
+      { name: "I2P" },
     ],
   },
   {
