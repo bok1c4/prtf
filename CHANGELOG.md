@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07: the Tokos admin panel page
+
+Task T-32 of the site's design, from amendments S-2 and S-3 that the owner approved on 2026-12-07 (R-070, R-073, R-076).
+
+- **`/projects/tokos-admin-panel`**: what it is, the architecture diagram, how it was built and the key decisions, all the owner's approved text in `data/tokos.ts`. It names no client, partner or account and links no repository. Its origin is recorded in `CONTENT_REVIEW.md`.
+- **`/projects`** gains an "Other projects" group, with this page first; the other repositories join it with their own task. The sitemap lists the page.
+- **Tests**: the page's parts and text, no account name or repository link on it, and the private strings recorded in `CONTENT_REVIEW.md` on no page of the site; the accessibility checks include the page.
+
 ## 2026-12-07: project pages lead with the idea and the architecture
 
 Task T-30 of the site's design, from amendment S-2 that the owner approved on 2026-12-07 (R-077), after a prototype of `/projects/platform` shown in chat.
