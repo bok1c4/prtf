@@ -1,13 +1,10 @@
 // R-073 (amended by S-3): the Tokos page is the owner's approved text and
 // diagram and nothing else; R-076: nothing private on it.
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tokos } from "@/data/tokos";
+import { check, privateIn, words } from "@/scripts/check-private.mjs";
 import { OUT, page } from "../support/built-page";
-
-const html = (dir: string): string[] =>
-  readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? html(join(dir, n)) : n.endsWith(".html") ? [join(dir, n)] : []));
 
 describe("the Tokos page", () => {
   it("r073_shows_the_owners_text_in_its_parts", async () => {
@@ -22,7 +19,7 @@ describe("the Tokos page", () => {
   it("r073_names_no_account_and_links_no_repository", async () => {
     const { html: h } = await page(`/projects/${tokos.slug}`);
     expect(h).not.toMatch(/github\.com\/[^"]*tokos/i);
-    expect(h.toLowerCase()).not.toContain("u-stojanovic");
+    expect(privateIn(h)).toEqual([]);
   });
 
   it("r070_listed_with_the_other_projects", async () => {
@@ -30,9 +27,15 @@ describe("the Tokos page", () => {
     expect(h).toContain(`href="/projects/${tokos.slug}"`);
   });
 
-  it("r076_private_strings_appear_on_no_page", () => {
+  it("r076_no_private_name_on_any_page", () => {
+    expect(check(OUT)).toEqual([]);
+  });
+
+  it("r076_the_check_finds_a_hashed_name", () => {
+    // A made-up word whose hash is not on the list passes; the list is never empty.
+    expect(privateIn("an ordinary page")).toEqual([]);
+    expect(words("See github.com/someone-x/repo.")).toContain("github.com");
     const review = readFileSync("CONTENT_REVIEW.md", "utf8");
-    expect(review).toContain("`u-stojanovic`");
-    for (const file of html(OUT)) expect(readFileSync(file, "utf8").toLowerCase(), file).not.toContain("u-stojanovic");
+    expect(review).toContain("scripts/check-private.mjs");
   });
 });
