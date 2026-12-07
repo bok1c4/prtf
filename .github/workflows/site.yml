@@ -1,0 +1,170 @@
+# The site's one workflow (portfolio workspace, site/docs/design.md,
+# "Workflows"; ADR-0003, ADR-0004 superseded by ADR-0006; R-020, R-021,
+# R-024, R-025, R-066). Jobs without a key test, build and check; only
+# `deploy` and `preview` hold the Vercel token, and they run none of this
+# repository's code: they upload the files `verify` built and checked.
+#
+# Rules for every workflow in this repository (tests/unit/workflow.test.ts
+# checks them):
+#   1. Never `pull_request_target` or `workflow_run`.
+#   2. The token is read-only unless a job says otherwise, and only a job
+#      that runs none of this repository's code may hold a key.
+#   3. Every third-party action is pinned to a full commit, its version in a
+#      comment; the Vercel CLI is pinned to a version.
+#   4. Nothing from the event (branch names, titles) goes into a shell
+#      command except through `env:`.
+#
+# Needs, set by the owner once (workspace site/STATUS.md, setup steps):
+# environments `Production` (branch main only) and `Preview` (the owner's
+# approval for every run), each with the secret VERCEL_TOKEN; repository
+# variables VERCEL_ORG_ID and VERCEL_PROJECT_ID.
+
+name: site
+
+on:
+  # Every pull request, also one stacked on another branch, gets a test run.
+  pull_request:
+  push:
+    branches: [main]
+  # Follows the workspace: every 3 hours the timer asks whether the live
+  # site is behind the workspace (R-020, R-021; ADR-0003).
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Timer runs only: build only when the workspace moved on (R-021).
+  changed:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+      workspace_commit: ${{ steps.decide.outputs.workspace_commit }}
+      results_commit: ${{ steps.decide.outputs.results_commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - id: decide
+        run: node scripts/timer-decision.mjs
+
+  test:
+    needs: changed
+    if: ${{ !cancelled() && (needs.changed.result == 'skipped' || needs.changed.outputs.build == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Build from the fixture workspace
+        run: npm run build
+        env:
+          WORKSPACE_DIR: tests/fixtures/workspace
+      - run: npm test
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run test:browser
+
+  # The real build: the workspace now, checked on real pages, packed for
+  # Vercel. A fault in another project's document stops here (R-025).
+  verify:
+    needs: [changed, test]
+    if: ${{ !cancelled() && needs.test.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build from the workspace
+        run: npm run build
+        env:
+          WORKSPACE_COMMIT: ${{ needs.changed.outputs.workspace_commit }}
+          RESULTS_COMMIT: ${{ needs.changed.outputs.results_commit }}
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility on real pages
+        run: npx playwright test tests/browser/real-pages.spec.ts
+        env:
+          REAL_PAGES: "1"
+      - name: Pack for Vercel
+        run: node scripts/vercel-output.mjs out .vercel/output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: .vercel/output
+          include-hidden-files: true
+          retention-days: 7
+
+  # Production: main only, from the files verify built and checked (R-024).
+  deploy:
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: Production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: .vercel/output
+      - name: Upload to Vercel production
+        run: npx --yes vercel@68.6.0 deploy --prebuilt --prod --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TELEMETRY_DISABLED: "1"
+
+  # A preview for a pull request from a branch of this repository, after its
+  # tests pass and after the owner approves the run (ADR-0006; OQ-038).
+  # Before approving, check whether the pull request changes .github/.
+  preview:
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: Preview
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: .vercel/output
+      - name: Upload a Vercel preview
+        run: |
+          url=$(npx --yes vercel@68.6.0 deploy --prebuilt --token "$VERCEL_TOKEN")
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Asking works only on bok1c4.com, never on a preview (R-058)." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TELEMETRY_DISABLED: "1"
