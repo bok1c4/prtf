@@ -471,3 +471,21 @@
    they use the page's own colours instead (R-025). */
 .doc .diagram .edgeLabel, .doc .diagram .edgeLabel p, .doc .diagram .labelBkg { background-color: var(--canvas) !important; color: var(--ink) !important; }
 .doc .table-box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* R-080: a drawn diagram is a button that opens a full-window view. */
+.doc .diagram .diagram-open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
+.doc .diagram .diagram-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.doc .diagram .diagram-hint { margin: 0.4em 0 0; font-size: 13px; color: var(--muted); }
+.diagram-dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--canvas); color: var(--ink); display: none; flex-direction: column; }
+.diagram-dialog[open] { display: flex; }
+.diagram-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.diagram-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line-strong); background: var(--surface); }
+.diagram-toolbar .diagram-hint { flex: 1; margin: 0; font-size: 13px; color: var(--muted); }
+.diagram-tool { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--canvas); color: var(--ink); font: inherit; cursor: pointer; }
+.diagram-tool:hover { border-color: var(--accent); }
+.diagram-tool:focus-visible, .diagram-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.diagram-stage { position: relative; flex: 1; overflow: hidden; touch-action: none; cursor: grab; }
+.diagram-stage.dragging { cursor: grabbing; }
+.diagram-layer { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.diagram-layer svg { display: block; max-width: none; }
+@media (max-width: 640px) { .diagram-toolbar .diagram-hint { display: none; } .diagram-toolbar .diagram-tool:last-child { margin-left: auto; } }
