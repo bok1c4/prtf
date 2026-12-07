@@ -4,6 +4,8 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import PageScores from "@/components/workspace/PageScores";
+import { readMeasurements } from "@/lib/metrics";
 import { isProject } from "@/lib/workspace/projects";
 import { documentFile, documentTitle, documentsOf, githubUrl, PROJECTS, siteData } from "@/lib/workspace/site-data";
 
@@ -29,6 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   const statusDoc = documentFile(`${project}/STATUS.md`);
   const statusLink = statusDoc ? statusDoc.address : githubUrl(`${project}/STATUS.md`);
   const documents = documentsOf(project);
+  const measurements = project === "site" ? readMeasurements() : [];
 
   return (
     <Container width="full" className="space-y-6 py-8">
@@ -104,6 +107,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ul>
       </Pane>
+      {measurements.length > 0 && <PageScores measurements={measurements} />}
     </Container>
   );
 }

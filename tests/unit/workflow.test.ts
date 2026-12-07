@@ -26,9 +26,18 @@ describe("the site's workflow", () => {
     }
   });
 
-  it("r066_token_is_read_only_and_no_job_asks_for_more", () => {
+  it("r066_token_is_read_only_and_only_deploy_may_write", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
-    for (const [name, job] of Object.entries(jobs)) expect(job.permissions, name).toBeUndefined();
+    for (const [name, job] of Object.entries(jobs)) {
+      if (name === "deploy") expect(job.permissions, name).toEqual({ contents: "write" });
+      else expect(job.permissions, name).toBeUndefined();
+    }
+  });
+
+  it("r026_deploy_writes_only_the_score_branch", () => {
+    const record = jobs.deploy.steps.find((s) => s.run?.includes("git push"));
+    expect(record?.run).toContain("git push -q origin site-metrics");
+    expect(text.match(/git push/g)).toHaveLength(1);
   });
 
   it("r024_deploy_needs_verify_needs_test", () => {
@@ -46,7 +55,7 @@ describe("the site's workflow", () => {
       if (["deploy", "preview"].includes(name)) {
         expect(usesSecret, name).toBe(true);
         expect(job.steps.some((s) => s.uses?.startsWith("actions/checkout")), name).toBe(false);
-        for (const step of job.steps.filter((s) => s.run)) expect(step.run, name).toMatch(/npx --yes vercel@\d+\.\d+\.\d+ deploy --prebuilt/);
+        for (const step of job.steps.filter((s) => s.run)) expect(step.run, name).toMatch(/npx --yes vercel@\d+\.\d+\.\d+ deploy --prebuilt|^git init -q record/);
       } else {
         expect(usesSecret, name).toBe(false);
         expect(job.environment, name).toBeUndefined();

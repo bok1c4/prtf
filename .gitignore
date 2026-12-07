@@ -34,3 +34,7 @@ next-env.d.ts
 
 # Vercel build output, made by scripts/vercel-output.mjs
 .vercel/
+
+# page scores, fetched from the branch site-metrics when the site builds
+.metrics/
+measurement/
