@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07: a private name is kept out by its hash
+
+The name of the account that holds the Tokos repositories was written in `CONTENT_REVIEW.md` and in a test, both public, to keep it off the pages. It is removed from both. `scripts/check-private.mjs` now keeps private names only as SHA-256 hashes, hashes every word of every built page, and fails on a match; CI runs it on the fixture build and, in `verify`, on the real build before every deploy, which covers the workspace's document pages too (R-076). The name remains in this repository's history from the earlier commit.
+
 ## 2026-12-07: the home page opens with who you are, then every project by category
 
 Tasks T-33 (part) of the site's design, from amendments S-2 and S-4 that the owner approved on 2026-12-07 (R-001, R-002, R-016, R-078 rules 1 and 2).

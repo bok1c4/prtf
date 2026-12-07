@@ -132,6 +132,8 @@ jobs:
           export WORKSPACE_COMMIT="$(node -p "require('./.workspace/manifest.json').workspace_commit")"
           export RESULTS_COMMIT="$(node -p "require('./.workspace/manifest.json').results_commit || ''")"
           npm run build
+      - name: No private name on any page
+        run: node scripts/check-private.mjs out
       - name: Pack for Vercel
         run: node scripts/vercel-output.mjs out .vercel/output
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
