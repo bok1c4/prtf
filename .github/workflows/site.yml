@@ -79,6 +79,7 @@ jobs:
         run: npm run build
         env:
           WORKSPACE_DIR: tests/fixtures/workspace
+          METRICS_DIR: tests/fixtures/metrics
       - run: npm test
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
@@ -112,6 +113,25 @@ jobs:
         run: npx playwright test tests/browser/real-pages.spec.ts
         env:
           REAL_PAGES: "1"
+      # Page scores (R-026; ADR-0006): the history from the branch
+      # site-metrics, this build measured, then the site built again from
+      # the same commits with the new measurement in its table.
+      - name: Score history
+        run: |
+          mkdir -p .metrics measurement
+          if git fetch -q --depth 1 origin site-metrics; then
+            git archive FETCH_HEAD | tar -x -C .metrics
+          fi
+      - name: Measure page scores
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node scripts/measure-pages.mjs out measurement
+          cp measurement/*.json .metrics/
+      - name: Build again with the new measurement
+        run: |
+          export WORKSPACE_COMMIT="$(node -p "require('./.workspace/manifest.json').workspace_commit")"
+          export RESULTS_COMMIT="$(node -p "require('./.workspace/manifest.json').results_commit || ''")"
+          npm run build
       - name: Pack for Vercel
         run: node scripts/vercel-output.mjs out .vercel/output
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -119,6 +139,11 @@ jobs:
           name: site
           path: .vercel/output
           include-hidden-files: true
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: measurement
+          path: measurement
           retention-days: 7
 
   # Production: main only, from the files verify built and checked (R-024).
@@ -128,6 +153,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: Production
+    # Only to add this deploy's measurement to the branch site-metrics
+    # (R-026; ADR-0006). The ruleset protects main; this job runs none of
+    # the repository's code.
+    permissions:
+      contents: write
     concurrency:
       group: production
       cancel-in-progress: false
@@ -143,6 +173,28 @@ jobs:
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
           VERCEL_TELEMETRY_DISABLED: "1"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: measurement
+          path: measurement
+      - name: Record the page scores
+        run: |
+          git init -q record
+          cd record
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
+          if git fetch -q --depth 1 origin site-metrics; then
+            git checkout -q -b site-metrics FETCH_HEAD
+          else
+            git checkout -q --orphan site-metrics
+          fi
+          cp ../measurement/*.json .
+          git add -- *.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Page scores of $SITE_COMMIT"
+          git push -q origin site-metrics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SITE_COMMIT: ${{ github.sha }}
 
   # A preview for a pull request from a branch of this repository, after its
   # tests pass and after the owner approves the run (ADR-0006; OQ-038).

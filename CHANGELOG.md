@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07: page scores on every deploy
+
+Task T-16 of the site's design in the portfolio workspace (R-026; the owner's answer to site OQ-023: page speed is published and blocks nothing, an accessibility fault blocks).
+
+- **Measuring**: `scripts/measure-pages.mjs` runs Lighthouse (mobile settings) three times on `/`, `/projects` and `/system/docs/decisions` of the build about to go live and keeps the middle score of each. A measurement that cannot be taken is recorded as "not measured" and never stops the deploy.
+- **History**: one file per production deploy on the branch `site-metrics`, written by `deploy` after a successful upload; `verify` builds the site again with the history and the new measurement.
+- **`/projects/site`**: a "Page scores" table, newest first, with the date, the commit, and each page's two scores.
+- **Tests**: the scores and the middle of three runs, the history's order and its broken cases, the table on the built page and its accessibility, and the workflow's one write permission.
+
 ## 2026-12-07: the site deploys from its own workflow
 
 Task T-04 of the site's design in the portfolio workspace, with the timer of T-05 (R-020, R-021, R-024, R-025, R-066; ADR-0003 and ADR-0006 there). Needs the owner's one-time setup first (environments, token, variables, required check).

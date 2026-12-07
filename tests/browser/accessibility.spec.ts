@@ -10,6 +10,7 @@ export const PAGE_KINDS: Record<string, string> = {
   resume: "/resume",
   projects: "/projects",
   project: "/projects/platform",
+  "project with page scores": "/projects/site",
   "project with unreadable status": "/projects/ask-boris",
   document: "/projects/ask-boris/docs/docs/markdown-cases",
   system: "/system",
