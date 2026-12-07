@@ -76,3 +76,20 @@ export function shortCommit(): string {
 }
 
 export { PROJECTS, type Project };
+
+/** The text of a document the site shows (R-068: nothing else is read). */
+export function documentText(file: string): string {
+  return readDocument(siteData().root, siteData().documents, file);
+}
+
+/** A piece of a document rendered as that document would be (R-010 to R-014). */
+export function renderPart(text: string, file: string): string {
+  const { root, documents, manifest, knownIds } = siteData();
+  return renderMarkdown(text, {
+    file,
+    commit: manifest.workspace_commit,
+    addresses: new Map(documents.map((d) => [d.file, d.address])),
+    knownIds,
+    exists: (path) => existsSync(join(root, path)),
+  });
+}
