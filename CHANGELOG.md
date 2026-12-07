@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07: aimed at systems and networking roles
+
+Amendment S-5 in the workspace, approved by the owner on 2026-12-07.
+
+- **Role line** (hero, CV, page title, sharing image, availability): "Software Engineer · systems, networking and backend" / "For systems, networking, C++ and Rust roles · also backend, full-stack and AI engineering".
+- **CV**:
+  - a summary led by C++ and C work, the owner's servers, and Fairphone;
+  - projects in this order: Password-Manager, HTTP-Proxy, platform, ask-boris, then the Tokos admin panel;
+  - a "Systems & networking" skills line, and C/C++ first among the languages.
+- **Work**: Systems and networking comes first, then Backend and infrastructure, Web, AI systems. HTTP-Proxy, Password-Manager, micro-http-server and Server-Client-Communication are cards linking their repositories until ask-boris pins them.
+- **Tests**: the CV's project order, the category order, and the four repositories under Systems.
+
 ## 2026-12-07: the CV is one page in the order of R-079
 
 Task T-34 of the site's design, from amendment S-2 that the owner approved on 2026-12-07 (R-079, R-070, and the role line of R-002).
