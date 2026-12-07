@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07: project pages lead with the idea and the architecture
+
+Task T-30 of the site's design, from amendment S-2 that the owner approved on 2026-12-07 (R-077), after a prototype of `/projects/platform` shown in chat.
+
+- **Project pages** now show, in order: what it is (the brief's "Purpose"), the architecture (the design's first diagram, the others behind one toggle), how it was built (the design's "Summary"), key decisions (each decision record's title and first sentence, linked), and every document folded behind one line. Each part is taken whole from its document and says which; a part whose document does not exist is left out. The gate table is folded under the phase.
+- **`lib/workspace/overview.ts`** finds those parts by their headings; nothing on the page is written by the site.
+- **Tests**: the parts and their order, their text against the documents, one diagram shown, the documents folded, a project with only a brief; the keyboard path now opens the folded documents.
+
 ## 2026-12-07: page scores on every deploy
 
 Task T-16 of the site's design in the portfolio workspace (R-026; the owner's answer to site OQ-023: page speed is published and blocks nothing, an accessibility fault blocks).

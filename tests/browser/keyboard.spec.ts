@@ -23,6 +23,8 @@ test("r062_from_the_projects_list_to_a_document_by_keys", async ({ page }) => {
   await tabTo(page, /^platform$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projects\/platform$/);
+  await tabTo(page, /^All \d+ documents/);
+  await page.keyboard.press("Enter");
   await tabTo(page, /^Brief: platform$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projects\/platform\/docs\/brief$/);

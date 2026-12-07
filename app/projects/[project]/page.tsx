@@ -5,9 +5,10 @@ import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
 import PageScores from "@/components/workspace/PageScores";
+import ProjectOverview from "@/components/workspace/ProjectOverview";
 import { readMeasurements } from "@/lib/metrics";
 import { isProject } from "@/lib/workspace/projects";
-import { documentFile, documentTitle, documentsOf, githubUrl, PROJECTS, siteData } from "@/lib/workspace/site-data";
+import { documentFile, githubUrl, PROJECTS, siteData } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
@@ -30,7 +31,6 @@ export default async function ProjectPage({ params }: Props) {
   const status = statuses[project];
   const statusDoc = documentFile(`${project}/STATUS.md`);
   const statusLink = statusDoc ? statusDoc.address : githubUrl(`${project}/STATUS.md`);
-  const documents = documentsOf(project);
   const measurements = project === "site" ? readMeasurements() : [];
 
   return (
@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
           </p>
         )}
         {status.gates ? (
-          <div className="mt-4 overflow-x-auto">
+          <details className="mt-3"><summary className="cursor-pointer text-[14px] text-gb-aqua">Gates: brief, spec, design, code, evals, live</summary><div className="mt-4 overflow-x-auto">
             <table className="gate-table" data-gates>
               <thead>
                 <tr>
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></details>
         ) : (
           status.phase && (
             <p className="mt-3" data-gates-unreadable>
@@ -91,22 +91,7 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </Pane>
 
-      <Pane title="docs" labelledBy="docs-title">
-        <h2 id="docs-title" className="text-lg font-bold text-gb-yellow">
-          Architecture and decisions
-        </h2>
-        <p className="mt-2 text-[14px] text-muted">The project&apos;s own documents, as they are in the repository.</p>
-        <ul className="mt-4 space-y-1" data-documents>
-          {documents.map((doc) => (
-            <li key={doc.file}>
-              <SmartLink href={doc.address} className="text-gb-aqua underline underline-offset-2">
-                {documentTitle(doc)}
-              </SmartLink>
-              <span className="ml-2 break-all text-[13px] text-muted">{doc.file.slice(project.length + 1)}</span>
-            </li>
-          ))}
-        </ul>
-      </Pane>
+      <ProjectOverview project={project} />
       {measurements.length > 0 && <PageScores measurements={measurements} />}
     </Container>
   );
