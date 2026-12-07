@@ -21,6 +21,9 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 
 - AI portfolio block on the home page (owner's approval, 2026-12-06, in the portfolio workspace's `site` session, OQ-028 and OQ-036 there): its text, in `data/portfolio.ts`, chosen by the owner from two drafts. It says only what the public repository `bok1c4/portfolio-workspace` shows: seven projects, built spec-first; `ask-boris` answers with citations; `evals` gates deploys and publishes results as measured; every brief, spec, design and decision is readable on the site with each project's real phase. It claims nothing is live.
 
+- Tokos admin panel page (`/projects/tokos-admin-panel`, text in `data/tokos.ts`): the owner's text, approved by the owner on 2026-12-07 ("Yes, send it"). It was drafted in the portfolio workspace's coordinating session from the two Tokos repositories, read through GitHub's API with the owner's login at the owner's direction; nothing was cloned or kept. The repositories belong to another account; the owner stated in the site session's chat on 2026-12-07 that its owner agrees to this description being public ("Yes, they agree"). The diagram is part of the text. Left out on purpose, not to be added: what the shop sells, anything about the notification channel's security, any name of a client, partner, person or account, and any repository link. An edit by the owner replaces the text.
+- Private, never on any page (checked by `tests/build/privacy-strings.test.ts`): the account name of the Tokos repositories, `u-stojanovic`.
+
 ## From the owner's earlier statements, kept because the CV does not contradict them
 
 - "Off the keyboard": sim racing, Counter-Strike, cars; the gym; pasta and protein-rich meals.

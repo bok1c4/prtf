@@ -4,6 +4,7 @@ import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
 import { PROJECTS, siteData } from "@/lib/workspace/site-data";
+import { tokos } from "@/data/tokos";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -36,6 +37,16 @@ export default function ProjectsPage() {
               <p className="mt-1 max-w-[80ch] text-[15px] text-ink-2">{purposes[project] ?? "Purpose could not be read."}</p>
             </li>
           ))}
+        </ul>
+        <h2 className="mt-8 text-lg font-bold text-gb-yellow" id="other-title">Other projects</h2>
+        <ul className="divide-y divide-line" data-other-projects aria-labelledby="other-title">
+          <li className="py-4" data-other-project={tokos.slug}>
+            <SmartLink href={`/projects/${tokos.slug}`} className="font-bold text-gb-aqua underline underline-offset-2">
+              {tokos.name}
+            </SmartLink>
+            <span className="ml-3 text-[13px] text-muted">{tokos.context.toLowerCase()}</span>
+            <p className="mt-1 max-w-[80ch] text-[15px] text-ink-2">{tokos.purpose}</p>
+          </li>
         </ul>
       </Pane>
     </Container>
