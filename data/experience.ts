@@ -50,7 +50,6 @@ export const roles: Role[] = [
 export const education: Education = {
   degree: "BSc Software Engineering",
   institution: "Singidunum University, Belgrade",
-  status: "Expected 2027",
 };
 
 /** Spoken languages, shown on /resume under Education. */

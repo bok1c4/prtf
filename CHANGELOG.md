@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07: the CV is one page in the order of R-079
+
+Task T-34 of the site's design, from amendment S-2 that the owner approved on 2026-12-07 (R-079, R-070, and the role line of R-002).
+
+- **Headline**: "Software Engineer · AI systems, web and backend", then "For AI engineer, forward deployed engineer and full-stack roles · also systems work in C and C++" (the owner's wording). The hero shows the same two lines; the page title, the sharing image and the availability lines follow.
+- **CV order**: the name and headline, a three-line summary, Experience, Selected projects, Skills, Education and languages. Selected projects: ask-boris, evals and platform, one line each with the phase read from the workspace and a link to its page, then the Tokos admin panel and the e-commerce platform.
+- **Removed**: the crypto-payments store (from the CV, the project data and the shell's `work/`), and "How I build with AI agents" from the CV.
+- **Degree**: shown without dates everywhere, at the owner's word.
+- **Tests**: `tests/build/resume.test.ts` checks the order, the headline against the hero, each phase against its project page, no crypto store, and that the PDF has one page.
+
 ## 2026-12-07: a private name is kept out by its hash
 
 The name of the account that holds the Tokos repositories was written in `CONTENT_REVIEW.md` and in a test, both public, to keep it off the pages. It is removed from both. `scripts/check-private.mjs` now keeps private names only as SHA-256 hashes, hashes every word of every built page, and fails on a match; CI runs it on the fixture build and, in `verify`, on the real build before every deploy, which covers the workspace's document pages too (R-076). The name remains in this repository's history from the earlier commit.

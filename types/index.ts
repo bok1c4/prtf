@@ -27,6 +27,9 @@ export interface Positioning {
   /** Hero tagline, split so the second half can carry the accent color. */
   taglineLead: string;
   taglineFocus: string;
+  /** The roles the owner wants, in the owner's wording (workspace OQ-050):
+   *  the hero's second line and the CV's headline (R-002, R-079). */
+  roleLine: string;
   subline: string;
   /** Hero bullets, all taken from the CV summary and experience. */
   highlights: string[];
@@ -69,7 +72,6 @@ export interface Role {
 export interface Education {
   degree: string;
   institution: string;
-  status: string;
 }
 
 export interface Project {
@@ -83,8 +85,6 @@ export interface Project {
   repo?: string;
   /** Live demo URL. */
   demo?: string;
-  /** Shown on the site only; left off `/resume` and the CV PDF. */
-  siteOnly?: boolean;
   note?: string;
 }
 
@@ -93,8 +93,12 @@ export interface ResumeData {
   url: string;
   label: string;
   updated: string;
-  /** "How I build with AI agents": shown on /resume only. */
-  aiAgents: { title: string; items: { lead: string; detail: string }[] };
+  /** The CV's summary, two or three lines (R-079). */
+  summary: string;
+  /** Selected projects (R-079): these workspace projects, each with its
+   *  phase from the workspace, then one or two others. */
+  workspace: string[];
+  others: { name: string; meta: string; purpose: string; href: string }[];
 }
 
 export interface AiLoopStep {
