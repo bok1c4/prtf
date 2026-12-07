@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "measured_at": "2026-12-07T17:49:29.887Z",
+  "site_commit": "ef067535487c7b571c6e9902feefabcebe27e9fe",
+  "workspace_commit": "926ab9414b7bc53c66bcb904949b741a38542a5f",
+  "tool": "Lighthouse 13.7.0, mobile settings, middle of 3 runs",
+  "pages": [
+    {
+      "address": "/",
+      "performance": 99,
+      "accessibility": 100
+    },
+    {
+      "address": "/projects",
+      "performance": 100,
+      "accessibility": 100
+    },
+    {
+      "address": "/system/docs/decisions",
+      "performance": 99,
+      "accessibility": 100
+    }
+  ],
+  "not_measured": null
+}
