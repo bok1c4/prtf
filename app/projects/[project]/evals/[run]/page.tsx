@@ -76,7 +76,7 @@ function Finished({ project, result }: { project: string; result: Result }) {
           ))}
         </ul>
         {result.requirements_without_case && result.requirements_without_case.length > 0 && (
-          <p className="mt-3 text-[14px]" data-without-case>
+          <p className="mt-3 text-[14px] [overflow-wrap:anywhere]" data-without-case>
             Requirements no case names: {result.requirements_without_case.join(", ")}.
           </p>
         )}
@@ -144,7 +144,7 @@ export default async function RunPage({ params }: Props) {
             <SmartLink href={row.fileUrl} className={link}>Where the result file should be</SmartLink>.
           </p>
         ) : (
-          <div className="mt-3 space-y-2 text-[14px]">
+          <div className="mt-3 space-y-2 text-[14px] [overflow-wrap:anywhere]">
             <p>
               <span className={result.verdict === "passed" ? "text-gb-green" : result.verdict === "failed" ? "text-gb-red" : "text-gb-orange"}>
                 <strong>{VERDICT_WORDS[result.verdict]}</strong>
