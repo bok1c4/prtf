@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/data";
 import { PROJECTS, siteData } from "@/lib/workspace/site-data";
 import { tokos } from "@/data/tokos";
+import { projectsWithEvals } from "@/lib/workspace/evals";
 
 /** Made once at build time: the site is exported as static files (ADR-0001). */
 export const dynamic = "force-static";
@@ -17,6 +18,7 @@ export function sitemapAddresses(): string[] {
     "/privacy",
     `/projects/${tokos.slug}`,
     ...siteData().documents.map((doc) => doc.address),
+    ...projectsWithEvals().map((project) => `/projects/${project}/evals`),
   ];
 }
 

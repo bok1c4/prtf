@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "document": "index",
+  "project": "odoo-copilot",
+  "last_passed": null,
+  "runs": [
+    {
+      "id": "20261212T090000Z-0dd0c0f",
+      "file": "runs/20261212T090000Z-0dd0c0f.json",
+      "kind": "eval",
+      "ran_at": "2026-12-12T09:00:00Z",
+      "commit": "0dd0c0f000000000000000000000000000000000",
+      "verdict": "did_not_finish",
+      "reason": "no_capacity"
+    }
+  ]
+}

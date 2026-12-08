@@ -14,6 +14,8 @@ export const PAGE_KINDS: Record<string, string> = {
   "tokos page": "/projects/tokos-admin-panel",
   "project with unreadable status": "/projects/ask-boris",
   document: "/projects/ask-boris/docs/docs/markdown-cases",
+  "eval history": "/projects/ask-boris/evals",
+  "eval list that cannot be read": "/projects/platform/evals",
   system: "/system",
   "shared document": "/system/docs/decisions",
   privacy: "/privacy",

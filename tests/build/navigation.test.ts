@@ -29,7 +29,7 @@ describe("sitemap", () => {
   const addresses = [...sitemap.matchAll(/<loc>https:\/\/bok1c4\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 
   it("r018_sitemap_lists_the_new_pages", () => {
-    for (const address of ["/", "/resume", "/projects", "/projects/incident-agent", "/system", "/system/docs/readme", "/projects/ask-boris/docs/docs/adr/0001-example"]) {
+    for (const address of ["/", "/resume", "/projects", "/projects/incident-agent", "/system", "/system/docs/readme", "/projects/ask-boris/docs/docs/adr/0001-example", "/projects/ask-boris/evals", "/projects/platform/evals"]) {
       expect(addresses).toContain(address);
     }
   });

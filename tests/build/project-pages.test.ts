@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 // R-003 to R-011, R-015 and R-019, checked on the site built from the
 // fixture workspace: `WORKSPACE_DIR=tests/fixtures/workspace npm run build`.
 import { describe, expect, it } from "vitest";
@@ -61,7 +63,9 @@ describe("a page for every project", () => {
     expect(html).toContain("/blob/fixture/incident-agent/STATUS.md");
   });
 
-  it.each(PROJECTS)("r008_no_eval_or_demo_part_without_one %s", async (p) => {
+  // Projects with no list under tests/fixtures/results; those with one are
+  // in eval-history.test.ts (R-028).
+  it.each(PROJECTS.filter((p) => !existsSync(join(process.cwd(), "tests/fixtures/results", p, "index.json"))))("r008_no_eval_or_demo_part_without_one %s", async (p) => {
     const { text } = await page(`/projects/${p}`);
     expect(text.toLowerCase()).not.toMatch(/eval results|coming soon|\bdemo\b/);
   });

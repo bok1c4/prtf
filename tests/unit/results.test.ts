@@ -52,7 +52,7 @@ describe("contract C-010", () => {
 
 describe("which projects have results (R-028)", () => {
   it("r028_a_project_with_a_list_has_results_and_others_do_not", () => {
-    expect(projectsWithResults(source).sort()).toEqual(["ask-boris", "doc-intake", "evals", "platform"]);
+    expect(projectsWithResults(source).sort()).toEqual(["ask-boris", "doc-intake", "evals", "odoo-copilot", "platform"]);
   });
 
   it("r028_a_project_without_a_folder_has_no_list", () => {
