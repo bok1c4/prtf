@@ -3,6 +3,7 @@
 // did not finish are listed as plainly as a passed one, a run that did not
 // finish has no count, and no run is called live (R-029 to R-031).
 
+import { PAGE_LIMIT, pagedRunIds } from "@/lib/build/result-pages.mjs";
 import { REPOSITORY_URL } from "./markdown";
 import { documentFile, renderDocument } from "./site-data";
 import { isProject } from "./projects";
@@ -104,10 +105,7 @@ function counts(entry: IndexEntry, read: ResultRead | undefined): Row["counts"] 
   return { cases: read.result.cases.length, passed: read.result.cases.filter((c) => c.passed === true).length };
 }
 
-/** R-069: how many of the newest runs of a list get a page of their own.
- *  Older runs are listed and left to their files; the last run that passed
- *  always keeps its page. 200 is the spec's starting value. */
-export const PAGE_LIMIT = 200;
+export { PAGE_LIMIT };
 
 /** A project's history from a results root, or undefined when it has no
  *  list. Only the result files of runs with a page are read (R-069;
@@ -123,8 +121,8 @@ export function buildHistory(
   if (!list) return undefined;
   if (list.state === "unreadable") return { state: "unreadable", fileUrl: fileUrl(list.file) };
   const { index } = list;
-  const paged = new Set(index.runs.slice(0, limit).map((r) => r.id));
-  if (index.last_passed) paged.add(index.last_passed);
+  // The same runs scripts/fetch-workspace.mjs checked out (R-069).
+  const paged = pagedRunIds(index, limit);
   const results = readResults(source, validate, project, index.runs.filter((r) => paged.has(r.id)));
   const rows = index.runs.map<Row>((entry) => {
     const hasPage = paged.has(entry.id);
