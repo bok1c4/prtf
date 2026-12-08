@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-08: published eval results are read and checked
+
+Task T-18 of the site's design, slice 2 (R-028, R-038 to R-040; contract C-010, format version 1).
+
+- `lib/workspace/results.ts` reads each project's `index.json` and its result files and checks every file against the contract's schema, read from the workspace at the built commit (ajv, with draft 2020-12 and formats).
+- A list or a result that cannot be read is reported as such, never stopping the build:
+  - a list that is not valid, or in a format version the site does not know;
+  - a result whose file is missing, breaks the schema, is not the run its entry names, or points outside its project's folder;
+  - a result in a newer format.
+- Real builds read the results branch from its blobless clone, checking out only the files asked for, in one batch. Fixture builds set `RESULTS_DIR=tests/fixtures/results`; the workflow's fixture build does.
+- Contract tests: every example of C-010 is accepted and reads as the contract means it. All 11 published ask-boris results read as valid.
+- No page shows results yet; the eval pages are T-19 and T-20.
+
 ## 2026-12-08: diagrams open full-window, to zoom and drag
 
 Amendment S-6 in the workspace (R-080), at the owner's request: "the users should be able to click on the diagrams and to open like a dialog ... where users can zoom drag and etc...". Measured before: large diagrams were shrunk to the text column, their text 4 to 10 px on a 1440 px desktop (33 of 42 diagrams) and 1.5 to 4 px on a 375 px phone (all 42).

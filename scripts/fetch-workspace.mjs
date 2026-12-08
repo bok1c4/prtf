@@ -4,13 +4,16 @@
 //
 //   WORKSPACE_DIR=<folder>   use that folder as the workspace (tests use a
 //                            fixture) and fetch nothing
+//   RESULTS_DIR=<folder>     with WORKSPACE_DIR: that folder as the results
+//                            root (tests use tests/fixtures/results)
 //   WORKSPACE_COMMIT=<sha>   fetch main at this commit (default: main now)
 //   RESULTS_COMMIT=<sha>     the results branch at this commit (default: its
 //                            head now; none when the branch does not exist)
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, posix, resolve } from "node:path";
+import { pagedRunIds } from "../lib/build/result-pages.mjs";
 
 export const REPOSITORY = "https://github.com/bok1c4/portfolio-workspace.git";
 export const RESULTS_BRANCH = "eval-results";
@@ -40,6 +43,38 @@ function siteCommit() {
   }
 }
 
+/**
+ * The files of the results branch the build will read, checked out in one
+ * batch: every list, and the result file of every run that gets a page
+ * (R-069). Done here, in one process, because the build renders pages in
+ * several processes at once and two checkouts in one repository collide.
+ */
+export function checkOutResults(dir, sha) {
+  const files = git(["ls-tree", "-r", "--name-only", sha], dir).split("\n").filter(Boolean);
+  const lists = files.filter((f) => /^[^/]+\/index\.json$/.test(f));
+  if (lists.length === 0) return;
+  git(["checkout", sha, "--", ...lists], dir);
+  const present = new Set(files);
+  const wanted = [];
+  for (const list of lists) {
+    const project = list.split("/")[0];
+    let index;
+    try {
+      index = JSON.parse(execFileSync("git", ["show", `${sha}:${list}`], { cwd: dir, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }));
+    } catch {
+      continue; // a list that cannot be read is reported by the build (R-040)
+    }
+    if (!Array.isArray(index?.runs)) continue;
+    const paged = pagedRunIds(index);
+    for (const run of index.runs) {
+      if (!paged.has(run?.id) || typeof run.file !== "string") continue;
+      const path = posix.normalize(`${project}/${run.file}`);
+      if (path.startsWith(`${project}/`) && present.has(path)) wanted.push(path);
+    }
+  }
+  for (let i = 0; i < wanted.length; i += 500) git(["checkout", sha, "--", ...wanted.slice(i, i + 500)], dir);
+}
+
 function fetchAt(dir, sha, { blobs }) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
@@ -57,6 +92,10 @@ export function main() {
   if (process.env.WORKSPACE_DIR) {
     manifest.workspace_commit = "fixture";
     manifest.workspace_dir = resolve(process.env.WORKSPACE_DIR);
+    if (process.env.RESULTS_DIR) {
+      manifest.results_commit = "fixture";
+      manifest.results_dir = resolve(process.env.RESULTS_DIR);
+    }
   } else {
     const heads = parseRemoteHeads(git(["ls-remote", REPOSITORY, "refs/heads/main", `refs/heads/${RESULTS_BRANCH}`]));
     const workspaceCommit = process.env.WORKSPACE_COMMIT || heads.main;
@@ -69,6 +108,7 @@ export function main() {
     const resultsCommit = process.env.RESULTS_COMMIT || heads[RESULTS_BRANCH] || null;
     if (resultsCommit) {
       fetchAt(join(ROOT, "results"), resultsCommit, { blobs: false });
+      checkOutResults(join(ROOT, "results"), resultsCommit);
       manifest.results_commit = resultsCommit;
     } else {
       rmSync(join(ROOT, "results"), { recursive: true, force: true });

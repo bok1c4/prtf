@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "document": "index",
+  "project": "ask-boris",
+  "last_passed": "20261210T101500Z-0123456",
+  "runs": [
+    {
+      "id": "20261211T080000Z-1234567",
+      "file": "runs/20261211T080000Z-1234567.json",
+      "kind": "eval",
+      "ran_at": "2026-12-11T08:00:00Z",
+      "commit": "1234567789abcdef0123456789abcdef01234567",
+      "verdict": "did_not_finish",
+      "reason": "limit_reached"
+    },
+    {
+      "id": "20261210T230000Z-abcdef0",
+      "file": "runs/20261210T230000Z-abcdef0.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T23:00:00Z",
+      "commit": "abcdef0000000000000000000000000000000000",
+      "verdict": "did_not_finish",
+      "reason": "quota_shuffled"
+    },
+    {
+      "id": "20261210T200000Z-fa11ed0",
+      "file": "runs/20261210T200000Z-fa11ed0.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T20:00:00Z",
+      "commit": "fa11ed0000000000000000000000000000000000",
+      "verdict": "failed",
+      "cases": 3,
+      "passed": 2
+    },
+    {
+      "id": "20261210T150000Z-0000001",
+      "file": "runs/20261210T150000Z-0000001.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T15:00:00Z",
+      "commit": "0000001000000000000000000000000000000000",
+      "verdict": "failed"
+    },
+    {
+      "id": "20261210T140000Z-0000002",
+      "file": "runs/20261210T140000Z-0000002.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T14:00:00Z",
+      "commit": "0000002000000000000000000000000000000000",
+      "verdict": "passed"
+    },
+    {
+      "id": "20261210T130000Z-0000003",
+      "file": "runs/20261210T130000Z-0000003.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T13:00:00Z",
+      "commit": "0000003000000000000000000000000000000000",
+      "verdict": "passed",
+      "cases": 3,
+      "passed": 3
+    },
+    {
+      "id": "20261210T101500Z-0123456",
+      "file": "runs/20261210T101500Z-0123456.json",
+      "kind": "eval",
+      "ran_at": "2026-12-10T10:15:00Z",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "verdict": "passed"
+    },
+    {
+      "id": "20261209T070000Z-2345678",
+      "file": "runs/20261209T070000Z-2345678.json",
+      "kind": "eval",
+      "ran_at": "2026-12-09T07:00:00Z",
+      "commit": "2345678000000000000000000000000000000000",
+      "verdict": "did_not_finish",
+      "reason": "no_result"
+    }
+  ]
+}

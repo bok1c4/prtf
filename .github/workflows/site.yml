@@ -79,6 +79,7 @@ jobs:
         run: npm run build
         env:
           WORKSPACE_DIR: tests/fixtures/workspace
+          RESULTS_DIR: tests/fixtures/results
           METRICS_DIR: tests/fixtures/metrics
       - run: npm test
       - name: Install the test browser
