@@ -14,7 +14,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return projectsWithEvals().flatMap((project) => {
     const found = history(project);
-    return found?.state === "ok" ? found.rows.map((row) => ({ project, run: row.id })) : [];
+    return found?.state === "ok" ? found.rows.filter((row) => row.hasPage).map((row) => ({ project, run: row.id })) : [];
   });
 }
 
@@ -180,7 +180,7 @@ export default async function RunPage({ params }: Props) {
   const found = history(project);
   if (found?.state !== "ok") notFound();
   const row = found.rows.find((r) => r.id === run);
-  if (!row) notFound();
+  if (!row?.hasPage) notFound();
   const read = found.results.get(run);
   const result = read?.state === "ok" ? read.result : undefined;
   const ci = ciLink(result?.ci_run_url);
