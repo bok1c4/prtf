@@ -7,6 +7,7 @@ import SmartLink from "@/components/ui/SmartLink";
 import PageScores from "@/components/workspace/PageScores";
 import ProjectOverview from "@/components/workspace/ProjectOverview";
 import { readMeasurements } from "@/lib/metrics";
+import { history } from "@/lib/workspace/evals";
 import { isProject } from "@/lib/workspace/projects";
 import { documentFile, githubUrl, PROJECTS, siteData } from "@/lib/workspace/site-data";
 
@@ -32,6 +33,10 @@ export default async function ProjectPage({ params }: Props) {
   const statusDoc = documentFile(`${project}/STATUS.md`);
   const statusLink = statusDoc ? statusDoc.address : githubUrl(`${project}/STATUS.md`);
   const measurements = project === "site" ? readMeasurements() : [];
+  // R-008, R-028: a link to the eval page only when a list exists. It sits
+  // in the status part, since R-077 allows a project page no part of its own
+  // for it.
+  const evals = history(project);
 
   return (
     <Container width="full" className="space-y-6 py-8">
@@ -61,6 +66,20 @@ export default async function ProjectPage({ params }: Props) {
         ) : (
           <p className="mt-3" data-status-unreadable>
             The status could not be read. <SmartLink href={statusLink} className="text-gb-aqua underline underline-offset-2">Read the status file</SmartLink>.
+          </p>
+        )}
+        {evals && (
+          <p className="mt-3">
+            <SmartLink href={`/projects/${project}/evals`} className="text-gb-aqua underline underline-offset-2" data-eval-link>
+              Eval results
+            </SmartLink>
+            {evals.state === "ok" && (
+              <span className="text-[13px] text-muted">
+                {" "}
+                · {evals.rows.length} {evals.rows.length === 1 ? "run" : "runs"} published
+                {project !== "evals" && (evals.lastPassed ? "" : ", none passed yet")}
+              </span>
+            )}
           </p>
         )}
         {status.gates ? (

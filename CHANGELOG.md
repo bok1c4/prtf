@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-08: an eval history page for every project with results
+
+Task T-19 of the site's design, slice 2 (R-008, R-028 to R-031, R-038 to R-040).
+
+- `/projects/<project>/evals` exists for every project with a list of results, and for no other; the sitemap lists it.
+- It shows every run of the list, newest first: the date, the commit (linked), the verdict, and either:
+  - the cases passed, from the list entry or else from the result file;
+  - for a run that did not finish, its reason in the contract's words, never a count (an unknown reason is shown as its text);
+  - "published in a newer format", or "result could not be read", each with a link to the file.
+- The run named by `last_passed` is marked "last run that passed". With none, the page says "No run has passed yet."; the `evals` page says nothing about it. No run is called live or deployed.
+- A list that can't be read says so, with a link to the file, and shows no runs.
+- The project page links to the eval page from its status part, since R-077 gives a project page no part of its own for evals. A project without results shows nothing about evals.
+- Runs don't link to pages of their own yet; the run page is T-20.
+- New fixture: odoo-copilot, whose one run did not finish and which has no passed run.
+
 ## 2026-12-08: published eval results are read and checked
 
 Task T-18 of the site's design, slice 2 (R-028, R-038 to R-040; contract C-010, format version 1).
