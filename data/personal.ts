@@ -18,9 +18,9 @@ export const personal: PersonalInfo = {
 
 export const positioning: Positioning = {
   taglineLead: "Software Engineer",
-  taglineFocus: "AI systems, web and backend",
+  taglineFocus: "systems, networking and backend",
   roleLine:
-    "For AI engineer, forward deployed engineer and full-stack roles · also systems work in C and C++",
+    "For systems, networking, C++ and Rust roles · also backend, full-stack and AI engineering",
   subline:
     "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time · B2B or employee",
   highlights: [
@@ -41,7 +41,7 @@ export const positioning: Positioning = {
     "A good meal: pasta, or anything protein-rich.",
   ],
   contactLede:
-    "Looking for AI engineer, forward deployed engineer or full-stack roles, full-time or part-time with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
+    "Looking for systems, networking, C++ or Rust roles, or backend, full-stack and AI engineering roles, full-time or part-time with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
   workingWith: [
     "Requirements gathered directly from the people who use the software, then turned into a scope both sides understand.",
     "Technical terms and trade-offs explained in plain language, so non-technical stakeholders can decide on priorities and timelines with the full picture.",
@@ -82,7 +82,7 @@ export const positioning: Positioning = {
   ],
   currently: [
     { label: "role", value: "Software Engineer" },
-    { label: "open to", value: "AI engineer, forward deployed engineer, or full-stack · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
+    { label: "open to", value: "Systems, networking, C++ or Rust; also backend, full-stack, AI engineering · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
     { label: "based", value: "Belgrade, Serbia" },
     {
       label: "degree",

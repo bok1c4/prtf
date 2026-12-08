@@ -1,4 +1,4 @@
-// R-079 (S-2): the CV is one A4 page, in this order: the name and the
+// R-079 (S-2, S-5): the CV is one A4 page, in this order: the name and the
 // hero's role line, a summary, Experience, Selected projects, skills,
 // Education. R-070: the crypto store is on no page.
 import { readFileSync } from "node:fs";
@@ -24,14 +24,13 @@ describe("the CV", () => {
     expect(textOf(cv, "data-headline")).toBe(`${positioning.taglineLead} · ${positioning.taglineFocus}`);
   });
 
-  it("r079_selected_projects_start_with_ask_boris_evals_platform", async () => {
+  it("s5_selected_projects_lead_with_systems", async () => {
     const names = [...(await page("/resume")).html.matchAll(/data-cv-project="([^"]+)"/g)].map((m) => m[1]);
-    expect(names.slice(0, 3)).toEqual(["ask-boris", "evals", "platform"]);
-    expect(names.length).toBeGreaterThanOrEqual(4);
+    expect(names.slice(0, 4)).toEqual(["Password-Manager", "HTTP-Proxy", "platform", "ask-boris"]);
     expect(names.length).toBeLessThanOrEqual(5);
   });
 
-  it.each(["ask-boris", "evals", "platform"])("r079_phase_is_the_phase_on_the_project_page %s", async (project) => {
+  it.each(["platform", "ask-boris"])("r079_phase_is_the_phase_on_the_project_page %s", async (project) => {
     const cv = (await page("/resume")).html;
     const onCv = cv.match(new RegExp(`data-cv-project="${project}" data-phase="([^"]*)"`))?.[1];
     const onPage = (await page(`/projects/${project}`)).html.match(/data-phase[^>]*>[\s\S]*?<strong[^>]*>([^<]+)<\/strong>/)?.[1];

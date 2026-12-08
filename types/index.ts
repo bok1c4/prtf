@@ -95,10 +95,10 @@ export interface ResumeData {
   updated: string;
   /** The CV's summary, two or three lines (R-079). */
   summary: string;
-  /** Selected projects (R-079): these workspace projects, each with its
-   *  phase from the workspace, then one or two others. */
-  workspace: string[];
-  others: { name: string; meta: string; purpose: string; href: string }[];
+  /** Selected projects (R-079 as amended by S-5), in order: a workspace
+   *  project by name (its sentence and phase come from the workspace), or
+   *  another project in full. */
+  selected: ({ project: string } | { name: string; meta: string; purpose: string; href: string })[];
 }
 
 export interface AiLoopStep {
