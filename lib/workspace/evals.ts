@@ -3,6 +3,7 @@
 // did not finish are listed as plainly as a passed one, a run that did not
 // finish has no count, and no run is called live (R-029 to R-031).
 
+import { PAGE_LIMIT, pagedRunIds } from "@/lib/build/result-pages.mjs";
 import { REPOSITORY_URL } from "./markdown";
 import { documentFile, renderDocument } from "./site-data";
 import { isProject } from "./projects";
@@ -18,6 +19,7 @@ import {
   type Result,
   type Kind,
   type ResultRead,
+  type ResultsSource,
   type Verdict,
 } from "./results";
 
@@ -57,8 +59,11 @@ export type Row = {
   ranAt: string;
   commit: string;
   verdict: Verdict;
-  /** "ok", or why the result file is not shown (R-038, R-039). */
-  file: "ok" | "newer" | "unreadable";
+  /** Whether the run has a page of its own (R-069). */
+  hasPage: boolean;
+  /** "ok", why the result file is not shown (R-038, R-039), or "left" when
+   *  R-069 leaves the run to its file and it was not read. */
+  file: "ok" | "newer" | "unreadable" | "left";
   fileUrl: string;
   counts?: { cases: number; passed: number };
   /** A judge's measurement: how many labelled cases it agreed on (R-036). */
@@ -100,40 +105,56 @@ function counts(entry: IndexEntry, read: ResultRead | undefined): Row["counts"] 
   return { cases: read.result.cases.length, passed: read.result.cases.filter((c) => c.passed === true).length };
 }
 
+export { PAGE_LIMIT };
+
+/** A project's history from a results root, or undefined when it has no
+ *  list. Only the result files of runs with a page are read (R-069;
+ *  ADR-0002). */
+export function buildHistory(
+  source: ResultsSource,
+  validate: (doc: unknown) => boolean,
+  project: string,
+  fileUrl: (path: string) => string,
+  limit = PAGE_LIMIT,
+): History | undefined {
+  const list = readIndex(source, validate, project);
+  if (!list) return undefined;
+  if (list.state === "unreadable") return { state: "unreadable", fileUrl: fileUrl(list.file) };
+  const { index } = list;
+  // The same runs scripts/fetch-workspace.mjs checked out (R-069).
+  const paged = pagedRunIds(index, limit);
+  const results = readResults(source, validate, project, index.runs.filter((r) => paged.has(r.id)));
+  const rows = index.runs.map<Row>((entry) => {
+    const hasPage = paged.has(entry.id);
+    const read = results.get(entry.id);
+    const path = resultPath(project, entry.file) ?? `${project}/${entry.file}`;
+    return {
+      id: entry.id,
+      kind: entry.kind,
+      ranAt: entry.ran_at,
+      commit: entry.commit,
+      verdict: entry.verdict,
+      hasPage,
+      file: hasPage ? (read?.state ?? "unreadable") : "left",
+      fileUrl: fileUrl(path),
+      counts: counts(entry, read),
+      agreement: read?.state === "ok" && read.result.verdict !== "did_not_finish" ? read.result.agreements?.[0] : undefined,
+      reason: entry.verdict === "did_not_finish" ? entry.reason : undefined,
+      lastPassed: index.last_passed === entry.id,
+    };
+  });
+  return { state: "ok", project, lastPassed: index.last_passed, rows, results };
+}
+
 const cache = new Map<string, History | undefined>();
 
-/** A project's history, or undefined when it has no list. */
+/** A project's history in this build. */
 export function history(project: string): History | undefined {
-  if (cache.has(project)) return cache.get(project);
-  const { source, validate } = siteResults();
-  const list = readIndex(source, validate, project);
-  let out: History | undefined;
-  if (!list) out = undefined;
-  else if (list.state === "unreadable") out = { state: "unreadable", fileUrl: resultsFileUrl(list.file) };
-  else {
-    const { index } = list;
-    const results = readResults(source, validate, project, index.runs);
-    const rows = index.runs.map<Row>((entry) => {
-      const read = results.get(entry.id);
-      const path = resultPath(project, entry.file) ?? `${project}/${entry.file}`;
-      return {
-        id: entry.id,
-        kind: entry.kind,
-        ranAt: entry.ran_at,
-        commit: entry.commit,
-        verdict: entry.verdict,
-        file: read?.state ?? "unreadable",
-        fileUrl: resultsFileUrl(path),
-        counts: counts(entry, read),
-        agreement: read?.state === "ok" && read.result.verdict !== "did_not_finish" ? read.result.agreements?.[0] : undefined,
-        reason: entry.verdict === "did_not_finish" ? entry.reason : undefined,
-        lastPassed: index.last_passed === entry.id,
-      };
-    });
-    out = { state: "ok", project, lastPassed: index.last_passed, rows, results };
+  if (!cache.has(project)) {
+    const { source, validate } = siteResults();
+    cache.set(project, buildHistory(source, validate, project, resultsFileUrl));
   }
-  cache.set(project, out);
-  return out;
+  return cache.get(project);
 }
 
 /** The workspace's own Actions runs: the only `ci_run_url` the site links

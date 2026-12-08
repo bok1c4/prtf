@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08: older results are left to their files, and a build stays short
+
+Task T-22 of the site's design, slice 2 (R-069, R-063).
+
+- **R-069:** a project's newest 200 runs, and its last run that passed wherever it is, get pages. Every older run stays in the history with its date, commit, verdict (and reason) and a link to its result file. Its file is never read, so the build fetches only what the pages need.
+- **R-063:** `scripts/size-check.mjs` generates 1,000 results of 70 cases for each of four projects and times a build against them; the `test` job runs it last and fails above 10 minutes. On a 20-core machine the build took 18 s.
+- **Not a failure, but large:** at full size the output is about 960 MB, with each run page about 1.2 MB, because Next's page data repeats the cases. This is recorded for a decision before histories grow.
+
 ## 2026-12-08: judges' agreement beside their scores, and their measurements
 
 Task T-21 of the site's design, slice 2 (R-035, R-036).

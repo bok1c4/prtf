@@ -35,9 +35,20 @@ function Outcome({ row }: { row: Row }) {
         result could not be read · <SmartLink href={row.fileUrl} className={link}>where the file should be</SmartLink>
       </>
     );
-  if (row.verdict === "did_not_finish") return <>{reasonWords(row.reason)}</>;
+  const left = row.file === "left" && (
+    <>
+      {" "}
+      · <SmartLink href={row.fileUrl} className={link}>result file</SmartLink>
+    </>
+  );
+  if (row.verdict === "did_not_finish") return <>{reasonWords(row.reason)}{left}</>;
   if (row.agreement) return <>{share(row.agreement)}</>;
-  return row.counts ? <>{`${row.counts.passed} of ${row.counts.cases} cases passed`}</> : null;
+  return (
+    <>
+      {row.counts ? `${row.counts.passed} of ${row.counts.cases} cases passed` : null}
+      {left}
+    </>
+  );
 }
 
 /** R-029 to R-031, R-038 to R-040: every run, newest first, as measured. */
@@ -89,6 +100,7 @@ export default async function EvalHistoryPage({ params }: Props) {
             )}
             <p className="mt-1 text-[13px] text-muted">
               {found.rows.length} {found.rows.length === 1 ? "run" : "runs"} published.
+              {found.rows.some((r) => !r.hasPage) && " Runs older than the newest 200 are listed here and link to their result files."}
             </p>
             <ol className="mt-4 divide-y divide-line border-y border-line" data-history>
               {found.rows.map((row) => (
@@ -100,9 +112,13 @@ export default async function EvalHistoryPage({ params }: Props) {
                   {...(row.lastPassed && !judges ? { "data-last-passed": "" } : {})}
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <SmartLink href={`/projects/${project}/evals/${row.id}`} className="font-bold text-ink underline underline-offset-2">
-                      {when(row.ranAt)}
-                    </SmartLink>
+                    {row.hasPage ? (
+                      <SmartLink href={`/projects/${project}/evals/${row.id}`} className="font-bold text-ink underline underline-offset-2">
+                        {when(row.ranAt)}
+                      </SmartLink>
+                    ) : (
+                      <span className="font-bold text-ink">{when(row.ranAt)}</span>
+                    )}
                     <span className={row.verdict === "passed" ? "text-gb-green" : row.verdict === "failed" ? "text-gb-red" : "text-gb-orange"}>
                       {VERDICT_WORDS[row.verdict]}
                     </span>

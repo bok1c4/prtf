@@ -20,7 +20,7 @@ export function sitemapAddresses(): string[] {
     ...siteData().documents.map((doc) => doc.address),
     ...projectsWithEvals().flatMap((project) => {
       const found = history(project);
-      const runs = found?.state === "ok" ? found.rows.map((row) => `/projects/${project}/evals/${row.id}`) : [];
+      const runs = found?.state === "ok" ? found.rows.filter((row) => row.hasPage).map((row) => `/projects/${project}/evals/${row.id}`) : [];
       return [`/projects/${project}/evals`, ...runs];
     }),
   ];

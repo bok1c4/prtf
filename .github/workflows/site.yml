@@ -86,6 +86,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser tests
         run: npm run test:browser
+      # R-063: 1,000 results for each of four projects, built within 10
+      # minutes; last, since it replaces the fixture build in out/.
+      - name: A build stays short
+        run: node scripts/size-check.mjs 1000 600
 
   # The real build: the workspace now, checked on real pages, packed for
   # Vercel. A fault in another project's document stops here (R-025).
