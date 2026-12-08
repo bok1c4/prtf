@@ -1,5 +1,5 @@
 // T-20: a page for every result (R-032 to R-034, R-037, R-041, R-064;
-// R-030, R-038 and R-039 on the run's own page). Built from
+// R-030 as changed by S-9, R-038 and R-039 on the run's own page). Built from
 // tests/fixtures/results.
 import { describe, expect, it } from "vitest";
 import { page } from "../support/built-page";
@@ -116,6 +116,14 @@ describe("runs that did not finish or cannot be read (R-030, R-038, R-039)", () 
     expect(text).toContain("The day's free allowance ran out during the run");
     // No score: the result's own reason_detail may say how far the run got
     // ("after 6 of 20 cases", C010-10), which is not a count of cases passed.
+    expect(text).not.toMatch(/\d+ of \d+ cases passed/);
+    expect(text).not.toMatch(/\d+ of \d+, at least/);
+  });
+
+  it("r030_the_results_own_reason_detail_is_shown_as_written_and_no_score_is", async () => {
+    // R-030 as changed by S-9 (workspace site/docs/spec-amendments.md).
+    const { text } = await page(LIMIT);
+    expect(text).toContain("The development share of the daily allowance was spent after 6 of 20 cases.");
     expect(text).not.toMatch(/\d+ of \d+ cases passed/);
     expect(text).not.toMatch(/\d+ of \d+, at least/);
   });
