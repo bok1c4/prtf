@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "document": "result",
+  "id": "20261210T230000Z-abcdef0",
+  "project": "ask-boris",
+  "kind": "eval",
+  "commit": "abcdef0000000000000000000000000000000000",
+  "ran_at": "2026-12-10T23:00:00Z",
+  "harness_version": "0.1.0",
+  "verdict": "did_not_finish",
+  "reason": "quota_shuffled",
+  "reason_detail": "A reason the site does not know yet.",
+  "usage": {
+    "workers_ai_units": 388.0,
+    "openrouter_requests": 0,
+    "estimated": false,
+    "limit_workers_ai_units": 1000,
+    "limit_openrouter_requests": 5
+  }
+}

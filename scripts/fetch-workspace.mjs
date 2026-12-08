@@ -4,6 +4,8 @@
 //
 //   WORKSPACE_DIR=<folder>   use that folder as the workspace (tests use a
 //                            fixture) and fetch nothing
+//   RESULTS_DIR=<folder>     with WORKSPACE_DIR: that folder as the results
+//                            root (tests use tests/fixtures/results)
 //   WORKSPACE_COMMIT=<sha>   fetch main at this commit (default: main now)
 //   RESULTS_COMMIT=<sha>     the results branch at this commit (default: its
 //                            head now; none when the branch does not exist)
@@ -57,6 +59,10 @@ export function main() {
   if (process.env.WORKSPACE_DIR) {
     manifest.workspace_commit = "fixture";
     manifest.workspace_dir = resolve(process.env.WORKSPACE_DIR);
+    if (process.env.RESULTS_DIR) {
+      manifest.results_commit = "fixture";
+      manifest.results_dir = resolve(process.env.RESULTS_DIR);
+    }
   } else {
     const heads = parseRemoteHeads(git(["ls-remote", REPOSITORY, "refs/heads/main", `refs/heads/${RESULTS_BRANCH}`]));
     const workspaceCommit = process.env.WORKSPACE_COMMIT || heads.main;

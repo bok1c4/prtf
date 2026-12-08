@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "document": "index",
+  "project": "evals",
+  "last_passed": null,
+  "runs": [
+    {
+      "id": "20261213T090000Z-3456789",
+      "file": "runs/20261213T090000Z-3456789.json",
+      "kind": "judge_agreement",
+      "ran_at": "2026-12-13T09:00:00Z",
+      "commit": "3456789000000000000000000000000000000000",
+      "verdict": "did_not_finish",
+      "reason": "run_allowance_used"
+    },
+    {
+      "id": "20261209T090000Z-89abcde",
+      "file": "runs/20261209T090000Z-89abcde.json",
+      "kind": "judge_agreement",
+      "ran_at": "2026-12-09T09:00:00Z",
+      "commit": "89abcde000000000000000000000000000000000",
+      "verdict": "passed"
+    }
+  ]
+}

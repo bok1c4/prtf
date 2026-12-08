@@ -1,0 +1,11 @@
+{
+  "format_version": 2,
+  "document": "result",
+  "id": "20261210T140000Z-0000002",
+  "project": "ask-boris",
+  "kind": "eval",
+  "commit": "0000002000000000000000000000000000000000",
+  "ran_at": "2026-12-10T14:00:00Z",
+  "verdict": "passed",
+  "something_new": true
+}

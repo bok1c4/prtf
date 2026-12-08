@@ -8,6 +8,8 @@ export type Manifest = {
   results_commit: string | null;
   built_at: string;
   workspace_dir?: string;
+  /** A folder used as the results root instead of the results branch. */
+  results_dir?: string;
 };
 
 export function readManifest(): Manifest {
