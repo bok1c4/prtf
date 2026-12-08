@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08: a test for a run's own reason, as written
+
+Amendment S-9 in the workspace (R-030), approved by the owner: a run that did not finish shows no score, and the result's own `reason_detail` is shown as written, even when it says how far the run got. The run page already did this; `tests/build/run-page.test.ts` now checks it.
+
 ## 2026-12-08: a project's disclosures beside its eval results
 
 Amendment S-7 in the workspace (R-081), approved by the owner.
