@@ -6,18 +6,18 @@
   "kind": "eval",
   "commit": "fa11ed0000000000000000000000000000000000",
   "ran_at": "2026-12-10T20:00:00Z",
-  "ci_run_url": "https://github.com/bok1c4/portfolio-workspace/actions/runs/1",
+  "ci_run_url": "https://ci.example.invalid/actions/runs/1",
   "harness_version": "0.1.0",
   "eval_set": {
     "schema_version": 1,
     "digest": "sha256:0000",
-    "cases": 3
+    "cases": 4
   },
   "verdict": "failed",
   "usage": {
     "workers_ai_units": 212.5,
     "openrouter_requests": 0,
-    "estimated": false,
+    "estimated": true,
     "limit_workers_ai_units": 1000,
     "limit_openrouter_requests": 5,
     "preparation_workers_ai_units": 12.0
@@ -33,10 +33,10 @@
     },
     {
       "id": "R-002",
-      "cases": 1,
+      "cases": 2,
       "passed": 1,
       "must_pass_failed": 0,
-      "met": true,
+      "met": false,
       "min_passed": 1
     },
     {
@@ -246,6 +246,41 @@
         "calls": 0,
         "workers_ai_units": 0
       }
+    },
+    {
+      "id": "raises-an-error",
+      "requirements": [
+        "R-002"
+      ],
+      "material": "synthetic",
+      "must_pass": true,
+      "input": {
+        "question": "What is the weather tomorrow?"
+      },
+      "passed": false,
+      "checks": [
+        {
+          "name": "outcome_is",
+          "kind": "fixed",
+          "passed": false
+        }
+      ],
+      "answered_by": [],
+      "entry_point": "answer",
+      "calls": {
+        "text_calls": 1,
+        "embedding_calls": 0,
+        "workers_ai_units": 9.0,
+        "openrouter_requests": 0
+      },
+      "expected": {
+        "outcome": "declined"
+      },
+      "judge_calls": {
+        "calls": 0,
+        "workers_ai_units": 0
+      },
+      "error": "TimeoutError"
     }
   ],
   "judges": [

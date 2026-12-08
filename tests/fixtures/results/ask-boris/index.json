@@ -29,7 +29,7 @@
       "ran_at": "2026-12-10T20:00:00Z",
       "commit": "fa11ed0000000000000000000000000000000000",
       "verdict": "failed",
-      "cases": 3,
+      "cases": 4,
       "passed": 2
     },
     {
