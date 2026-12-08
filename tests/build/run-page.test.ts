@@ -133,3 +133,17 @@ describe("runs that did not finish or cannot be read (R-030, R-038, R-039)", () 
     expect(html).toContain("/blob/eval-results/ask-boris/runs/20261210T150000Z-0000001.json");
   });
 });
+
+describe("a block that can scroll can be reached by keyboard (R-025)", () => {
+  // Found on the real site: a case's expected values scroll inside their
+  // block, and a scrollable block must take focus.
+  it("r025_every_scrollable_block_of_a_case_takes_focus_and_has_a_name", async () => {
+    const { html } = await page(FAILED);
+    const blocks = [...html.matchAll(/<(pre|p)[^>]*class="[^"]*max-h-96[^"]*"[^>]*>/g)].map((m) => m[0]);
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      expect(b).toContain('tabindex="0"');
+      expect(b).toMatch(/aria-label="[^"]+"/);
+    }
+  });
+});

@@ -105,7 +105,14 @@ function Measurement({ result }: { result: Result }) {
               <span className="text-[13px] text-muted"> · {c.material}</span>
             </p>
             {c.reason !== undefined && <p className="mt-1 text-ink-2">Judge&apos;s reason: {c.reason}</p>}
-            <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-[3px] border border-line bg-surface p-3 text-[13px] text-ink-2">{JSON.stringify(c.shown, null, 2)}</pre>
+            <pre
+              className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-[3px] border border-line bg-surface p-3 text-[13px] text-ink-2"
+              tabIndex={0}
+              role="region"
+              aria-label={`What the judge was shown for ${c.id}`}
+            >
+              {JSON.stringify(c.shown, null, 2)}
+            </pre>
           </li>
         ))}
       </ul>

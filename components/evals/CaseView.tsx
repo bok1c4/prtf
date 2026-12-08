@@ -3,7 +3,8 @@ import type { Model } from "@/lib/workspace/results";
 import { number } from "@/lib/workspace/evals";
 
 // A case as C010-11 has it. Every value is text from a result file, so it is
-// only ever placed as text (R-064).
+// only ever placed as text (R-064). A block that may scroll can be focused
+// and is named, so it can be scrolled from the keyboard (R-025).
 type Check = { name: string; kind: string; passed: boolean; judged_by?: Model; reason?: string; not_judged?: boolean };
 type Citation = { source: string; text?: string };
 type Output = { outcome?: string; text?: string; citations?: Citation[]; sources?: string[] };
@@ -81,11 +82,11 @@ export default function CaseView({ c, judged }: { c: Case; judged?: (check: Chec
         </div>
         <div>
           <h4 className="font-bold text-ink">Input</h4>
-          <pre className={block}>{json(c.input)}</pre>
+          <pre className={block} tabIndex={0} role="region" aria-label={`Input of ${c.id}`}>{json(c.input)}</pre>
         </div>
         <div>
           <h4 className="font-bold text-ink">Expected</h4>
-          <pre className={block}>{json(c.expected)}</pre>
+          <pre className={block} tabIndex={0} role="region" aria-label={`Expected of ${c.id}`}>{json(c.expected)}</pre>
         </div>
         {c.error !== undefined ? (
           <p data-error>
@@ -96,7 +97,11 @@ export default function CaseView({ c, judged }: { c: Case; judged?: (check: Chec
             <div data-output>
               <h4 className="font-bold text-ink">Output</h4>
               {c.output.outcome !== undefined && <p className="mt-1">Outcome: {c.output.outcome}</p>}
-              {c.output.text !== undefined && <p className={block}>{c.output.text}</p>}
+              {c.output.text !== undefined && (
+                <p className={block} tabIndex={0} role="region" aria-label={`Output text of ${c.id}`}>
+                  {c.output.text}
+                </p>
+              )}
               {c.output.citations && (
                 <>
                   <p className="mt-2">Citations: {c.output.citations.length === 0 ? "none" : ""}</p>
