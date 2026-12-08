@@ -18,6 +18,7 @@ export const PAGE_KINDS: Record<string, string> = {
   "eval list that cannot be read": "/projects/platform/evals",
   "failed run": "/projects/ask-boris/evals/20261210T200000Z-fa11ed0",
   "run that did not finish": "/projects/ask-boris/evals/20261209T070000Z-2345678",
+  "judge measurement": "/projects/evals/evals/20261209T090000Z-89abcde",
   system: "/system",
   "shared document": "/system/docs/decisions",
   privacy: "/privacy",

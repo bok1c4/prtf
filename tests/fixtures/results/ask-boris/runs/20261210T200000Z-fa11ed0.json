@@ -124,13 +124,8 @@
         {
           "name": "supported_by_sources",
           "kind": "judged",
-          "passed": true,
-          "judged_by": {
-            "provider": "workers-ai",
-            "model": "example-judge",
-            "family": "family-b"
-          },
-          "reason": "The cited passage states the language."
+          "passed": false,
+          "not_judged": true
         }
       ],
       "answered_by": [

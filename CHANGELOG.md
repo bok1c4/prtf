@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-08: judges' agreement beside their scores, and their measurements
+
+Task T-21 of the site's design, slice 2 (R-035, R-036).
+
+- On a run page, every judged check shows the judge's measured agreement with the owner's labels ("19 of 20 agreed with the owner's labels", and the judge's name), linked to the measurement's own page.
+  - A check that was not judged says "not judged".
+  - A judge whose agreement the result doesn't carry is shown as not measured.
+- The `evals` project's eval page lists the judges' measurements, each with its agreement count.
+- **A measurement's page** shows:
+  - the agreement, with its percentage beside the two counts;
+  - the two kinds of disagreement, the check, the judge, the instructions version and the label set;
+  - every labelled case: what the judge was shown, the owner's label, the judge's score and reason, and whether they agreed.
+- A measurement that did not finish names the pair it had chosen, and no agreement.
+- No judge has been measured yet, so the real site shows none of this until evals publishes a measurement.
+
 ## 2026-12-08: a page for every published result
 
 Task T-20 of the site's design, slice 2 (R-032 to R-034, R-037, R-041, R-064; R-030, R-038 and R-039 on the run's own page).
