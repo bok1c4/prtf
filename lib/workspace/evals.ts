@@ -4,6 +4,7 @@
 // finish has no count, and no run is called live (R-029 to R-031).
 
 import { REPOSITORY_URL } from "./markdown";
+import { documentFile, renderDocument } from "./site-data";
 import { isProject } from "./projects";
 import {
   projectsWithResults,
@@ -127,4 +128,37 @@ export function history(project: string): History | undefined {
   }
   cache.set(project, out);
   return out;
+}
+
+/** The workspace's own Actions runs: the only `ci_run_url` the site links
+ *  (R-041; the value is the file's own, so anything else is text, R-064). */
+export const ACTIONS_PREFIX = `${REPOSITORY_URL}/actions/runs/`;
+
+export function ciLink(url: string | undefined): { href?: string; text?: string } {
+  if (!url) return {};
+  return /^https:\/\/github\.com\/bok1c4\/portfolio-workspace\/actions\/runs\/\d+(\/[\w/-]*)?$/.test(url) ? { href: url } : { text: url };
+}
+
+const anchors = new Map<string, Map<string, string>>();
+
+/** Each requirement ID of a project's spec, with the address of its heading
+ *  on the spec's page (R-041). Read from the page as the site renders it. */
+export function requirementLinks(project: string): Map<string, string> {
+  const known = anchors.get(project);
+  if (known) return known;
+  const out = new Map<string, string>();
+  const spec = documentFile(`${project}/SPEC.md`);
+  if (spec) {
+    for (const m of renderDocument(spec).matchAll(/<h[1-6] id="(r-(\d{3,})[^"]*)"/g)) {
+      const id = `R-${m[2]}`;
+      if (!out.has(id)) out.set(id, `${spec.address}#${m[1]}`);
+    }
+  }
+  anchors.set(project, out);
+  return out;
+}
+
+/** "1,000" and "212.5". */
+export function number(n: number): string {
+  return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }

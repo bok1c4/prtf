@@ -99,7 +99,9 @@ export default async function EvalHistoryPage({ params }: Props) {
                   {...(row.lastPassed && !judges ? { "data-last-passed": "" } : {})}
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="font-bold text-ink">{when(row.ranAt)}</span>
+                    <SmartLink href={`/projects/${project}/evals/${row.id}`} className="font-bold text-ink underline underline-offset-2">
+                      {when(row.ranAt)}
+                    </SmartLink>
                     <span className={row.verdict === "passed" ? "text-gb-green" : row.verdict === "failed" ? "text-gb-red" : "text-gb-orange"}>
                       {VERDICT_WORDS[row.verdict]}
                     </span>

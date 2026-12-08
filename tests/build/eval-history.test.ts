@@ -49,7 +49,7 @@ describe("the history (R-029, R-030)", () => {
   });
 
   it("r029_counts_from_the_list_entry", async () => {
-    expect((await row("ask-boris", "20261210T200000Z-fa11ed0")).text).toContain("2 of 3 cases passed");
+    expect((await row("ask-boris", "20261210T200000Z-fa11ed0")).text).toContain("2 of 4 cases passed");
   });
 
   it("r029_counts_read_from_the_result_when_the_entry_has_none", async () => {

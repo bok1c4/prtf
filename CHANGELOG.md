@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-08: a page for every published result
+
+Task T-20 of the site's design, slice 2 (R-032 to R-034, R-037, R-041, R-064; R-030, R-038 and R-039 on the run's own page).
+
+- `/projects/<project>/evals/<run id>` exists for every run of every list; each row of the history links to it, and the sitemap lists it.
+- **Every run page** shows the verdict, date, commit, harness version and eval set, plus the links: commit, result file, and the CI run only when its address is this workspace's own Actions run (any other address is text).
+- **Usage** shows the limits; an estimate is marked as one, and a lower bound reads "at least".
+- **A finished run** also shows:
+  - each requirement as "5 of 8, at least 7 needed, not met", linked to its heading on the spec page;
+  - the requirements no case names, what the result does not show, and each check's counts;
+  - every case in full: checks, input, expected values, output or the error raised, the models that answered, and the calls used. Failed cases are open.
+- **A run that did not finish** shows its reason in words and the result's own `reason_detail`, and no score.
+- A result in a newer format, or one that can't be read, shows only that sentence and the link to its file.
+- All result text is placed as text, never as markup.
+- Judges' agreement beside judged checks is T-21.
+
 ## 2026-12-08: an eval history page for every project with results
 
 Task T-19 of the site's design, slice 2 (R-008, R-028 to R-031, R-038 to R-040).
