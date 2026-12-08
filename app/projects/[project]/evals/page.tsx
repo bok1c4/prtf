@@ -4,6 +4,8 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import { isProject } from "@/lib/workspace/projects";
+import { disclosures, githubUrl } from "@/lib/workspace/site-data";
 import { commitUrl, history, projectsWithEvals, reasonWords, share, VERDICT_WORDS, when, type Row } from "@/lib/workspace/evals";
 
 export const dynamicParams = false;
@@ -57,6 +59,7 @@ export default async function EvalHistoryPage({ params }: Props) {
   const found = history(project);
   if (!found) notFound();
   const judges = project === "evals";
+  const notes = isProject(project) ? disclosures(project) : undefined;
 
   return (
     <Container width="full" className="space-y-6 py-8">
@@ -78,6 +81,22 @@ export default async function EvalHistoryPage({ params }: Props) {
           </SmartLink>
         </p>
       </Pane>
+
+      {notes && (
+        <Pane id="disclosures" title="disclosures" labelledBy="disclosures-title">
+          <h2 id="disclosures-title" className="text-lg font-bold text-gb-yellow">
+            Read before the numbers
+          </h2>
+          <p className="mt-1 text-[13px] text-muted">
+            What this project changed or relaxed in its evals, in its own words:{" "}
+            <SmartLink href={githubUrl(notes.file)} className={link}>
+              {notes.file}
+            </SmartLink>
+            .
+          </p>
+          <div className="doc mt-4" dangerouslySetInnerHTML={{ __html: notes.html }} />
+        </Pane>
+      )}
 
       <Pane title="history" labelledBy="history-title">
         <h2 id="history-title" className="text-lg font-bold text-gb-yellow">
