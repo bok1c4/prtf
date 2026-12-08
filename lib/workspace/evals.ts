@@ -12,7 +12,10 @@ import {
   readResults,
   resultPath,
   siteResults,
+  type Agreement,
   type IndexEntry,
+  type Model,
+  type Result,
   type Kind,
   type ResultRead,
   type Verdict,
@@ -58,6 +61,8 @@ export type Row = {
   file: "ok" | "newer" | "unreadable";
   fileUrl: string;
   counts?: { cases: number; passed: number };
+  /** A judge's measurement: how many labelled cases it agreed on (R-036). */
+  agreement?: { cases: number; agreed: number };
   reason?: string;
   lastPassed: boolean;
 };
@@ -120,6 +125,7 @@ export function history(project: string): History | undefined {
         file: read?.state ?? "unreadable",
         fileUrl: resultsFileUrl(path),
         counts: counts(entry, read),
+        agreement: read?.state === "ok" && read.result.verdict !== "did_not_finish" ? read.result.agreements?.[0] : undefined,
         reason: entry.verdict === "did_not_finish" ? entry.reason : undefined,
         lastPassed: index.last_passed === entry.id,
       };
@@ -161,4 +167,23 @@ export function requirementLinks(project: string): Map<string, string> {
 /** "1,000" and "212.5". */
 export function number(n: number): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+
+const sameModel = (a: Model | undefined, b: Model | undefined) => !!a && !!b && a.provider === b.provider && a.model === b.model;
+
+/** The measured agreement of the judge that gave a judged check's outcome
+ *  (C010-12; R-035), or undefined when the result names none. */
+export function agreementFor(result: Result, check: { name: string; judged_by?: Model }): Agreement | undefined {
+  return result.judges?.find((j) => (j.check === undefined || j.check === check.name) && sameModel(j.judge, check.judged_by));
+}
+
+/** The page of a judge's measurement, when the build has it. */
+export function measurementAddress(runId: string | undefined): string | undefined {
+  if (!runId) return undefined;
+  const found = history("evals");
+  return found?.state === "ok" && found.rows.some((r) => r.id === runId) ? `/projects/evals/evals/${runId}` : undefined;
+}
+
+export function share(agreement: { cases: number; agreed: number }): string {
+  return `${agreement.agreed} of ${agreement.cases} agreed`;
 }

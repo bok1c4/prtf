@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
-import { commitUrl, history, projectsWithEvals, reasonWords, VERDICT_WORDS, when, type Row } from "@/lib/workspace/evals";
+import { commitUrl, history, projectsWithEvals, reasonWords, share, VERDICT_WORDS, when, type Row } from "@/lib/workspace/evals";
 
 export const dynamicParams = false;
 
@@ -36,6 +36,7 @@ function Outcome({ row }: { row: Row }) {
       </>
     );
   if (row.verdict === "did_not_finish") return <>{reasonWords(row.reason)}</>;
+  if (row.agreement) return <>{share(row.agreement)}</>;
   return row.counts ? <>{`${row.counts.passed} of ${row.counts.cases} cases passed`}</> : null;
 }
 
