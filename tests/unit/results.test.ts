@@ -133,8 +133,39 @@ describe("the results branch as a source", () => {
     git(clone, "fetch", "-q", origin, commit);
     const source = gitSource(clone, commit);
     expect([...source.files()].sort()).toEqual(["p/index.json", "p/runs/a.json"]);
+    // Nothing checked out, and no checkout while reading: read from Git.
     expect(existsSync(join(clone, "p/runs/a.json"))).toBe(false);
     const read = source.read(["p/runs/a.json", "p/runs/missing.json"]);
     expect([...read.entries()]).toEqual([["p/runs/a.json", "A"]]);
+    expect(existsSync(join(clone, ".git/index.lock"))).toBe(false);
+  });
+});
+
+describe("the fetch checks out what the pages need (ADR-0002, R-069)", () => {
+  it("every_list_and_the_paged_results_are_checked_out_others_are_not", async () => {
+    const { mkdtempSync, writeFileSync, mkdirSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { execFileSync } = await import("node:child_process");
+    const { checkOutResults } = await import("@/scripts/fetch-workspace.mjs");
+    const origin = mkdtempSync(join(tmpdir(), "results-origin-"));
+    const git = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+    git(origin, "init", "-q");
+    mkdirSync(join(origin, "p/runs"), { recursive: true });
+    const runs = Array.from({ length: 202 }, (_, i) => ({ id: `r${i}`, file: `runs/r${i}.json` }));
+    for (const r of runs) writeFileSync(join(origin, "p", r.file), "{}");
+    // The last run that passed is the oldest: it keeps its page.
+    writeFileSync(join(origin, "p/index.json"), JSON.stringify({ last_passed: "r201", runs }));
+    git(origin, "add", ".");
+    git(origin, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "results");
+    const commit = git(origin, "rev-parse", "HEAD");
+    const clone = mkdtempSync(join(tmpdir(), "results-clone-"));
+    git(clone, "init", "-q");
+    git(clone, "fetch", "-q", origin, commit);
+    checkOutResults(clone, commit);
+    expect(existsSync(join(clone, "p/index.json"))).toBe(true);
+    expect(existsSync(join(clone, "p/runs/r0.json"))).toBe(true);
+    expect(existsSync(join(clone, "p/runs/r199.json"))).toBe(true);
+    expect(existsSync(join(clone, "p/runs/r200.json"))).toBe(false);
+    expect(existsSync(join(clone, "p/runs/r201.json"))).toBe(true);
   });
 });

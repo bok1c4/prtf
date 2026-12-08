@@ -130,8 +130,9 @@ export function dirSource(root: string, map: (path: string) => string = (p) => p
 }
 
 /** The results branch as fetched by scripts/fetch-workspace.mjs: trees
- *  only. A read checks the files out in one batch, which fetches their
- *  contents at once (ADR-0002; R-069). */
+ *  only, with the files the pages need already checked out in one batch
+ *  (ADR-0002; R-069). Any other file is read with `git cat-file`, which
+ *  takes no lock, since the build reads from several processes at once. */
 export function gitSource(dir: string, commit: string): ResultsSource {
   let listing: Set<string> | undefined;
   const git = (args: string[]) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, stdio: ["ignore", "pipe", "inherit"] });
@@ -139,10 +140,13 @@ export function gitSource(dir: string, commit: string): ResultsSource {
   return {
     files,
     read(paths) {
-      const present = paths.filter((p) => files().has(p));
-      const missing = present.filter((p) => !existsSync(join(dir, p)));
-      for (let i = 0; i < missing.length; i += 500) git(["checkout", commit, "--", ...missing.slice(i, i + 500)]);
-      return new Map(present.map((p) => [p, readFileSync(join(dir, p), "utf8")]));
+      const out = new Map<string, string>();
+      for (const p of paths) {
+        if (!files().has(p)) continue;
+        const local = join(dir, p);
+        out.set(p, existsSync(local) ? readFileSync(local, "utf8") : git(["cat-file", "blob", `${commit}:${p}`]));
+      }
+      return out;
     },
   };
 }
