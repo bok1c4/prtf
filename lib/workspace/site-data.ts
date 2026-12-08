@@ -1,7 +1,7 @@
 // Everything the pages read from the workspace, loaded once per build.
 // Pages never open a workspace file themselves (R-068).
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readManifest, workspaceDir, type Manifest } from "@/lib/build/manifest";
 import { listDocuments, readDocument, readStatusFile, type Document } from "./documents";
@@ -92,4 +92,14 @@ export function renderPart(text: string, file: string): string {
     knownIds,
     exists: (path) => existsSync(join(root, path)),
   });
+}
+
+/** R-081: a project's own disclosures about its eval results, rendered, or
+ *  undefined when it keeps none. The one file under `<project>/evals/` the
+ *  site reads; its path is the interface of P-021 in the workspace. */
+export function disclosures(project: Project): { html: string; file: string } | undefined {
+  const file = `${project}/evals/DISCLOSURES.md`;
+  const path = join(siteData().root, file);
+  if (!existsSync(path)) return undefined;
+  return { html: renderPart(readFileSync(path, "utf8"), file), file };
 }

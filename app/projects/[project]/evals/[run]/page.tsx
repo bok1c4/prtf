@@ -7,6 +7,8 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
 import { agreementFor, ciLink, commitUrl, history, measurementAddress, number, projectsWithEvals, reasonWords, requirementLinks, share, VERDICT_WORDS, when } from "@/lib/workspace/evals";
 import type { Agreement, Model, Result, Usage } from "@/lib/workspace/results";
+import { isProject } from "@/lib/workspace/projects";
+import { disclosures } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
@@ -207,6 +209,15 @@ export default async function RunPage({ params }: Props) {
         <h2 id="result-title" className="text-lg font-bold text-gb-yellow">
           Result
         </h2>
+        {isProject(project) && disclosures(project) && (
+          <p className="mt-2 text-[14px]" data-disclosures-link>
+            Before the numbers, read{" "}
+            <SmartLink href={`/projects/${project}/evals#disclosures`} className={link}>
+              what this project changed or relaxed in its evals
+            </SmartLink>
+            .
+          </p>
+        )}
         {read?.state === "newer" ? (
           <p className="mt-3" data-newer>
             This result is published in a newer format. <SmartLink href={row.fileUrl} className={link}>Read the result file</SmartLink>.

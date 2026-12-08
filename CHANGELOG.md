@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-08: a project's disclosures beside its eval results
+
+Amendment S-7 in the workspace (R-081), approved by the owner.
+
+- When `<project>/evals/DISCLOSURES.md` exists in the workspace, the project's eval page shows it whole under "Read before the numbers", before the history, with a link to its source.
+- Every run page of that project links to it before its scores.
+- A project without the file shows nothing about disclosures.
+- The text is the project's own: what it changed or relaxed in its evals, and when. The site writes none of it.
+- ask-boris has not written its file yet, so the live page shows no disclosures until it does.
+
 ## 2026-12-08: older results are left to their files, and a build stays short
 
 Task T-22 of the site's design, slice 2 (R-069, R-063).
