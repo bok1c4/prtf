@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08: diagrams open full-window, to zoom and drag
+
+Amendment S-6 in the workspace (R-080), at the owner's request: "the users should be able to click on the diagrams and to open like a dialog ... where users can zoom drag and etc...". Measured before: large diagrams were shrunk to the text column, their text 4 to 10 px on a 1440 px desktop (33 of 42 diagrams) and 1.5 to 4 px on a 375 px phone (all 42).
+
+- A drawn diagram is now a button. A click, Enter or Space opens it in a full-window view (`components/workspace/diagram-viewer.ts`, no new library).
+- In the view, zoom with the + and − buttons, the wheel, a pinch, or the + and - keys. Move the diagram by dragging or with the arrow keys. Fit (or 0) shows it whole; Close or Escape returns to the page with the focus on the diagram.
+- The diagram's own SVG moves into the view and back, so no id is duplicated. Without scripts the source text is shown as before (R-019).
+- Tests in `tests/browser/diagrams.spec.ts`: open by click and by keyboard, zoom, wheel, drag, Escape and focus, fitted on a 360 px phone, and no accessibility fault with the view open.
+
 ## 2026-12-07: aimed at systems and networking roles
 
 Amendment S-5 in the workspace, approved by the owner on 2026-12-07.
