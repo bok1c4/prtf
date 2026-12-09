@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09: the Ask page's client, against the fake service (slice 3, T-23)
+
+The owner started slice 3 ("Start slice 3"). Nothing on the pages changes yet; the page itself is T-25.
+
+- `lib/ask/client.ts` is the only code that speaks contract C-006 (version 0.6). It sends the ready check and a question as the contract gives them: `application/json`, no credentials, nothing that identifies the visitor (R-045). It turns every response into exactly one outcome: one of the seven results, a kind the page does not know (R-057), or "cannot be reached" for no response, a response not in the contract's form, or none within 75 seconds, body included (R-056).
+- `lib/ask/turns.ts` keeps the most recent turns that fit 6 turns and 4,000 characters, oldest first (R-047).
+- `tests/fixtures/workspace/ask-boris/ask_boris/` holds a copy of the fake service ask-boris keeps (its R-046) and the two modules it imports, run by the tests with Python's standard library (`tests/support/fake-service.ts`). A test compares the copy with the workspace's after a real build.
+- First, as the design asks: every response of both requests, whatever its status, and the browser's preliminary request, can be read by `https://bok1c4.com`.
+
 ## 2026-12-09: the toy store, SnapSyncAi and Insightify, and Insightify as one project
 
 Amendment S-11 in the workspace, approved by the owner ("Approve S-11").
