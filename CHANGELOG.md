@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09: the Ask page (slice 3, T-25)
+
+`/ask`, where a visitor asks ask-boris about Boris's work. Live once merged; the service is ask-boris's production one, and only `https://bok1c4.com` may ask it (R-058).
+
+- Before any question the page says: 10 questions a day, shared with every demo; a follow-up counts; the count starts again at 00:00 UTC; English only, only about Boris's work; the conversation is not kept; links to the eval results and privacy (R-042, R-043). Static text, there without scripts.
+- Each of the seven results has its own view and marker, with the service's text shown as text (R-051, R-064): an answer with its citations listed and each `[n]` linking to its source (R-052); a declined question's suggestion, which a pick places in the field without sending (R-053); the contact link when the service points to it (R-053); a reached limit with the time it starts again, in the visitor's time and UTC (R-054); "No answer" for a kind the page does not know (R-057); and, for no response in the contract's form, that the demo cannot be reached, with a link to its eval results and the question back in the field (R-056).
+- While the service wakes or works, the page shows the seconds waited, and while it wakes one line on why; a screen reader hears the change of state, not each second. A question sent while it wakes is held and sent once (R-050, R-082, amendment S-12).
+- The conversation lives in the component's memory only: nothing in storage, nothing after a reload (R-048).
+- The service's address and the site's origin are build settings (`lib/ask/config.ts`), defaulting to production; the fixture build and the browser tests point them at the fake ask-boris keeps, which Playwright now starts beside the static server.
+- `/ask` is in the sitemap and in the accessibility checks. Example questions and the link in the navigation are T-26.
+
 ## 2026-12-09: what the Ask page may send, and when (slice 3, T-24)
 
 `lib/ask/machine.ts`, a pure function from (state, event) to the next state and at most one request, so every rule about sending is in one place the tests read. Nothing on the pages changes yet.

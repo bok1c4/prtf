@@ -24,6 +24,7 @@ export const PAGE_KINDS: Record<string, string> = {
   system: "/system",
   "shared document": "/system/docs/decisions",
   privacy: "/privacy",
+  ask: "/ask",
   "not found": "/nothing-here",
 };
 
