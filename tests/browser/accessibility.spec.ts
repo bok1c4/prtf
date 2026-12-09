@@ -4,29 +4,8 @@
 // workspace.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { PAGE_KINDS } from "../support/page-kinds";
 
-export const PAGE_KINDS: Record<string, string> = {
-  home: "/",
-  resume: "/resume",
-  projects: "/projects",
-  project: "/projects/platform",
-  "project with page scores": "/projects/site",
-  "tokos page": "/projects/tokos-admin-panel",
-  "other repository": "/projects/cross-shop",
-  "other repository's readme": "/projects/cross-shop/docs/readme",
-  "project with unreadable status": "/projects/ask-boris",
-  document: "/projects/ask-boris/docs/docs/markdown-cases",
-  "eval history": "/projects/ask-boris/evals",
-  "eval list that cannot be read": "/projects/platform/evals",
-  "failed run": "/projects/ask-boris/evals/20261210T200000Z-fa11ed0",
-  "run that did not finish": "/projects/ask-boris/evals/20261209T070000Z-2345678",
-  "judge measurement": "/projects/evals/evals/20261209T090000Z-89abcde",
-  system: "/system",
-  "shared document": "/system/docs/decisions",
-  privacy: "/privacy",
-  ask: "/ask",
-  "not found": "/nothing-here",
-};
 
 const WCAG_22_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 
