@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09: the Ask page's privacy and timing, tested in a browser (slice 3, T-27)
+
+Browser tests against the fake service, with every request recorded and the clock controlled (`tests/browser/ask-privacy.spec.ts`). No change to the pages.
+
+- Left open for 10 minutes, the page sends nothing (R-049); after `no_capacity`, `unavailable` or a daily limit it sends nothing more in 10 minutes (R-055).
+- A ready check or a question unanswered for 75 seconds shows that the demo cannot be reached, and the question is not sent again (R-056).
+- A marker phrase asked as a question and present in the answer goes only in the requests to the service, a follow-up's turns included, and never into the page's address (R-065).
+- One page of each kind, and the "Ask" page after a question, makes requests only to the site itself and, on the "Ask" page, to the service (R-067). The hosting's page-view counter is served from the site's own address.
+- With keys only: an example picked, a question asked, a citation opened; shortcuts are not triggered while typing a question (R-062).
+- The list of one page of each kind moved to `tests/support/page-kinds.ts`, shared by the accessibility and request checks.
+
 ## 2026-12-09: example questions, and the Ask page in the navigation (slice 3, T-26)
 
 - The "Ask" page offers the example questions of `ask-boris/sources/example-questions.yaml`, read when the site builds, in their order (R-044; C-006, rule C006-14). A pick places the question in the field and sends no question; like a first key, it wakes the service (R-049). A file that is missing or not in the contract's form gives no examples.
