@@ -3,9 +3,10 @@ import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
 import Diagrams from "@/components/workspace/Diagrams";
+import { projectOfRepository } from "@/data/work";
 import { repositoryAddress } from "@/lib/workspace/repositories";
 import { repositoryParts } from "@/lib/workspace/repository-page";
-import { renderRepositoryPart, repositoryFileTitle, repositoryFileUrl, repositoryText, repositoryUrl, type Repository } from "@/lib/workspace/site-data";
+import { renderRepositoryPart, repositoryByName, repositoryFileTitle, repositoryFileUrl, repositoryText, repositoryUrl, type Repository } from "@/lib/workspace/site-data";
 
 const README = "README.md";
 
@@ -37,6 +38,10 @@ export default function RepositoryPage({ repo }: { repo: Repository }) {
   const parts = repositoryParts(readme);
   const render = (text: string) => renderRepositoryPart(repo, text, README);
   const [main, ...more] = parts.diagrams;
+  // S-11: a repository that is part of a project of several says so, and
+  // links the project's other pinned repositories.
+  const project = projectOfRepository(repo.name);
+  const siblings = project ? project.repositories.filter((name) => name !== repo.name).map((name) => repositoryByName(name)).filter((r) => r !== undefined) : [];
 
   return (
     <Container width="full" className="space-y-6 py-8">
@@ -55,6 +60,25 @@ export default function RepositoryPage({ repo }: { repo: Repository }) {
             all projects
           </SmartLink>
         </p>
+        {project && (
+          <p className="mt-2 text-[13px] text-muted" data-part-of={project.name}>
+            Part of {project.name}
+            {siblings.length > 0 && (
+              <>
+                , with{" "}
+                {siblings.map((s, i) => (
+                  <span key={s.slug}>
+                    {i > 0 && (i === siblings.length - 1 ? " and " : ", ")}
+                    <SmartLink href={`/projects/${s.slug}`} className="text-gb-aqua underline underline-offset-2">
+                      {s.name}
+                    </SmartLink>
+                  </span>
+                ))}
+              </>
+            )}
+            .
+          </p>
+        )}
       </Pane>
 
       {parts.whatItIs && (

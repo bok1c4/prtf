@@ -32,6 +32,8 @@ describe("the pin file", () => {
       ["bok1c4/cross-shop", "cross-shop", "cross-shop"],
       ["bok1c4/HTTP-Proxy", "HTTP-Proxy", "http-proxy"],
       ["bok1c4/PGPKeyTypeDetector", "PGPKeyTypeDetector", "pgpkeytypedetector"],
+      ["bok1c4/website-scraper", "website-scraper", "website-scraper"],
+      ["bok1c4/Message-Queue", "Message-Queue", "message-queue"],
     ]);
     expect(pins[0].commit).toBe("1".repeat(40));
     expect(pins[0].include).toEqual(["README.md", "LEARNINGS.md", "docs/**/*.md"]);
@@ -55,7 +57,7 @@ describe("the listed repositories", () => {
   const repos = listRepositories(WORKSPACE, REPOS);
 
   it("r074_the_other_projects_are_exactly_the_pins", () => {
-    expect(repos.map((r) => r.repository)).toEqual(["bok1c4/cross-shop", "bok1c4/HTTP-Proxy", "bok1c4/PGPKeyTypeDetector"]);
+    expect(repos.map((r) => r.repository)).toEqual(["bok1c4/cross-shop", "bok1c4/HTTP-Proxy", "bok1c4/PGPKeyTypeDetector", "bok1c4/website-scraper", "bok1c4/Message-Queue"]);
   });
 
   it("r068_only_listed_markdown_files_readme_first", () => {

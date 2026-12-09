@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09: the toy store, SnapSyncAi and Insightify, and Insightify as one project
+
+Amendment S-11 in the workspace, approved by the owner ("Approve S-11").
+
+- Insightify is one project of three repositories: its web application (`Insightify`), `website-scraper` and `Message-Queue`. Work shows it once, under AI systems, as one card that links the page of each of the three that ask-boris has pinned; its sentence becomes the first sentence of the Insightify README's "What it is" once that is pinned, and is the one from `data/projects.ts` until then. Message-Queue's own card under Backend and infrastructure goes.
+- The page of each of those repositories says it is part of Insightify and links the others' pages.
+- The e-commerce platform (`toy_store`) and SnapSyncAi are repository entries: each stays a card with today's sentence until ask-boris pins it, then gets its page like the others. SnapSyncAi shows no repository link while it is private.
+- A pinned repository listed nowhere in Work, alone or in a project, still fails the build.
+
 ## 2026-12-09: fonts kept in the repository, so a build fetches none
 
 Builds failed now and then with `Cannot read properties of null (reading '1')` from `next/font/google` when Google Fonts did not answer; each was rerun by hand. The fonts are now files in `app/fonts/`, loaded with `next/font/local`. Nothing a visitor sees changes.
