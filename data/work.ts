@@ -12,7 +12,7 @@
 import { getProject } from "./projects";
 import { tokos } from "./tokos";
 
-export type WorkspaceEntry = { kind: "workspace"; project: string };
+export type WorkspaceEntry = { kind: "workspace"; project: string; demo?: string };
 export type OtherEntry = {
   kind: "other";
   name: string;
@@ -112,7 +112,8 @@ export const work: WorkCategory[] = [
     id: "ai-systems",
     title: "AI systems",
     entries: [
-      ws("ask-boris"),
+      // S-15 (R-078 rule 2): ask-boris's demo is the "Ask" page.
+      { ...ws("ask-boris"), demo: "/ask" },
       ws("evals"),
       ws("odoo-copilot"),
       ws("doc-intake"),

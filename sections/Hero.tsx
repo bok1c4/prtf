@@ -54,6 +54,15 @@ export default function Hero() {
       ),
     })),
     blank("b2"),
+    // S-15 (R-002): the agent exists. Static: nothing is sent to the service from here.
+    {
+      key: "ask",
+      content: (
+        <p className="text-[14px] leading-relaxed text-gb-aqua" data-ask-line>
+          {positioning.askLine}
+        </p>
+      ),
+    },
     {
       key: "cta",
       content: (
@@ -63,6 +72,9 @@ export default function Hero() {
           </ButtonLink>
           <ButtonLink href={`mailto:${personal.email}`} keyHint="c">
             contact
+          </ButtonLink>
+          <ButtonLink href="/ask" keyHint="a" data-ask-link>
+            ask
           </ButtonLink>
           <ButtonLink href="#work" variant="ghost" keyHint="w">
             projects

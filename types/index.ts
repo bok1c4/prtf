@@ -32,6 +32,8 @@ export interface Positioning {
   roleLine: string;
   subline: string;
   /** Hero bullets, all taken from the CV summary and experience. */
+  /** S-15: the line in the hero telling a visitor the agent exists; the owner's approved wording. */
+  askLine: string;
   highlights: string[];
   /** The CV summary, used by About and by /resume. */
   summary: string[];
