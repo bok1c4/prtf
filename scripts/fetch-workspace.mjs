@@ -9,11 +9,19 @@
 //   WORKSPACE_COMMIT=<sha>   fetch main at this commit (default: main now)
 //   RESULTS_COMMIT=<sha>     the results branch at this commit (default: its
 //                            head now; none when the branch does not exist)
+//   REPOS_DIR=<folder>       with WORKSPACE_DIR: that folder holds the other
+//                            repositories, one folder each by name (tests use
+//                            tests/fixtures/repos)
+//
+// It also fetches each of the owner's other repositories that ask-boris's
+// pin file lists, at its pinned commit, keeping only its listed files
+// (R-074; ADR-0007; C-015). One that cannot be fetched fails the build.
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, posix, resolve } from "node:path";
 import { pagedRunIds } from "../lib/build/result-pages.mjs";
+import { isIncluded, PIN_FILE, readPins } from "../lib/build/repositories.mjs";
 
 export const REPOSITORY = "https://github.com/bok1c4/portfolio-workspace.git";
 export const RESULTS_BRANCH = "eval-results";
@@ -85,6 +93,36 @@ function fetchAt(dir, sha, { blobs }) {
   if (blobs) git(["checkout", "-q", "FETCH_HEAD"], dir);
 }
 
+/**
+ * One pinned repository at its commit, in `dir`, with only its listed files
+ * and no Git folder (R-074). Throws when it cannot be fetched or has no
+ * README, so the build fails and the live site stays as it was.
+ */
+export function fetchRepository(pin, dir, url = `https://github.com/${pin.repository}.git`) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  git(["init", "-q"], dir);
+  git(["remote", "add", "origin", url], dir);
+  try {
+    git(["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", pin.commit], dir);
+  } catch {
+    throw new Error(`${pin.repository} could not be fetched at ${pin.commit}`);
+  }
+  const files = git(["ls-tree", "-r", "--name-only", "FETCH_HEAD"], dir)
+    .split("\n")
+    .filter((file) => file && isIncluded(file, pin.include));
+  if (!files.includes("README.md")) throw new Error(`${pin.repository} has no README.md at ${pin.commit}`);
+  git(["checkout", "-q", "FETCH_HEAD", "--", ...files], dir);
+  rmSync(join(dir, ".git"), { recursive: true, force: true });
+  return files;
+}
+
+/** The pins of the workspace in `dir`, or none when it has no pin file. */
+function pinsOf(dir) {
+  const file = join(dir, PIN_FILE);
+  return existsSync(file) ? readPins(readFileSync(file, "utf8")) : [];
+}
+
 export function main() {
   mkdirSync(ROOT, { recursive: true });
   const manifest = { site_commit: siteCommit(), workspace_commit: null, results_commit: null, built_at: new Date().toISOString() };
@@ -96,12 +134,20 @@ export function main() {
       manifest.results_commit = "fixture";
       manifest.results_dir = resolve(process.env.RESULTS_DIR);
     }
+    const pins = pinsOf(manifest.workspace_dir);
+    if (process.env.REPOS_DIR) manifest.repos_dir = resolve(process.env.REPOS_DIR);
+    else if (pins.length > 0) throw new Error(`${PIN_FILE} of the fixture workspace lists other repositories: set REPOS_DIR`);
   } else {
     const heads = parseRemoteHeads(git(["ls-remote", REPOSITORY, "refs/heads/main", `refs/heads/${RESULTS_BRANCH}`]));
     const workspaceCommit = process.env.WORKSPACE_COMMIT || heads.main;
     if (!workspaceCommit) throw new Error("the workspace's main could not be found");
     fetchAt(join(ROOT, "main"), workspaceCommit, { blobs: true });
     manifest.workspace_commit = git(["rev-parse", "HEAD"], join(ROOT, "main"));
+
+    // The other repositories, each at its pin (R-074).
+    const repos = join(ROOT, "repos");
+    rmSync(repos, { recursive: true, force: true });
+    for (const pin of pinsOf(join(ROOT, "main"))) fetchRepository(pin, join(repos, pin.name));
 
     // Results: fetched without file contents; only the files a page needs
     // are read later (R-069). No branch yet means no results (R-028).

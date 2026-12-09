@@ -58,7 +58,7 @@ try {
   const t0 = Date.now();
   execFileSync("npm", ["run", "build"], {
     stdio: ["ignore", "ignore", "inherit"],
-    env: { ...process.env, WORKSPACE_DIR: "tests/fixtures/workspace", RESULTS_DIR: root, METRICS_DIR: "tests/fixtures/metrics" },
+    env: { ...process.env, WORKSPACE_DIR: "tests/fixtures/workspace", RESULTS_DIR: root, METRICS_DIR: "tests/fixtures/metrics", REPOS_DIR: "tests/fixtures/repos" },
   });
   const seconds = Math.round((Date.now() - t0) / 1000);
   console.log(`build: ${seconds} s (limit ${LIMIT_SECONDS} s)`);

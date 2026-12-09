@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09: the other repositories, fetched at ask-boris's pins
+
+T-29 of the workspace's site design (S-2, ADR-0007; R-074; contract C-015, Active since 2026-12-08). Nothing on the pages changes yet; their pages are T-31.
+
+- Every build reads the `other_repository` entries of `ask-boris/sources/sources.yaml` in the workspace and fetches each repository with Git at its pinned commit into `.workspace/repos/<name>/`, keeping only the files its `include` patterns match. Public repositories, no key. Today that is ten, the four C and C++ ones included.
+- A repository that cannot be fetched, or has no README at its pin, fails the build, so the live site stays as it was.
+- `lib/workspace/repositories.ts` lists them with their Markdown files, README first, and the address of each file's page, `/projects/<slug>/docs/<path>`. The build fails if a slug would equal a workspace project's name or the Tokos page's, or two repositories would share one.
+- Fixture builds set `REPOS_DIR=tests/fixtures/repos`, two made-up repositories that the fixture workspace's pin file names.
+
 ## 2026-12-08: a test for a run's own reason, as written
 
 Amendment S-9 in the workspace (R-030), approved by the owner: a run that did not finish shows no score, and the result's own `reason_detail` is shown as written, even when it says how far the run got. The run page already did this; `tests/build/run-page.test.ts` now checks it.
