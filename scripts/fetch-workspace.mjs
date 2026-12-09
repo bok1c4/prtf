@@ -114,7 +114,26 @@ function pinsOf(dir) {
   return existsSync(file) ? readPins(readFileSync(file, "utf8")) : [];
 }
 
-export function main() {
+/**
+ * Merged pull requests of the workspace, from GitHub's public search, with
+ * no key; null when GitHub does not answer in time (the CV then uses the
+ * last written count, S-17).
+ */
+export async function mergedPullRequests(fetchImpl = fetch) {
+  try {
+    const response = await fetchImpl("https://api.github.com/search/issues?q=repo:bok1c4/portfolio-workspace+is:pr+is:merged&per_page=1", {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "prtf-build" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) return null;
+    const count = (await response.json())?.total_count;
+    return Number.isInteger(count) ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function main() {
   mkdirSync(ROOT, { recursive: true });
   const manifest = { site_commit: siteCommit(), workspace_commit: null, results_commit: null, built_at: new Date().toISOString() };
 
@@ -139,6 +158,7 @@ export function main() {
     const repos = join(ROOT, "repos");
     rmSync(repos, { recursive: true, force: true });
     for (const pin of pinsOf(join(ROOT, "main"))) fetchRepository(pin, join(repos, pin.name));
+    manifest.merged_prs = await mergedPullRequests();
 
     // Results: fetched without file contents; only the files a page needs
     // are read later (R-069). No branch yet means no results (R-028).
@@ -156,4 +176,4 @@ export function main() {
   console.log(`workspace ${manifest.workspace_commit}, results ${manifest.results_commit ?? "none"}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === `file://${process.argv[1]}`) await main();

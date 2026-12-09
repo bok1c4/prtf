@@ -92,15 +92,10 @@ export interface Project {
 
 /** Resume-only values; everything else on /resume derives from the site data. */
 export interface ResumeData {
+  /** The AI and forward deployed CV's PDF, printed at build (S-17). */
   url: string;
   label: string;
   updated: string;
-  /** The CV's summary, two or three lines (R-079). */
-  summary: string;
-  /** Selected projects (R-079 as amended by S-5), in order: a workspace
-   *  project by name (its sentence and phase come from the workspace), or
-   *  another project in full. */
-  selected: ({ project: string } | { name: string; meta: string; purpose: string; href: string })[];
 }
 
 export interface AiLoopStep {

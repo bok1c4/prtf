@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-09: five CVs, the AI one at /resume
+
+Amendment S-17 in the workspace, approved by the owner ("Approve S-17").
+
+- `/resume` is now the AI and forward deployed CV; `/resume/systems`, `/resume/backend`, `/resume/full-stack` and `/resume/web` are the other four. Each is the owner's accepted text of 2026-12-09 (`data/cvs.ts`), in the order headline, where and how, Summary, Skills, Experience, Projects, Education, Languages, and every CV page links all five PDFs.
+- The PDFs are printed from the built site by `scripts/print-cvs.mjs`, in the `test` and `verify` jobs, and a job fails if a CV runs onto a second page. `public/Boris_Nikolic_CV.pdf` is no longer committed; the AI one keeps that address.
+- The portfolio-workspace line's counts are recounted at every build: decisions and contracts from the registers, Python and Go test functions, and merged pull requests from GitHub's public search (no key), with the last written count when GitHub does not answer.
+- The hero, the page title and the sharing image follow the AI CV: "Software Engineer · AI Engineer · Forward Deployed Engineer", then "For AI engineer and forward deployed engineer roles · also systems, backend and full-stack".
+- No CV states a Fairphone fact beyond what `data/experience.ts` already says; a test checks every number and term.
+
 ## 2026-12-09: the timer decides again
 
 The 6-hourly timer (R-020) failed at 11:32 UTC: its job runs `scripts/timer-decision.mjs` with Node alone, and since the other repositories were added (T-29) that script reached the `yaml` package through `scripts/fetch-workspace.mjs`. Found during the owner's monthly cost check (T-28).

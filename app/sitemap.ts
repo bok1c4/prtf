@@ -13,6 +13,11 @@ export function sitemapAddresses(): string[] {
   return [
     "/",
     "/resume",
+    // S-17: the four other CVs.
+    "/resume/systems",
+    "/resume/backend",
+    "/resume/full-stack",
+    "/resume/web",
     "/projects",
     ...PROJECTS.map((project) => `/projects/${project}`),
     "/system",
