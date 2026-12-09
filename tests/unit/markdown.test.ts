@@ -83,6 +83,12 @@ describe("a document as a page", () => {
     expect(html).toContain('href="https://github.com/bok1c4/portfolio-workspace/tree/abc123/ask-boris/docs/picture.png"');
   });
 
+  it("r025_a_badge_inside_a_link_is_the_links_text", () => {
+    const out = renderMarkdown("[![ci](https://example.com/badge.svg)](https://example.com/ci)", context);
+    expect(out).toContain('<a href="https://example.com/ci">ci</a>');
+    expect(out.match(/<a /g)).toHaveLength(1);
+  });
+
   it("r013_link_out_of_the_workspace_is_text", () => {
     expect(rewriteUrl("../../../../etc/passwd", context)).toBeNull();
     expect(rewriteUrl("//evil.example/x", context)).toBeNull();

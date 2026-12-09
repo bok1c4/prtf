@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import RepositoryDocumentView from "@/components/repositories/RepositoryDocumentView";
 import DocumentView from "@/components/workspace/DocumentView";
-import { documentAt, documentTitle, siteData } from "@/lib/workspace/site-data";
+import { repositoryAddress } from "@/lib/workspace/repositories";
+import { documentAt, documentTitle, repositoryFileAt, repositoryFileTitle, siteData } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return siteData()
-    .documents.filter((d) => d.owner !== "system")
-    .map((d) => {
-      const [, , project, , ...path] = d.address.split("/");
-      return { project, path };
-    });
+  const addresses = [
+    ...siteData().documents.filter((d) => d.owner !== "system").map((d) => d.address),
+    // Each listed file of an other repository (R-071).
+    ...siteData().repositories.flatMap((r) => r.files.map((f) => repositoryAddress(r.slug, f))),
+  ];
+  return addresses.map((address) => {
+    const [, , project, , ...path] = address.split("/");
+    return { project, path };
+  });
 }
 
 type Props = { params: Promise<{ project: string; path: string[] }> };
@@ -20,14 +25,22 @@ const addressOf = (project: string, path: string[]) => `/projects/${project}/doc
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project, path } = await params;
-  const doc = documentAt(addressOf(project, path));
-  return doc ? { title: `${documentTitle(doc)} · ${project}`, alternates: { canonical: doc.address } } : {};
+  const address = addressOf(project, path);
+  const doc = documentAt(address);
+  if (doc) return { title: `${documentTitle(doc)} · ${project}`, alternates: { canonical: doc.address } };
+  const found = repositoryFileAt(address);
+  return found ? { title: `${repositoryFileTitle(found.repo, found.file)} · ${found.repo.name}`, alternates: { canonical: address } } : {};
 }
 
-/** R-009 to R-014: a project's document as a page. */
+/** R-009 to R-014: a project's document as a page; R-071: an other repository's file. */
 export default async function ProjectDocumentPage({ params }: Props) {
   const { project, path } = await params;
-  const doc = documentAt(addressOf(project, path));
-  if (!doc) notFound();
+  const address = addressOf(project, path);
+  const doc = documentAt(address);
+  if (!doc) {
+    const found = repositoryFileAt(address);
+    if (!found) notFound();
+    return <RepositoryDocumentView repo={found.repo} file={found.file} />;
+  }
   return <DocumentView doc={doc} back={{ href: `/projects/${project}`, label: project }} />;
 }

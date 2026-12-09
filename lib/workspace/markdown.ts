@@ -39,6 +39,8 @@ export type RenderContext = {
   knownIds: Set<string>;
   /** Paths of files and folders that exist in the workspace. */
   exists: (path: string) => boolean;
+  /** The repository on GitHub the file is in, when it is not the workspace. */
+  repositoryUrl?: string;
 };
 
 /** The ID of a register row's anchor on its page: "D-047" becomes "d-047". */
@@ -68,7 +70,7 @@ export function rewriteUrl(url: string, context: RenderContext): string | null {
   if (page) return page + hash;
   const kind = target === "." || !context.exists(target) || !/\.[a-z0-9]+$/i.test(target) ? "tree" : "blob";
   const path = target === "." ? "" : `/${target}`;
-  return `${REPOSITORY_URL}/${kind}/${context.commit}${path}${hash}`;
+  return `${context.repositoryUrl ?? REPOSITORY_URL}/${kind}/${context.commit}${path}${hash}`;
 }
 
 function linkIds(text: string, context: RenderContext): PhrasingContent[] {
@@ -95,11 +97,14 @@ function remarkWorkspace(context: RenderContext) {
       const inline = parent.type === "paragraph" || parent.type === "heading" || parent.type === "tableCell" || parent.type === "link" || parent.type === "emphasis" || parent.type === "strong" || parent.type === "delete";
       (parent.children as RootContent[])[index] = inline ? text : { type: "paragraph", children: [text] };
     });
-    // Images become links to the image.
+    // Images become links to the image; an image that is already a link's
+    // text, such as a badge, becomes its alt text, since a link inside a
+    // link would leave the outer one empty (R-025).
     visit(tree, "image", (node, index, parent) => {
       if (!parent || index === undefined) return;
-      const link: Link = { type: "link", url: node.url, children: [{ type: "text", value: node.alt || node.url }] };
-      (parent.children as RootContent[])[index] = link;
+      const text: Text = { type: "text", value: node.alt || node.url };
+      const link: Link = { type: "link", url: node.url, children: [text] };
+      (parent.children as RootContent[])[index] = parent.type === "link" ? text : link;
     });
     // Links: rewritten, or shown as text.
     visit(tree, ["link", "definition"], (node) => {

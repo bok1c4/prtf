@@ -12,6 +12,8 @@ export const PAGE_KINDS: Record<string, string> = {
   project: "/projects/platform",
   "project with page scores": "/projects/site",
   "tokos page": "/projects/tokos-admin-panel",
+  "other repository": "/projects/cross-shop",
+  "other repository's readme": "/projects/cross-shop/docs/readme",
   "project with unreadable status": "/projects/ask-boris",
   document: "/projects/ask-boris/docs/docs/markdown-cases",
   "eval history": "/projects/ask-boris/evals",

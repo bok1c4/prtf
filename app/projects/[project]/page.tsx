@@ -4,30 +4,36 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import RepositoryPage from "@/components/repositories/RepositoryPage";
 import PageScores from "@/components/workspace/PageScores";
 import ProjectOverview from "@/components/workspace/ProjectOverview";
 import { readMeasurements } from "@/lib/metrics";
 import { history } from "@/lib/workspace/evals";
 import { isProject } from "@/lib/workspace/projects";
-import { documentFile, githubUrl, PROJECTS, siteData } from "@/lib/workspace/site-data";
+import { documentFile, githubUrl, PROJECTS, repositoryBySlug, siteData } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ project }));
+  // The workspace projects, then the other repositories (R-071, R-074).
+  return [...PROJECTS, ...siteData().repositories.map((r) => r.slug)].map((project) => ({ project }));
 }
 
 type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
-  return { title: project, alternates: { canonical: `/projects/${project}` } };
+  return { title: repositoryBySlug(project)?.name ?? project, alternates: { canonical: `/projects/${project}` } };
 }
 
 /** R-004 to R-008: a project's purpose, true status and documents. */
 export default async function ProjectPage({ params }: Props) {
   const { project } = await params;
-  if (!isProject(project)) notFound();
+  if (!isProject(project)) {
+    const repo = repositoryBySlug(project);
+    if (!repo) notFound();
+    return <RepositoryPage repo={repo} />;
+  }
   const { purposes, statuses } = siteData();
   const status = statuses[project];
   const statusDoc = documentFile(`${project}/STATUS.md`);

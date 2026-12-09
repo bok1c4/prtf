@@ -9,6 +9,16 @@ Builds failed now and then with `Cannot read properties of null (reading '1')` f
 - The share image (`app/opengraph-image.tsx`) reads a TTF of JetBrains Mono Regular from the same folder instead of downloading one from GitHub at build time.
 - `app/fonts/README.md` records the source commit of `google/fonts`, the command that cut each file, and both SIL Open Font Licences, which the repository's MIT licence does not cover.
 
+## 2026-12-09: a page for each of the other repositories
+
+T-31 of the workspace's site design; R-071 to R-075 and R-077 as changed by amendment S-10, approved by the owner ("Approve S-10").
+
+- Each repository in ask-boris's pin file has a page at `/projects/<slug>`, ten today, the four C and C++ ones included. It shows only what the README says at the pinned commit, in R-077's parts: the purpose (the first sentence of "What it is"), "What it is", the README's diagrams (the first drawn, the rest behind one toggle), "How it works" without those diagrams, "Design decisions", and the listed files, folded, the README first. Each part says it comes from the README.
+- Each listed file is a page of its own at `/projects/<slug>/docs/<path>`, the README whole at `/projects/<slug>/docs/readme`. Every page names the repository and the first seven characters of the pinned commit, and links to the file on GitHub at that commit and to the repository. Links between listed files lead to their pages; any other link leads to the repository on GitHub at the pin.
+- In Work, a pinned repository's card links its page and shows the same sentence its page opens with, so Insightify and Arena now take theirs from their READMEs. A repository that is not pinned stays a card with the sentence in `data/work.ts`. A pinned repository missing from `data/work.ts` fails the build.
+- The sitemap lists the new pages.
+- An image inside a link, such as a CI badge, is now shown as the link's text, not as a link inside a link, which left the outer link empty (an accessibility fault found on the real HTTP-Proxy README).
+
 ## 2026-12-09: the other repositories, fetched at ask-boris's pins
 
 T-29 of the workspace's site design (S-2, ADR-0007; R-074; contract C-015, Active since 2026-12-08). Nothing on the pages changes yet; their pages are T-31.
