@@ -134,6 +134,11 @@ export default function CvView({ cv }: { cv: Cv }) {
                   ))}
                 </ul>
               )}
+              {p.after && (
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-2" data-cv-after>
+                  <strong className="font-bold text-ink">{p.after.label}</strong> {p.after.text}
+                </p>
+              )}
             </div>
           ))}
           {cv.also && (

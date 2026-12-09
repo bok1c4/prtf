@@ -39,14 +39,37 @@ describe("the five CVs (S-17)", () => {
   it("s18_the_projects_are_the_owners_lists_in_order", () => {
     const titles = Object.fromEntries(cvs.map((cv) => [cv.slug, cv.projects.map((p) => p.title.split(":")[0])]));
     expect(titles).toEqual({
-      ai: ["ask-boris", "evals and platform", "cross-shop", "Insightify"],
+      ai: ["ask-boris", "evals and platform", "odoo-copilot", "Insightify"],
       systems: ["HTTP-Proxy", "Password-Manager", "Socket programming in C", "MindLockr", "platform"],
-      backend: ["ask-boris", "platform", "Insightify backend services", "cross-shop"],
-      "full-stack": ["The Ask feature, both sides", "Insightify", "cross-shop"],
-      web: ["bok1c4.com", "Insightify", "MindLockr", "cross-shop"],
+      backend: ["ask-boris", "platform", "odoo-copilot", "Insightify backend services"],
+      "full-stack": ["The Ask feature, both sides", "odoo-copilot", "Insightify"],
+      web: ["bok1c4.com", "odoo-copilot", "Insightify", "MindLockr"],
     });
     expect(cvs.find((cv) => cv.slug === "backend")?.also).toMatch(/^Password-Manager .* sales-report-system /);
     expect(cvs.find((cv) => cv.slug === "full-stack")?.also).toMatch(/^MindLockr /);
+  });
+
+  it("s19_no_cv_names_cross_shop", async () => {
+    for (const cv of cvs) expect((await page(cv.path)).text, cv.path).not.toMatch(/cross-shop|SearchApi/i);
+  });
+
+  it("s19_odoo_copilot_is_marked_in_build_and_the_ai_cv_names_what_comes_next", async () => {
+    for (const cv of cvs.filter((v) => v.slug !== "systems")) {
+      const entry = cv.projects.find((p) => p.title.startsWith("odoo-copilot"));
+      expect(entry?.rest, cv.slug).toContain("· In build ·");
+    }
+    const { html } = await page("/resume");
+    const next = html.indexOf("Next in the same workspace:");
+    expect(next).toBeGreaterThan(html.indexOf('data-cv-project="odoo-copilot'));
+    expect(next).toBeLessThan(html.indexOf('data-cv-project="Insightify'));
+    expect(html.slice(next, next + 600)).toMatch(/doc-intake[\s\S]*brief approved[\s\S]*incident-agent[\s\S]*brief in draft/);
+  });
+
+  it("s19_every_cv_names_the_hosting_used", () => {
+    for (const cv of cvs) {
+      const skills = cv.skills.map(([, v]) => v).join(" ");
+      for (const provider of ["AWS", "Azure (university)", "Railway", "Cloudflare"]) expect(skills, cv.slug).toContain(provider);
+    }
   });
 
   it("s18_no_workspace_entry_no_counts_and_none_of_the_four", async () => {

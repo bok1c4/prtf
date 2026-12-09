@@ -8,7 +8,8 @@
 // level"); tests/build/cvs.test.ts checks it.
 
 export type CvRole = { heading: string; period: string; meta?: string; bullets: string[] };
-export type CvProject = { title: string; rest: string; bullets: string[] };
+/** `after`: a line in the style of "Also on GitHub" right after the entry (S-19: the AI CV's "Next in the same workspace"). */
+export type CvProject = { title: string; rest: string; bullets: string[]; after?: { label: string; text: string } };
 export type Cv = {
   slug: "ai" | "systems" | "backend" | "full-stack" | "web";
   /** The page that prints it. */
@@ -41,10 +42,10 @@ export const cvs: Cv[] = [
     summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
     skills: [
       ["AI and LLM", "RAG, hybrid retrieval (vector and full-text search, reciprocal rank fusion), embeddings (bge-m3), LLM evaluation (CI eval gates, LLM-as-judge checked against human labels), prompt engineering, structured JSON output, OpenAI API (GPT-4o, Assistants API), OpenRouter, Cloudflare AI Gateway, agentic coding (Claude Code, Codex)"],
-      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++, Ruby"],
+      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++"],
       ["Backend and data", "PostgreSQL (vector search, full-text search, materialized views, advisory locks), Redis, RabbitMQ, REST APIs, WebSockets, Go (Gin, chi), NestJS, Starlette, Odoo"],
       ["Frontend", "React, Next.js, Tailwind CSS, Odoo OWL"],
-      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, Railway, Neon, Cloudflare Workers and D1, OpenTelemetry, Grafana, Linux"],
+      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, AWS, Azure (university), Vercel, Railway, Neon, Cloudflare Workers and D1, Firebase, Grafana Cloud, OpenTelemetry, Linux"],
     ],
     experience: [
       {
@@ -55,7 +56,7 @@ export const cvs: Cv[] = [
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
           "Built GHG carbon accounting: backported Odoo's ESG module from v19 to v16, with finance and supply collectors that compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with OWL dashboards on JSON routes backed by materialized SQL views, refreshed in dependency order.",
-          "Use AI across the delivery loop (reading specifications, stakeholder communication, planning, coding) and now evaluate where it helps and where it does not; this led to odoo-copilot, a planned assistant that lets stakeholders build correct import files without a developer.",
+          "Use AI across the delivery loop (reading specifications, stakeholder communication, planning, coding) and now evaluate where it helps and where it does not; this led to odoo-copilot, now in build, an assistant that lets stakeholders build correct import files without a developer.",
         ],
       },
       {
@@ -85,11 +86,12 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "cross-shop: scraper drift detection and agent repair",
-        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
+        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
+        rest: "· Python, Starlette, MCP, Next.js · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Compares my own eBay parser with SearchApi field by field, detects five simulated layout changes against field-health baselines, and has an agent (`claude -p`) repair the parser in a separate git worktree, accepted only when the tests and a held-out page pass.",
+          "Answers plain-language questions from a demo Odoo instance's live data, prepares changes the person approves before anything is written, and repairs import files Odoo refuses; it reaches Odoo through its own MCP server, usable by any MCP client, and records every action in an audit log. Brief, spec and design approved; built task by task, tests first.",
         ],
+        after: { label: "Next in the same workspace:", text: "doc-intake (PDFs and scans to structured data and draft Odoo records through a human review queue, with published accuracy; brief approved) · incident-agent (an agent that investigates faults injected into the platform from its metrics, logs and traces; brief in draft)." },
       },
       {
         title: "Insightify: AI website-optimisation SaaS",
@@ -112,7 +114,7 @@ export const cvs: Cv[] = [
       ["Systems and networking", "POSIX sockets, TCP, poll() and select(), threads, HTTP, TLS, Tor onion services, Linux"],
       ["Cryptography", "AES-256-GCM, OpenSSL (libcrypto), GnuPG (gpgme), OpenPGP (gopenpgp)"],
       ["Data", "PostgreSQL (advisory locks, transactions, materialized views, PL/pgSQL), libpqxx, Redis, RabbitMQ, change data capture"],
-      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, Prometheus, Grafana, OpenTelemetry"],
+      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, AWS, Azure (university), Railway, Cloudflare Workers, Prometheus, Grafana, OpenTelemetry"],
     ],
     experience: [
       {
@@ -186,7 +188,7 @@ export const cvs: Cv[] = [
       ["Languages", "Python, Go, TypeScript, SQL; also C++, PHP (Laravel)"],
       ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events"],
       ["Data and messaging", "PostgreSQL (materialized views, partial indexes, advisory locks, PL/pgSQL, full-text and vector search), Redis, RabbitMQ, MongoDB, change data capture, Prisma, GORM"],
-      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Railway, Neon, OpenTelemetry, Prometheus, Grafana, Linux"],
+      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, AWS, Azure (university), Railway, Neon, Cloudflare Workers and D1, Firebase, OpenTelemetry, Prometheus, Grafana Cloud, Linux"],
       ["AI", "OpenAI API, RAG, LLM evaluation, Claude Code, Codex"],
     ],
     experience: [
@@ -229,18 +231,18 @@ export const cvs: Cv[] = [
         ],
       },
       {
+        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
+        rest: "· Python, Starlette, MCP · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        bullets: [
+          "One Python service holds the agent, an MCP server any MCP client can use, the approval step and a 30-day audit log; a change reaches the demo Odoo instance only after the person approves it. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake (documents to draft Odoo records through a review queue) and incident-agent (fault investigation from metrics, logs and traces).",
+        ],
+      },
+      {
         title: "Insightify backend services",
         rest: "(app private) · Go, chi, NestJS, RabbitMQ · website-scraper, Message-Queue",
         bullets: [
           "Go WebSocket service that drives headless Chrome (chromedp) to screenshot a page as it scrolls, streams progress, and checks Kinde-issued JWTs (RS256).",
           "NestJS service whose cron jobs sweep PostgreSQL and publish events to a durable RabbitMQ queue, with a Server-Sent Events endpoint for the browser.",
-        ],
-      },
-      {
-        title: "cross-shop: cross-store product search",
-        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
-        bullets: [
-          "Ruby library, scripts and a Sinatra site that search Amazon, eBay and Shein through a paid scraping API and turn every listing into one validated record, keeping rejects. A credit ledger reserves before each call under one lock, after a test let three parallel calls through on two credits; my own eBay parser is compared with the API field by field.",
         ],
       },
     ],
@@ -252,13 +254,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Full_Stack.pdf",
     label: "Full stack",
     headline: "Full-Stack Software Engineer · Python, Go, PostgreSQL, React, Next.js",
-    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates and a cross-store product search with its own site. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates, and am building an Odoo agent with its own Next.js chat app. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
     skills: [
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also PHP (Laravel), C++"],
       ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Angular, Odoo OWL"],
       ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets"],
       ["Data", "PostgreSQL (materialized views, advisory locks, PL/pgSQL), Redis, RabbitMQ, Prisma, GORM"],
-      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Railway, Linux; OpenAI API, RAG"],
+      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, AWS, Azure (university), Vercel, Railway, Neon, Cloudflare, Firebase, Linux; MCP, OpenAI API, RAG"],
     ],
     experience: [
       {
@@ -299,17 +301,17 @@ export const cvs: Cv[] = [
         ],
       },
       {
+        title: "odoo-copilot: Odoo agent with a chat app",
+        rest: "· Python, Starlette, MCP, Next.js, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        bullets: [
+          "A Python service (the agent, an MCP server, approvals and an audit log) and a static Next.js chat app on Vercel: ask questions of a demo Odoo instance, approve each change before it is written, and get refused import files back repaired. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake and incident-agent.",
+        ],
+      },
+      {
         title: "Insightify: AI website-optimisation SaaS",
         rest: "(app private, two services public) · Next.js, Go, NestJS, OpenAI · website-scraper, Message-Queue",
         bullets: [
           "Next.js app that analyses a site's design, content and UX with GPT-4o; a Go WebSocket service screenshots the page with headless Chrome and streams progress; NestJS cron jobs publish events to RabbitMQ.",
-        ],
-      },
-      {
-        title: "cross-shop: cross-store product search",
-        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
-        bullets: [
-          "Ruby library with a small Sinatra site and scripts: searches Amazon, eBay and Shein through a paid scraping API, turns every listing into one validated record and groups the same product across stores. Browsing the site only reads saved files, so only a live search can spend API credits.",
         ],
       },
     ],
@@ -327,7 +329,7 @@ export const cvs: Cv[] = [
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
       ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth"],
       ["Data", "PostgreSQL, Redis, Prisma"],
-      ["Platforms", "Vercel, Docker, Nginx, Linux"],
+      ["Platforms", "Vercel, AWS, Azure (university), Cloudflare, Firebase, GitHub Pages, Railway, Docker, Nginx, Linux"],
     ],
     experience: [
       {
@@ -371,6 +373,13 @@ export const cvs: Cv[] = [
         ],
       },
       {
+        title: "odoo-copilot: chat app for an Odoo agent",
+        rest: "· Next.js, React, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        bullets: [
+          "Designed as a static Next.js app on Vercel that holds no secret, keeps the conversation in React state only and renders record text only as React text nodes; the person approves each change the agent prepares before anything is written. Spec and design approved; built task by task, tests first.",
+        ],
+      },
+      {
         title: "Insightify: AI website-optimisation SaaS",
         rest: "(app private, service public) · Next.js, Go, OpenAI · website-scraper",
         bullets: [
@@ -382,13 +391,6 @@ export const cvs: Cv[] = [
         rest: "· React, TypeScript, Vite, Zustand, Go, Wails · github.com/bok1c4/MindLockr",
         bullets: [
           "React and TypeScript front end with Zustand stores over a Go backend through Wails bindings: encrypt text with a passphrase, generate PGP key pairs, encrypt-and-sign and decrypt-and-verify messages, all kept in a folder on the user's own disk.",
-        ],
-      },
-      {
-        title: "cross-shop: cross-store product search",
-        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
-        bullets: [
-          "Small Sinatra site over a Ruby library: searches Amazon, eBay and Shein through a paid scraping API and groups the same product across stores; browsing only reads saved files, so only a live search can spend API credits.",
         ],
       },
     ],
