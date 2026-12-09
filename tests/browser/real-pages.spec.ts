@@ -4,7 +4,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const REAL_PAGES = ["/", "/resume", "/projects", "/projects/platform", "/projects/site", "/projects/tokos-admin-panel", "/projects/ask-boris/evals", "/projects/ask-boris/evals/20261207T234811Z-fdb2e7f", "/projects/platform/docs/brief", "/projects/ask-boris/docs/spec", "/system", "/system/docs/decisions", "/privacy", "/nothing-here"];
+const REAL_PAGES = ["/", "/resume", "/projects", "/projects/platform", "/projects/site", "/projects/tokos-admin-panel", "/projects/http-proxy", "/projects/http-proxy/docs/readme", "/projects/cross-shop", "/projects/ask-boris/evals", "/projects/ask-boris/evals/20261207T234811Z-fdb2e7f", "/projects/platform/docs/brief", "/projects/ask-boris/docs/spec", "/system", "/system/docs/decisions", "/privacy", "/nothing-here"];
 
 test.skip(process.env.REAL_PAGES !== "1", "runs on the real build only");
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/data";
+import { repositoryAddress } from "@/lib/workspace/repositories";
 import { PROJECTS, siteData } from "@/lib/workspace/site-data";
 import { tokos } from "@/data/tokos";
 import { history, projectsWithEvals } from "@/lib/workspace/evals";
@@ -18,6 +19,8 @@ export function sitemapAddresses(): string[] {
     "/privacy",
     `/projects/${tokos.slug}`,
     ...siteData().documents.map((doc) => doc.address),
+    // The other repositories' pages and their files (R-018 as changed by S-2).
+    ...siteData().repositories.flatMap((r) => [`/projects/${r.slug}`, ...r.files.map((f) => repositoryAddress(r.slug, f))]),
     ...projectsWithEvals().flatMap((project) => {
       const found = history(project);
       const runs = found?.state === "ok" ? found.rows.filter((row) => row.hasPage).map((row) => `/projects/${project}/evals/${row.id}`) : [];

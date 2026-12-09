@@ -1,4 +1,4 @@
-# Fixture pin file, made up for the tests: two other repositories, whose
+# Fixture pin file, made up for the tests: three other repositories, whose
 # files are under tests/fixtures/repos (R-074). The commits are not real.
 
 sources:
@@ -15,4 +15,8 @@ sources:
   - kind: other_repository
     repository: bok1c4/HTTP-Proxy
     commit: "2222222222222222222222222222222222222222"
+    include: ["README.md"]
+  - kind: other_repository
+    repository: bok1c4/PGPKeyTypeDetector
+    commit: "3333333333333333333333333333333333333333"
     include: ["README.md"]
