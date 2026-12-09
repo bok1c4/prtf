@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-/** R-022: what the site counts, and that questions and conversations are not kept. */
+/** R-022 (changed by S-16): what the site counts, and what is kept of a question. */
 export default function PrivacyPage() {
   return (
     <Container width="wide" className="py-8">

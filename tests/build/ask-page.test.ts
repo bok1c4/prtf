@@ -18,10 +18,17 @@ describe("the Ask page", () => {
     expect(text).toContain("The count starts again at 00:00 UTC.");
   });
 
-  it("r043_english_only_about_the_owners_work_and_not_kept", async () => {
+  it("r043_english_only_about_the_owners_work", async () => {
     const { text } = await page("/ask");
     expect(text).toContain("It answers in English, and only about Boris's work.");
-    expect(text).toContain("The conversation is not kept");
+  });
+
+  it("r043_says_what_is_kept_before_any_question", async () => {
+    const { html, text } = await page("/ask");
+    expect(text).toContain("Questions and answers are kept for 14 days so Boris can check the answers are right, sometimes with the help of an AI assistant. Your address is not kept. Please don't include personal details. To have a question deleted, write through the contact page with roughly what you asked and when.");
+    expect(text).not.toContain("is not kept:");
+    const before = html.slice(html.indexOf("data-before-asking"), html.indexOf("</ul>", html.indexOf("data-before-asking")));
+    expect(before).toContain('href="/#contact"');
   });
 
   it("r043_links_to_the_eval_results_and_privacy", async () => {
