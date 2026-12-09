@@ -23,6 +23,10 @@ export const positioning: Positioning = {
     "For systems, networking, C++ and Rust roles · also backend, full-stack and AI engineering",
   subline:
     "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time · B2B or employee",
+  // S-15 in the workspace, approved by the owner with this wording ("Approve S-15").
+  // "nothing is kept" follows R-043; both change together.
+  askLine:
+    "Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day, and nothing is kept.",
   highlights: [
     "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",

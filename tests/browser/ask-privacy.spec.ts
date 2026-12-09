@@ -139,3 +139,12 @@ test.describe("keys only (R-062)", () => {
     await expect(page.locator("#question")).toHaveValue("g p ?");
   });
 });
+
+test("s15_the_home_page_with_its_ask_line_sends_nothing_to_the_service", async ({ page }) => {
+  await page.clock.install();
+  const seen = record(page);
+  await page.goto("/");
+  await expect(page.locator("[data-ask-line]")).toBeVisible();
+  await page.clock.runFor(TEN_MINUTES);
+  expect(toService(seen)).toEqual([]);
+});

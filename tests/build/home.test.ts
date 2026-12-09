@@ -57,3 +57,21 @@ describe("home page", () => {
     expect([...html.matchAll(/data-category="([a-z-]+)"/g)].map((m) => m[1])).toEqual(["systems", "backend", "web", "ai-systems"]);
   });
 });
+
+describe("the agent, told on the home page (S-15)", () => {
+  it("s15_the_hero_says_the_agent_exists_and_links_to_ask", async () => {
+    const { html, text } = await page("/");
+    const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+    const hero = main.slice(0, main.indexOf('id="work"'));
+    expect(text).toContain("Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day, and nothing is kept.");
+    expect(hero).toContain("data-ask-line");
+    expect(hero).toMatch(/href="\/ask"[^>]*data-ask-link|data-ask-link[^>]*href="\/ask"/);
+  });
+
+  it("s15_ask_boris_card_links_to_ask_and_no_other_card_does", async () => {
+    const { html } = await page("/");
+    const cards = [...html.matchAll(/<li[^>]*data-card="([^"]+)"[\s\S]*?<\/li>/g)];
+    const withDemo = cards.filter((m) => m[0].includes('data-demo="/ask"')).map((m) => m[1]);
+    expect(withDemo).toEqual(["ask-boris"]);
+  });
+});

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09: the home page tells visitors the agent exists
+
+Amendment S-15 in the workspace, approved by the owner with this wording ("Approve S-15").
+
+- The hero says, above its buttons: "Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day, and nothing is kept." An `ask` button (`[a]`, as the chord `g a`) leads to `/ask`. This also meets R-002's link from the hero to `/ask`, which slice 3 had left out.
+- ask-boris's card in Work links to `/ask` ("ask a question") as its demo, in the same tab; no other card does. External demos keep "live demo" in a new tab.
+- Both are static: the home page sends nothing to the service and wakes nothing, checked with a 10-minute controlled clock.
+
 ## 2026-12-09: the Ask page's privacy and timing, tested in a browser (slice 3, T-27)
 
 Browser tests against the fake service, with every request recorded and the clock controlled (`tests/browser/ask-privacy.spec.ts`). No change to the pages.
