@@ -12,6 +12,7 @@ const chords: Record<string, { target: string; label: string }> = {
   p: { target: "/projects", label: "all projects and their documents" },
   y: { target: "/system", label: "how the projects fit together" },
   r: { target: "/resume", label: "resume" },
+  a: { target: "/ask", label: "ask ask-boris about Boris's work" },
   d: { target: resume.url, label: resume.label.toLowerCase() },
 };
 

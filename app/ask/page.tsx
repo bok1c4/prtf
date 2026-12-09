@@ -4,6 +4,8 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import { readExamples } from "@/lib/ask/examples";
+import { siteData } from "@/lib/workspace/site-data";
 
 export const metadata: Metadata = {
   title: "Ask",
@@ -44,7 +46,7 @@ export default function AskPage() {
             .
           </li>
         </ul>
-        <AskClient />
+        <AskClient examples={readExamples(siteData().root)} />
       </Pane>
     </Container>
   );

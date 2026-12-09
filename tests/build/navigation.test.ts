@@ -14,6 +14,11 @@ describe("navigation", () => {
     expect(nav).toContain('href="/projects"');
     expect(nav).toContain('href="/system"');
   });
+
+  it.each([...SAMPLE, "/ask"])("r016_slice_3_every_page_links_the_ask_page %s", async (address) => {
+    const nav = (await page(address)).html.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect(nav).toContain('href="/ask"');
+  });
 });
 
 describe("missing pages", () => {

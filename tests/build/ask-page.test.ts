@@ -30,6 +30,12 @@ describe("the Ask page", () => {
     expect(html).toContain('href="/privacy"');
   });
 
+  it("r044_exactly_the_files_example_questions", async () => {
+    const { html } = await page("/ask");
+    const offered = [...html.matchAll(/data-example[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(offered).toEqual(["Fixture example one?", "Fixture example two?", "Fixture example three?"]);
+  });
+
   it("r018_the_sitemap_lists_it", () => {
     expect(sitemapAddresses()).toContain("/ask");
   });
