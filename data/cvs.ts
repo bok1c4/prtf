@@ -1,8 +1,9 @@
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
 // CONTENT_REVIEW.md). Generated once from that text; edit here from now on.
-// Each fits one A4 page (R-079 as S-17 changes it). The portfolio-workspace
-// line's counts are filled in at build: "{counts}" (lib/cv/counts.ts).
+// Each fits one A4 page (R-079 as S-17 changes it). Since S-18 (the owner,
+// 2026-12-09) no CV has a portfolio-workspace entry: its projects are named,
+// and the workspace is only their link.
 // Fairphone: no fact beyond data/experience.ts (S-17, "Site at today's
 // level"); tests/build/cvs.test.ts checks it.
 
@@ -23,8 +24,6 @@ export type Cv = {
   projects: CvProject[];
   also?: string;
 };
-
-export const COUNTS_TOKEN = "{counts}";
 
 export const cvHeader = {
   where: "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or contract (B2B or employee)",
@@ -69,12 +68,6 @@ export const cvs: Cv[] = [
     ],
     earlier: "Frontend Developer (part-time), high-school partner company, Zaječar, 2023: React components built to spec in a production codebase · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
-      {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
-        bullets: [
-        ],
-      },
       {
         title: "ask-boris: RAG agent with citations",
         rest: "· Python, PostgreSQL, Starlette · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
@@ -188,10 +181,10 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Backend.pdf",
     label: "Backend",
     headline: "Backend Software Engineer · Python, Go, PostgreSQL",
-    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a Go API with Redis caching and rotating refresh tokens, event-driven services on RabbitMQ and WebSockets, and LLM infrastructure with usage limits and tracing.",
+    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a live RAG service on PostgreSQL behind CI-gated deploys, LLM infrastructure with usage limits and tracing, and event-driven services on RabbitMQ and WebSockets.",
     skills: [
-      ["Languages", "Python, Go, TypeScript, SQL; also C++, Java (Spring Boot), PHP (Laravel)"],
-      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events, Stripe"],
+      ["Languages", "Python, Go, TypeScript, SQL; also C++, PHP (Laravel)"],
+      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events"],
       ["Data and messaging", "PostgreSQL (materialized views, partial indexes, advisory locks, PL/pgSQL, full-text and vector search), Redis, RabbitMQ, MongoDB, change data capture, Prisma, GORM"],
       ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Railway, Neon, OpenTelemetry, Prometheus, Grafana, Linux"],
       ["AI", "OpenAI API, RAG, LLM evaluation, Claude Code, Codex"],
@@ -221,25 +214,18 @@ export const cvs: Cv[] = [
     earlier: "Frontend Developer (part-time), Zaječar, 2023 · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
       {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
+        title: "ask-boris: RAG service with citations",
+        rest: "· Python, Starlette, PostgreSQL · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
         bullets: [
+          "Starlette service with hybrid vector and full-text search in Postgres (psycopg 3, at most five connections), a 64 KiB request limit and a 55-case eval set that blocks the deploy on failure; the live version passed at 49 of 55.",
         ],
       },
       {
-        title: "ask-boris and platform: LLM service and its infrastructure",
-        rest: "· Python, Starlette, PostgreSQL · Live · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace",
+        title: "platform: shared infrastructure",
+        rest: "· Python, Go, TypeScript · Parts live · github.com/bok1c4/portfolio-workspace (platform folder)",
         bullets: [
-          "Starlette service with hybrid vector and full-text search in Postgres (psycopg 3, at most five connections), a 64 KiB request limit and an eval gate that blocks deploys; behind a model gateway with per-visitor and daily limits and OpenTelemetry tracing to Grafana Cloud.",
           "A CI gate that scans every change for keys, runs each project's tests and eval set and blocks the deploy; Railway deploys wait for it, a release job runs before a version serves, and a daily check compares each Railway service with its plan.",
-        ],
-      },
-      {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Go, Gin, PostgreSQL, Redis, Nginx, Docker Compose, Stripe · github.com/bok1c4/toy_store",
-        bullets: [
-          "Go API that is the only caller of an external catalogue, behind a cache-aside Redis layer where a Redis error counts as a miss, so requests still succeed; handler, service and repository layers, parameterised SQL, migrations at start-up.",
-          "15-minute access tokens and 7-day refresh tokens rotated and revocable through Redis; Stripe PaymentIntent checkout confirmed on the server in one transaction; Nginx rate limits of 10 requests a minute on auth and 200 on the API.",
+          "One model gateway per environment (Cloudflare AI Gateway to OpenRouter) with per-visitor and daily limits in a Cloudflare D1 count store; OpenTelemetry traces, metrics and logs to Grafana Cloud; Neon Postgres per environment.",
         ],
       },
       {
@@ -250,8 +236,15 @@ export const cvs: Cv[] = [
           "NestJS service whose cron jobs sweep PostgreSQL and publish events to a durable RabbitMQ queue, with a Server-Sent Events endpoint for the browser.",
         ],
       },
+      {
+        title: "cross-shop: cross-store product search",
+        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
+        bullets: [
+          "Ruby library, scripts and a Sinatra site that search Amazon, eBay and Shein through a paid scraping API and turn every listing into one validated record, keeping rejects. A credit ledger reserves before each call under one lock, after a test let three parallel calls through on two credits; my own eBay parser is compared with the API field by field.",
+        ],
+      },
     ],
-    also: "rpg-campaign-manager (university project) · Java 21, Spring Boot 3, Spring Security with JWT access and refresh tokens, role-based access, OpenAPI, React · sales-report-system (take-home, 2024) · NestJS service that builds daily sales reports, MongoDB, RabbitMQ",
+    also: "Password-Manager · C++20, PostgreSQL over TLS, a key per entry sealed with GnuPG to each device · sales-report-system (take-home, 2024) · NestJS service that builds daily sales reports, MongoDB, RabbitMQ",
   },
   {
     slug: "full-stack",
@@ -259,11 +252,11 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Full_Stack.pdf",
     label: "Full stack",
     headline: "Full-Stack Software Engineer · Python, Go, PostgreSQL, React, Next.js",
-    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), e-commerce back offices with real-time order updates and a Go and Next.js shop with Stripe checkout. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates and a cross-store product search with its own site. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
     skills: [
-      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also Java (Spring Boot), PHP (Laravel), C++"],
-      ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Zod, Angular, Odoo OWL"],
-      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets, Stripe"],
+      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also PHP (Laravel), C++"],
+      ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Angular, Odoo OWL"],
+      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets"],
       ["Data", "PostgreSQL (materialized views, advisory locks, PL/pgSQL), Redis, RabbitMQ, Prisma, GORM"],
       ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Railway, Linux; OpenAI API, RAG"],
     ],
@@ -298,25 +291,11 @@ export const cvs: Cv[] = [
     earlier: "Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
       {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
-        bullets: [
-        ],
-      },
-      {
         title: "The Ask feature, both sides: ask-boris and bok1c4.com",
-        rest: "· Python, Starlette, PostgreSQL, Next.js 15, React 19, TypeScript · Live · bok1c4.com/ask · github.com/bok1c4/prtf",
+        rest: "· Python, Starlette, PostgreSQL, Next.js 15, React 19, TypeScript · Live · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace · github.com/bok1c4/prtf",
         bullets: [
           "Built both sides of the Ask feature: the Python service, with hybrid vector and full-text search in Postgres and a citation for every line, and the Next.js page that calls it, with browser tests of privacy and timing.",
           "The site builds a page for each project from its repository's README and diagrams at a pinned commit, and eval result pages from a results branch; statically exported and deployed by its own GitHub Actions workflow.",
-        ],
-      },
-      {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Go, Gin, Next.js 14, PostgreSQL, Redis, Stripe, Docker Compose · github.com/bok1c4/toy_store",
-        bullets: [
-          "Five Docker Compose services: Go API, Next.js frontend, PostgreSQL, Redis and Nginx. Server-rendered home page, client pages with Zustand stores and Zod-checked forms, an admin panel with order management and sales analytics.",
-          "Two-step Stripe PaymentIntent checkout confirmed on the server in one transaction; rotating, revocable refresh tokens in Redis; Redis cache in front of an external catalogue API.",
         ],
       },
       {
@@ -326,8 +305,15 @@ export const cvs: Cv[] = [
           "Next.js app that analyses a site's design, content and UX with GPT-4o; a Go WebSocket service screenshots the page with headless Chrome and streams progress; NestJS cron jobs publish events to RabbitMQ.",
         ],
       },
+      {
+        title: "cross-shop: cross-store product search",
+        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
+        bullets: [
+          "Ruby library with a small Sinatra site and scripts: searches Amazon, eBay and Shein through a paid scraping API, turns every listing into one validated record and groups the same product across stores. Browsing the site only reads saved files, so only a live search can spend API credits.",
+        ],
+      },
     ],
-    also: "rpg-campaign-manager (university project) · Java 21, Spring Boot 3, React · REST API with JWT access and refresh tokens and roles; the React app refreshes its token by itself; one Docker image serves both.",
+    also: "MindLockr · Go, Wails, React, TypeScript, Zustand · desktop app with a Go backend for OpenPGP encryption and a React front end, keeping secrets in a folder on the user's own disk.",
   },
   {
     slug: "web",
@@ -335,11 +321,11 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Web.pdf",
     label: "Web",
     headline: "Software Engineer · Web (React, Next.js, TypeScript)",
-    summary: "Web engineer building for the web since 2022: React, Next.js and TypeScript in the browser, with the Go, Python and PostgreSQL backends behind them. At Fairphone since May 2025, I build production dashboards and the data paths that make them fast. I have shipped e-commerce back offices with real-time updates, the Ask page of a live AI agent, and tested front ends with hundreds of unit tests. My own site, bok1c4.com, is the live example.",
+    summary: "Web engineer building for the web since 2022: React, Next.js and TypeScript in the browser, with the Go, Python and PostgreSQL backends behind them. At Fairphone since May 2025, I build production dashboards and the data paths that make them fast. I have shipped e-commerce back offices with real-time updates, the Ask page of a live AI agent, and a React and TypeScript desktop app over a Go backend. My own site, bok1c4.com, is the live example.",
     skills: [
-      ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Zod, Vite, Angular, Odoo OWL"],
+      ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Vite, Angular, Odoo OWL"],
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
-      ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth, Stripe"],
+      ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth"],
       ["Data", "PostgreSQL, Redis, Prisma"],
       ["Platforms", "Vercel, Docker, Nginx, Linux"],
     ],
@@ -385,24 +371,24 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "rootkit: plant-shop UI prototype",
-        rest: "(university project) · React, TypeScript, Vite · github.com/bok1c4/rootkit",
+        title: "Insightify: AI website-optimisation SaaS",
+        rest: "(app private, service public) · Next.js, Go, OpenAI · website-scraper",
         bullets: [
-          "Serbian and English interface with a bilingual text agent that searches plants and takes reservations; runs without a server, keeping accounts and reservations in the browser; 220 Vitest tests in 20 files.",
+          "Next.js app where a user submits a site and gets a GPT-4o review of its design, content and UX; a Go WebSocket service screenshots the site with headless Chrome as it scrolls and streams progress over the socket.",
         ],
       },
       {
-        title: "fp-arena: functional game engine",
-        rest: "(university project) · JavaScript · Play it (bok1c4.github.io/fp-arena) · github.com/bok1c4/fp-arena",
+        title: "MindLockr: encrypted vault desktop app",
+        rest: "· React, TypeScript, Vite, Zustand, Go, Wails · github.com/bok1c4/MindLockr",
         bullets: [
-          "Entity-component-system engine in functional JavaScript: the game state is one immutable value and every system a pure function, which enables rewind, replay from a seed and an autopilot. One HTML file, no libraries, 73 tests.",
+          "React and TypeScript front end with Zustand stores over a Go backend through Wails bindings: encrypt text with a passphrase, generate PGP key pairs, encrypt-and-sign and decrypt-and-verify messages, all kept in a folder on the user's own disk.",
         ],
       },
       {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Next.js 14, Go, PostgreSQL, Redis, Stripe · github.com/bok1c4/toy_store",
+        title: "cross-shop: cross-store product search",
+        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
         bullets: [
-          "Server-rendered home page and client pages with Zustand stores, Zod-checked forms, shadcn/ui and dark mode; Stripe.js checkout where card details never reach the backend; admin panel with sales analytics.",
+          "Small Sinatra site over a Ruby library: searches Amazon, eBay and Shein through a paid scraping API and groups the same product across stores; browsing only reads saved files, so only a live search can spend API credits.",
         ],
       },
     ],
