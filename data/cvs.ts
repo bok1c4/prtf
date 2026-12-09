@@ -39,13 +39,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV.pdf",
     label: "AI and forward deployed",
     headline: "Software Engineer · AI Engineer · Forward Deployed Engineer",
-    summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
     skills: [
       ["AI and LLM", "RAG, hybrid retrieval (vector and full-text search, reciprocal rank fusion), embeddings (bge-m3), LLM evaluation (CI eval gates, LLM-as-judge checked against human labels), prompt engineering, structured JSON output, OpenAI API (GPT-4o, Assistants API), OpenRouter, Cloudflare AI Gateway, agentic coding (Claude Code, Codex)"],
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++"],
       ["Backend and data", "PostgreSQL (vector search, full-text search, materialized views, advisory locks), Redis, RabbitMQ, REST APIs, WebSockets, Go (Gin, chi), NestJS, Starlette, Odoo"],
       ["Frontend", "React, Next.js, Tailwind CSS, Odoo OWL"],
-      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, AWS, Azure (university), Vercel, Railway, Neon, Cloudflare Workers and D1, Firebase, Grafana Cloud, OpenTelemetry, Linux"],
+      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare Workers and D1, Firebase, Grafana Cloud, Azure (university), OpenTelemetry, Linux"],
     ],
     experience: [
       {
@@ -114,7 +114,7 @@ export const cvs: Cv[] = [
       ["Systems and networking", "POSIX sockets, TCP, poll() and select(), threads, HTTP, TLS, Tor onion services, Linux"],
       ["Cryptography", "AES-256-GCM, OpenSSL (libcrypto), GnuPG (gpgme), OpenPGP (gopenpgp)"],
       ["Data", "PostgreSQL (advisory locks, transactions, materialized views, PL/pgSQL), libpqxx, Redis, RabbitMQ, change data capture"],
-      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, AWS, Azure (university), Railway, Cloudflare Workers, Prometheus, Grafana, OpenTelemetry"],
+      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, Railway, Neon (on AWS), Cloudflare Workers, Azure (university), Prometheus, Grafana, OpenTelemetry"],
     ],
     experience: [
       {
@@ -183,12 +183,12 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Backend.pdf",
     label: "Backend",
     headline: "Backend Software Engineer · Python, Go, PostgreSQL",
-    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a live RAG service on PostgreSQL behind CI-gated deploys, LLM infrastructure with usage limits and tracing, and event-driven services on RabbitMQ and WebSockets.",
+    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a live RAG service on PostgreSQL behind CI-gated deploys, LLM infrastructure with usage limits and tracing, and event-driven services on RabbitMQ and WebSockets. I set up my projects' hosting, databases and tracing myself and pick up a new cloud provider quickly with AI coding agents.",
     skills: [
       ["Languages", "Python, Go, TypeScript, SQL; also C++, PHP (Laravel)"],
       ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events"],
       ["Data and messaging", "PostgreSQL (materialized views, partial indexes, advisory locks, PL/pgSQL, full-text and vector search), Redis, RabbitMQ, MongoDB, change data capture, Prisma, GORM"],
-      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, AWS, Azure (university), Railway, Neon, Cloudflare Workers and D1, Firebase, OpenTelemetry, Prometheus, Grafana Cloud, Linux"],
+      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare Workers and D1, Firebase, Azure (university), OpenTelemetry, Prometheus, Grafana Cloud, Linux"],
       ["AI", "OpenAI API, RAG, LLM evaluation, Claude Code, Codex"],
     ],
     experience: [
@@ -254,13 +254,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Full_Stack.pdf",
     label: "Full stack",
     headline: "Full-Stack Software Engineer · Python, Go, PostgreSQL, React, Next.js",
-    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates, and am building an Odoo agent with its own Next.js chat app. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates, and am building an Odoo agent with its own Next.js chat app. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
     skills: [
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also PHP (Laravel), C++"],
       ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Angular, Odoo OWL"],
       ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets"],
       ["Data", "PostgreSQL (materialized views, advisory locks, PL/pgSQL), Redis, RabbitMQ, Prisma, GORM"],
-      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, AWS, Azure (university), Vercel, Railway, Neon, Cloudflare, Firebase, Linux; MCP, OpenAI API, RAG"],
+      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare, Firebase, Azure (university), Linux; MCP, OpenAI API, RAG"],
     ],
     experience: [
       {
@@ -329,7 +329,7 @@ export const cvs: Cv[] = [
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
       ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth"],
       ["Data", "PostgreSQL, Redis, Prisma"],
-      ["Platforms", "Vercel, AWS, Azure (university), Cloudflare, Firebase, GitHub Pages, Railway, Docker, Nginx, Linux"],
+      ["Platforms", "Vercel, Heroku and Supabase (all on AWS), Cloudflare, Firebase, GitHub Pages, Railway, Azure (university), Docker, Nginx, Linux"],
     ],
     experience: [
       {

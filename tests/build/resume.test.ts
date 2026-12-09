@@ -65,10 +65,18 @@ describe("the five CVs (S-17)", () => {
     expect(html.slice(next, next + 600)).toMatch(/doc-intake[\s\S]*brief approved[\s\S]*incident-agent[\s\S]*brief in draft/);
   });
 
-  it("s19_every_cv_names_the_hosting_used", () => {
+  it("s19_every_cv_names_the_hosting_used_and_aws_only_as_what_it_runs_under", () => {
     for (const cv of cvs) {
       const skills = cv.skills.map(([, v]) => v).join(" ");
-      for (const provider of ["AWS", "Azure (university)", "Railway", "Cloudflare"]) expect(skills, cv.slug).toContain(provider);
+      for (const provider of ["Azure (university)", "Railway", "Cloudflare"]) expect(skills, cv.slug).toContain(provider);
+      // The owner has not used AWS directly ("We have not used AWS directly"): it appears only as where a platform runs.
+      expect(skills.replace(/\((all )?on AWS\)/g, ""), cv.slug).not.toContain("AWS");
+    }
+  });
+
+  it("s19_the_ai_full_stack_and_backend_summaries_say_the_owner_sets_up_hosting", () => {
+    for (const slug of ["ai", "full-stack", "backend"]) {
+      expect(cvs.find((cv) => cv.slug === slug)?.summary, slug).toContain("I set up my projects' hosting, databases and tracing myself");
     }
   });
 
