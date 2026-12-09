@@ -58,12 +58,13 @@ describe("home page", () => {
   });
 });
 
-describe("the agent, told on the home page (S-15)", () => {
-  it("s15_the_hero_says_the_agent_exists_and_links_to_ask", async () => {
+describe("the agent, told on the home page (S-15, its line changed by S-16)", () => {
+  it("s16_the_hero_says_the_agent_exists_and_links_to_ask", async () => {
     const { html, text } = await page("/");
     const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
     const hero = main.slice(0, main.indexOf('id="work"'));
-    expect(text).toContain("Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day, and nothing is kept.");
+    expect(text).toContain("Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day.");
+    expect(text).not.toContain("nothing is kept");
     expect(hero).toContain("data-ask-line");
     expect(hero).toMatch(/href="\/ask"[^>]*data-ask-link|data-ask-link[^>]*href="\/ask"/);
   });

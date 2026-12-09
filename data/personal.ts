@@ -25,10 +25,10 @@ export const positioning: Positioning = {
     "For AI engineer and forward deployed engineer roles · also systems, backend and full-stack",
   subline:
     "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time · B2B or employee",
-  // S-15 in the workspace, approved by the owner with this wording ("Approve S-15").
-  // "nothing is kept" follows R-043; both change together.
+  // S-15 in the workspace, its line changed by S-16, approved by the owner with
+  // this wording ("Approve S-16"): what is kept is said on /ask and /privacy.
   askLine:
-    "Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day, and nothing is kept.",
+    "Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day.",
   highlights: [
     "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",
