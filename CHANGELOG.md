@@ -4,7 +4,7 @@
 
 - The "Ask" page offers the example questions of `ask-boris/sources/example-questions.yaml`, read when the site builds, in their order (R-044; C-006, rule C006-14). A pick places the question in the field and sends no question; like a first key, it wakes the service (R-049). A file that is missing or not in the contract's form gives no examples.
 - `ask` is in the top bar on every page, and `g a` opens it (R-016). The chord was free since the "How I work with AI" section went (S-2).
-- Not yet: the link to `/ask` on ask-boris's own project page (R-008), which waits for amendment S-13 in the workspace, since R-077 allows a project page no part for it.
+- ask-boris's project page links to `/ask` in its first part, beside the phase and the eval results (R-008, as amendment S-13 places it, approved by the owner: "Approve S-13"). No other project has a demo link.
 
 ## 2026-12-09: the Ask page (slice 3, T-25)
 
