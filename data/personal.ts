@@ -18,9 +18,11 @@ export const personal: PersonalInfo = {
 
 export const positioning: Positioning = {
   taglineLead: "Software Engineer",
-  taglineFocus: "systems, networking and backend",
+  // S-17 (the owner: "Hero follows the AI CV"): the hero, the page title and
+  // the sharing image follow the AI and forward deployed CV's headline.
+  taglineFocus: "AI Engineer · Forward Deployed Engineer",
   roleLine:
-    "For systems, networking, C++ and Rust roles · also backend, full-stack and AI engineering",
+    "For AI engineer and forward deployed engineer roles · also systems, backend and full-stack",
   subline:
     "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or part-time · B2B or employee",
   // S-15 in the workspace, approved by the owner with this wording ("Approve S-15").

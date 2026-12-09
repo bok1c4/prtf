@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A personal portfolio site. All content is hardcoded in `data/`; the CV in `public/Boris_Nikolic_CV.pdf` is generated from it. There is no CMS, API, or database.
+A personal portfolio site. All content is hardcoded in `data/`; the five CVs (`data/cvs.ts`) are printed to PDF from the built site at every build. There is no CMS, API, or database.
 
 ## Portfolio workspace
 
@@ -43,10 +43,10 @@ rm -rf .next && bun run build    # clean rebuild
 
 CI and deploys are one workflow, `.github/workflows/site.yml`; its rules are at its top and `tests/unit/workflow.test.ts` holds them. Jobs: `test` (lint, type check, build from the fixture workspace, unit, build and browser tests) on every pull request and push to `main`; `verify` (build from the real workspace, the accessibility check on real pages in `tests/browser/real-pages.spec.ts`, then `scripts/vercel-output.mjs` packs `out/` for Vercel); `deploy` (main only, environment `Production`) and `preview` (pull requests from this repository's branches, environment `Preview`, which needs the owner's approval for every run: check first whether the pull request changes `.github/`). Only `deploy` and `preview` hold the Vercel token, and they run none of this repository's code: they upload the files `verify` built. `vercel.json` turns off Vercel's own deploys from Git. A timer every 3 hours (`changed` job, `scripts/timer-decision.mjs`) compares the live `/build.json` with the workspace and builds only when the workspace moved on. Start a deploy by hand with "Run workflow" on the Actions page. Page scores (R-026): `verify` measures the build with `scripts/measure-pages.mjs` (Lighthouse, mobile settings, middle of three runs, on `/`, `/projects` and `/system/docs/decisions`), builds again with the history from the branch `site-metrics` plus the new measurement (`lib/metrics.ts` reads `METRICS_DIR`, default `.metrics`), and `deploy` adds the measurement to `site-metrics` after a successful upload; that write is the only write permission any job has. They show on `/projects/site`. Tests build with `METRICS_DIR=tests/fixtures/metrics`.
 
-Regenerate the CV with the site running (any headless Chromium: Chrome, Edge, or Brave):
+Print the five CVs into the built folder after a build (Chromium from `npx playwright install chromium`); it fails if any is not one A4 page:
 
 ```bash
-chrome --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=public/Boris_Nikolic_CV.pdf http://localhost:3000/resume
+node scripts/print-cvs.mjs out
 ```
 
 The `dev` script prefixes `NODE_OPTIONS=--no-experimental-webstorage` using POSIX env syntax. `bun run dev` handles that on every OS; `npm run dev` on Windows will not.
@@ -88,7 +88,7 @@ A pull request is merged only once its own required checks (`test` and `Vercel`,
 
 ## Resume and CV
 
-`/resume` renders the CV from `data/` with print styles sized for one A4 page; `public/Boris_Nikolic_CV.pdf` (path in `data/resume.ts`) is generated from that route with a headless Chromium (command under Commands). Its sections, their order and its selected projects are R-079 in the workspace's `site/SPEC.md`; `tests/build/resume.test.ts` checks the order, the headline, the phases and that the PDF has one page. Print it from a build of the real workspace (`npm run build` without `WORKSPACE_DIR`), since the projects' phases come from there. Regenerate it after any content change, check that it is still one page, and bump `resume.updated` in `data/resume.ts` when the month changes. By convention the PDF goes in its own `content: regenerate the CV PDF` commit after the content commit.
+`/resume` shows the AI and forward deployed CV and `/resume/systems`, `/resume/backend`, `/resume/full-stack` and `/resume/web` the other four, all from `data/cvs.ts` (the owner's accepted text of 2026-12-09, amendment S-17 in the workspace) through `components/cv/CvView.tsx`, with print styles sized for one A4 page. `scripts/print-cvs.mjs` prints each to PDF at the site's root (`Boris_Nikolic_CV.pdf` for the AI one, the path in `data/resume.ts`, and `Boris_Nikolic_CV_<Version>.pdf`), in the workflow's `test` and `verify` jobs, and fails the job if one runs onto a second page; no PDF is committed. The portfolio-workspace line's counts are filled in at build by `lib/cv/counts.ts` (registers, Python and Go test functions, merged pull requests from GitHub's public search with a written fallback). No CV states a Fairphone fact beyond `data/experience.ts`; `tests/build/resume.test.ts` checks that, the sections, the headlines, the links and the counts.
 
 The one-page fit is a budget, not a guarantee: any added line in `data/experience.ts`, `data/projects.ts`, or `data/skills.ts` can spill onto a second page. The `@page` margins and the `pt` sizes in the `@media print` block of `app/globals.css` are the tuning knobs; that block sits outside every `@layer` on purpose, so it overrides Tailwind's utilities. When the content no longer fits, ask the owner what to cut (projects have been removed for this before) rather than shrinking the type further.
 

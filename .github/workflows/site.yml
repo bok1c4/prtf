@@ -87,6 +87,9 @@ jobs:
       - run: npm test
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
+      # R-079 as S-17 changes it: the five CVs, printed from the build, each one A4 page.
+      - name: Print the five CVs, one page each
+        run: node scripts/print-cvs.mjs out
       - name: Browser tests
         run: npm run test:browser
       # R-063: 1,000 results for each of four projects, built within 10
@@ -140,6 +143,10 @@ jobs:
           export WORKSPACE_COMMIT="$(node -p "require('./.workspace/manifest.json').workspace_commit")"
           export RESULTS_COMMIT="$(node -p "require('./.workspace/manifest.json').results_commit || ''")"
           npm run build
+      # R-079 as S-17 changes it: the five CVs, printed from this build, so
+      # their counts are its own; fails if one is not exactly one A4 page.
+      - name: Print the five CVs, one page each
+        run: node scripts/print-cvs.mjs out
       - name: No private name on any page
         run: node scripts/check-private.mjs out
       - name: Pack for Vercel

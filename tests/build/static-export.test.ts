@@ -36,7 +36,6 @@ describe("the built site", () => {
   it.each([
     ["/", "index.html"],
     ["/resume", "resume.html"],
-    ["/Boris_Nikolic_CV.pdf", "Boris_Nikolic_CV.pdf"],
     ["/robots.txt", "robots.txt"],
     ["/sitemap.xml", "sitemap.xml"],
     ["/icon", "icon"],

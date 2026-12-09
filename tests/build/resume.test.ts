@@ -1,51 +1,85 @@
-// R-079 (S-2, S-5): the CV is one A4 page, in this order: the name and the
-// hero's role line, a summary, Experience, Selected projects, skills,
-// Education. R-070: the crypto store is on no page.
+// R-079 as amendment S-17 changes it: five CVs, the owner's accepted text of
+// 2026-12-09, the AI and forward deployed one at /resume; R-002 (S-17): the
+// hero follows its headline; R-070: the crypto store is on no CV. The PDFs'
+// one-page fit is checked where they are printed (scripts/print-cvs.mjs) and
+// their addresses in tests/browser/cvs.spec.ts.
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { positioning } from "@/data";
+import { cvs } from "@/data/cvs";
+import { countsSentence, workspaceCounts } from "@/lib/cv/counts";
 import { page } from "../support/built-page";
 
 const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
-const headings = (html: string) => [...html.matchAll(/<h2 id="resume-[a-z-]+"[^>]*>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
+const headings = (html: string) => [...html.matchAll(/<h2 id="cv-[a-z-]+"[^>]*>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
 const textOf = (html: string, attr: string) => decode(html.match(new RegExp(`<p[^>]*${attr}[^>]*>([\\s\\S]*?)</p>`))?.[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() ?? "");
+const SECTIONS = ["Summary", "Skills", "Experience", "Projects", "Education", "Languages"];
 
-describe("the CV", () => {
-  it("r079_sections_in_order", async () => {
-    expect(headings((await page("/resume")).html)).toEqual(["Summary", "Experience", "Selected projects", "Skills", "Education & languages"]);
+describe("the five CVs (S-17)", () => {
+  it("s17_resume_is_the_ai_cv_sections_in_order", async () => {
+    const { html } = await page("/resume");
+    expect(textOf(html, "data-headline")).toBe("Software Engineer · AI Engineer · Forward Deployed Engineer");
+    expect(headings(html)).toEqual(SECTIONS);
   });
 
-  it("r079_headline_is_the_heros_role_line", async () => {
-    const cv = (await page("/resume")).html;
-    const home = (await page("/")).html;
-    expect(textOf(cv, "data-role-line")).toBe(positioning.roleLine);
-    expect(textOf(cv, "data-role-line")).toBe(textOf(home, "data-role-line"));
-    expect(textOf(cv, "data-headline")).toBe(`${positioning.taglineLead} · ${positioning.taglineFocus}`);
+  it.each(cvs.filter((cv) => cv.slug !== "ai").map((cv) => [cv.path, cv.headline]))("s17_each_other_cv_has_its_page %s", async (path, headline) => {
+    const { status, html } = await page(path);
+    expect(status).toBe(200);
+    expect(textOf(html, "data-headline")).toBe(headline);
+    expect(headings(html)).toEqual(SECTIONS);
   });
 
-  it("s5_selected_projects_lead_with_systems", async () => {
-    const names = [...(await page("/resume")).html.matchAll(/data-cv-project="([^"]+)"/g)].map((m) => m[1]);
-    expect(names.slice(0, 4)).toEqual(["Password-Manager", "HTTP-Proxy", "platform", "ask-boris"]);
-    expect(names.length).toBeLessThanOrEqual(5);
+  it("s17_every_cv_page_links_all_five_pdfs", async () => {
+    for (const cv of cvs) {
+      const files = [...(await page(cv.path)).html.matchAll(/data-cv-pdf="([^"]+)"/g)].map((m) => m[1]);
+      expect(files, cv.path).toEqual(cvs.map((v) => v.file));
+    }
   });
 
-  it.each(["platform", "ask-boris"])("r079_phase_is_the_phase_on_the_project_page %s", async (project) => {
-    const cv = (await page("/resume")).html;
-    const onCv = cv.match(new RegExp(`data-cv-project="${project}" data-phase="([^"]*)"`))?.[1];
-    const onPage = (await page(`/projects/${project}`)).html.match(/data-phase[^>]*>[\s\S]*?<strong[^>]*>([^<]+)<\/strong>/)?.[1];
-    // A STATUS.md without a phase (the fixture's ask-boris) reads as such on both.
-    expect(onCv).toBe(onPage ?? "");
-    if (!onPage) expect(cv).toMatch(new RegExp(`data-cv-project="${project}"[^>]*>[\\s\\S]*?phase could not be read`));
+  it("s17_the_workspace_line_counts_are_the_builds", async () => {
+    const sentence = countsSentence(workspaceCounts());
+    for (const cv of cvs.filter((v) => v.projects.some((p) => p.rest.includes("{counts}")))) {
+      expect((await page(cv.path)).text, cv.path).toContain(sentence);
+    }
+    expect((await page("/resume")).text).not.toContain("{counts}");
   });
 
-  it("r070_no_crypto_store_on_the_cv", async () => {
-    const { text } = await page("/resume");
-    expect(text).not.toMatch(/crypto|rust-store/i);
+  it("s17_fairphone_states_nothing_beyond_todays_experience", () => {
+    const today = readFileSync("data/experience.ts", "utf8").toLowerCase();
+    // About how the owner works, not about Fairphone's systems (S-17).
+    const howHeWorks = new Set(["non-technical", "odoo-copilot"]);
+    const terms = (line: string) =>
+      (line.replace(/^\S+\s/, " ").match(/\d[\d.]*(?:\s?(?:µg|s|g))?|\b[A-Za-z]*[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b|\b[a-z]+-[a-z-]+\b|kgCO₂e/g) ?? []);
+    const beyond: string[] = [];
+    for (const cv of cvs) {
+      for (const role of cv.experience.filter((r) => r.heading.includes("Fairphone"))) {
+        for (const line of [role.meta ?? "", ...role.bullets]) {
+          for (const term of terms(line)) if (!today.includes(term.toLowerCase()) && !howHeWorks.has(term)) beyond.push(`${cv.slug}: ${term}`);
+        }
+      }
+    }
+    expect(beyond).toEqual([]);
   });
 
-  it("r079_the_pdf_is_one_page", () => {
-    const pdf = readFileSync(join(process.cwd(), "public", "Boris_Nikolic_CV.pdf"), "latin1");
-    expect(pdf.match(/\/Type\s*\/Page(?![a-z])/g)?.length).toBe(1);
+  it("s17_snapsyncai_on_no_cv_and_insightify_marked_private", async () => {
+    for (const cv of cvs) {
+      const { text } = await page(cv.path);
+      expect(text, cv.path).not.toMatch(/SnapSyncAi/i);
+      if (/Insightify/.test(text)) expect(text, cv.path).toMatch(/Insightify[^.]*\(app private/);
+    }
+  });
+
+  it("r070_no_crypto_store_on_any_cv", async () => {
+    // "Cryptography" and libcrypto are skills, not the store (R-070).
+    for (const cv of cvs) expect((await page(cv.path)).text, cv.path).not.toMatch(/crypto[- ]?(store|payments)|rust-store/i);
+  });
+});
+
+describe("the hero follows the AI CV (R-002 as S-17 changes it)", () => {
+  it("s17_the_heros_tagline_is_resumes_headline", async () => {
+    const home = (await page("/")).text;
+    expect(`${positioning.taglineLead} · ${positioning.taglineFocus}`).toBe("Software Engineer · AI Engineer · Forward Deployed Engineer");
+    expect(home).toContain("AI Engineer · Forward Deployed Engineer");
+    expect(home).toContain("For AI engineer and forward deployed engineer roles · also systems, backend and full-stack");
   });
 });
