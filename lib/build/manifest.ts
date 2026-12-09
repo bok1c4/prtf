@@ -12,8 +12,6 @@ export type Manifest = {
   results_dir?: string;
   /** A folder holding the other repositories instead of the fetched ones. */
   repos_dir?: string;
-  /** The workspace's merged pull requests from GitHub's public search, or null when it did not answer (S-17). */
-  merged_prs?: number | null;
 };
 
 export function readManifest(): Manifest {

@@ -1,5 +1,6 @@
-// R-079 as amendment S-17 changes it: five CVs, the owner's accepted text of
-// 2026-12-09, the AI and forward deployed one at /resume; R-002 (S-17): the
+// R-079 as amendments S-17 and S-18 change it: five CVs, the owner's accepted
+// text of 2026-12-09, the AI and forward deployed one at /resume, the
+// workspace's projects named and the workspace only their link (S-18); R-002 (S-17): the
 // hero follows its headline; R-070: the crypto store is on no CV. The PDFs'
 // one-page fit is checked where they are printed (scripts/print-cvs.mjs) and
 // their addresses in tests/browser/cvs.spec.ts.
@@ -7,7 +8,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { positioning } from "@/data";
 import { cvs } from "@/data/cvs";
-import { countsSentence, workspaceCounts } from "@/lib/cv/counts";
 import { page } from "../support/built-page";
 
 const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
@@ -36,12 +36,57 @@ describe("the five CVs (S-17)", () => {
     }
   });
 
-  it("s17_the_workspace_line_counts_are_the_builds", async () => {
-    const sentence = countsSentence(workspaceCounts());
-    for (const cv of cvs.filter((v) => v.projects.some((p) => p.rest.includes("{counts}")))) {
-      expect((await page(cv.path)).text, cv.path).toContain(sentence);
+  it("s18_the_projects_are_the_owners_lists_in_order", () => {
+    const titles = Object.fromEntries(cvs.map((cv) => [cv.slug, cv.projects.map((p) => p.title.split(":")[0])]));
+    expect(titles).toEqual({
+      ai: ["ask-boris", "evals and platform", "odoo-copilot", "Insightify"],
+      systems: ["HTTP-Proxy", "Password-Manager", "Socket programming in C", "MindLockr", "platform"],
+      backend: ["ask-boris", "platform", "odoo-copilot", "Insightify backend services"],
+      "full-stack": ["The Ask feature, both sides", "odoo-copilot", "Insightify"],
+      web: ["bok1c4.com", "odoo-copilot", "Insightify", "MindLockr"],
+    });
+    expect(cvs.find((cv) => cv.slug === "backend")?.also).toMatch(/^Password-Manager .* sales-report-system /);
+    expect(cvs.find((cv) => cv.slug === "full-stack")?.also).toMatch(/^MindLockr /);
+  });
+
+  it("s19_no_cv_names_cross_shop", async () => {
+    for (const cv of cvs) expect((await page(cv.path)).text, cv.path).not.toMatch(/cross-shop|SearchApi/i);
+  });
+
+  it("s19_odoo_copilot_is_marked_in_build_and_the_ai_cv_names_what_comes_next", async () => {
+    for (const cv of cvs.filter((v) => v.slug !== "systems")) {
+      const entry = cv.projects.find((p) => p.title.startsWith("odoo-copilot"));
+      expect(entry?.rest, cv.slug).toContain("· In build ·");
     }
-    expect((await page("/resume")).text).not.toContain("{counts}");
+    const { html } = await page("/resume");
+    const next = html.indexOf("Next in the same workspace:");
+    expect(next).toBeGreaterThan(html.indexOf('data-cv-project="odoo-copilot'));
+    expect(next).toBeLessThan(html.indexOf('data-cv-project="Insightify'));
+    expect(html.slice(next, next + 600)).toMatch(/doc-intake[\s\S]*brief approved[\s\S]*incident-agent[\s\S]*brief in draft/);
+  });
+
+  it("s19_every_cv_names_the_hosting_used_and_aws_only_as_what_it_runs_under", () => {
+    for (const cv of cvs) {
+      const skills = cv.skills.map(([, v]) => v).join(" ");
+      for (const provider of ["Azure (university)", "Railway", "Cloudflare"]) expect(skills, cv.slug).toContain(provider);
+      // The owner has not used AWS directly ("We have not used AWS directly"): it appears only as where a platform runs.
+      expect(skills.replace(/\((all )?on AWS\)/g, ""), cv.slug).not.toContain("AWS");
+    }
+  });
+
+  it("s19_the_ai_full_stack_and_backend_summaries_say_the_owner_sets_up_hosting", () => {
+    for (const slug of ["ai", "full-stack", "backend"]) {
+      expect(cvs.find((cv) => cv.slug === slug)?.summary, slug).toContain("I set up my projects' hosting, databases and tracing myself");
+    }
+  });
+
+  it("s18_no_workspace_entry_no_counts_and_none_of_the_four", async () => {
+    for (const cv of cvs) {
+      const { text } = await page(cv.path);
+      expect(text, cv.path).not.toMatch(/portfolio-workspace: seven projects|\{counts\}|merged pull requests/);
+      const listed = [...cv.projects.map((p) => `${p.title} ${p.rest}`), cv.also ?? ""].join(" ");
+      expect(listed, cv.slug).not.toMatch(/toy_store|rpg-campaign-manager|rootkit|fp-arena/i);
+    }
   });
 
   it("s17_fairphone_states_nothing_beyond_todays_experience", () => {

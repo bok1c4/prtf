@@ -6,7 +6,6 @@ import SmartLink from "@/components/ui/SmartLink";
 import PrintButton from "@/components/PrintButton";
 import { personal, SITE } from "@/data";
 import { cvHeader, cvs, type Cv } from "@/data/cvs";
-import { withCounts, workspaceCounts } from "@/lib/cv/counts";
 
 // Carlito, cut down and renamed "Resume Sans" as its licence asks
 // (app/fonts/README.md). A system font differs per OS in width, so the same
@@ -27,7 +26,6 @@ const bareUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace
  * printed from its page by scripts/print-cvs.mjs at every build.
  */
 export default function CvView({ cv }: { cv: Cv }) {
-  const counts = workspaceCounts();
   const own = cv.slug === "ai";
   return (
     <Container width="prose" className="py-6 sm:py-8 print:max-w-none print:px-0 print:py-0">
@@ -127,7 +125,7 @@ export default function CvView({ cv }: { cv: Cv }) {
           {cv.projects.map((p) => (
             <div key={p.title} className="mt-2" data-cv-project={p.title}>
               <p className="text-[14px] leading-relaxed text-ink-2">
-                <strong className="font-bold text-ink">{p.title}</strong> {withCounts(p.rest, counts)}
+                <strong className="font-bold text-ink">{p.title}</strong> {p.rest}
               </p>
               {p.bullets.length > 0 && (
                 <ul className="text-[14px] leading-relaxed text-ink-2">
@@ -135,6 +133,11 @@ export default function CvView({ cv }: { cv: Cv }) {
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
+              )}
+              {p.after && (
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-2" data-cv-after>
+                  <strong className="font-bold text-ink">{p.after.label}</strong> {p.after.text}
+                </p>
               )}
             </div>
           ))}

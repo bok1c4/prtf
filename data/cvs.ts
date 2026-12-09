@@ -1,13 +1,15 @@
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
 // CONTENT_REVIEW.md). Generated once from that text; edit here from now on.
-// Each fits one A4 page (R-079 as S-17 changes it). The portfolio-workspace
-// line's counts are filled in at build: "{counts}" (lib/cv/counts.ts).
+// Each fits one A4 page (R-079 as S-17 changes it). Since S-18 (the owner,
+// 2026-12-09) no CV has a portfolio-workspace entry: its projects are named,
+// and the workspace is only their link.
 // Fairphone: no fact beyond data/experience.ts (S-17, "Site at today's
 // level"); tests/build/cvs.test.ts checks it.
 
 export type CvRole = { heading: string; period: string; meta?: string; bullets: string[] };
-export type CvProject = { title: string; rest: string; bullets: string[] };
+/** `after`: a line in the style of "Also on GitHub" right after the entry (S-19: the AI CV's "Next in the same workspace"). */
+export type CvProject = { title: string; rest: string; bullets: string[]; after?: { label: string; text: string } };
 export type Cv = {
   slug: "ai" | "systems" | "backend" | "full-stack" | "web";
   /** The page that prints it. */
@@ -24,8 +26,6 @@ export type Cv = {
   also?: string;
 };
 
-export const COUNTS_TOKEN = "{counts}";
-
 export const cvHeader = {
   where: "Belgrade, Serbia · Remote (CET) · Open to relocation in Europe · Full-time or contract (B2B or employee)",
   education: "BSc Software Engineering, Singidunum University, Belgrade (in progress)",
@@ -39,13 +39,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV.pdf",
     label: "AI and forward deployed",
     headline: "Software Engineer · AI Engineer · Forward Deployed Engineer",
-    summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
     skills: [
       ["AI and LLM", "RAG, hybrid retrieval (vector and full-text search, reciprocal rank fusion), embeddings (bge-m3), LLM evaluation (CI eval gates, LLM-as-judge checked against human labels), prompt engineering, structured JSON output, OpenAI API (GPT-4o, Assistants API), OpenRouter, Cloudflare AI Gateway, agentic coding (Claude Code, Codex)"],
-      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++, Ruby"],
+      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++"],
       ["Backend and data", "PostgreSQL (vector search, full-text search, materialized views, advisory locks), Redis, RabbitMQ, REST APIs, WebSockets, Go (Gin, chi), NestJS, Starlette, Odoo"],
       ["Frontend", "React, Next.js, Tailwind CSS, Odoo OWL"],
-      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, Railway, Neon, Cloudflare Workers and D1, OpenTelemetry, Grafana, Linux"],
+      ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare Workers and D1, Firebase, Grafana Cloud, Azure (university), OpenTelemetry, Linux"],
     ],
     experience: [
       {
@@ -56,7 +56,7 @@ export const cvs: Cv[] = [
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
           "Built GHG carbon accounting: backported Odoo's ESG module from v19 to v16, with finance and supply collectors that compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with OWL dashboards on JSON routes backed by materialized SQL views, refreshed in dependency order.",
-          "Use AI across the delivery loop (reading specifications, stakeholder communication, planning, coding) and now evaluate where it helps and where it does not; this led to odoo-copilot, a planned assistant that lets stakeholders build correct import files without a developer.",
+          "Use AI across the delivery loop (reading specifications, stakeholder communication, planning, coding) and now evaluate where it helps and where it does not; this led to odoo-copilot, now in build, an assistant that lets stakeholders build correct import files without a developer.",
         ],
       },
       {
@@ -69,12 +69,6 @@ export const cvs: Cv[] = [
     ],
     earlier: "Frontend Developer (part-time), high-school partner company, Zaječar, 2023: React components built to spec in a production codebase · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
-      {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
-        bullets: [
-        ],
-      },
       {
         title: "ask-boris: RAG agent with citations",
         rest: "· Python, PostgreSQL, Starlette · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
@@ -92,11 +86,12 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "cross-shop: scraper drift detection and agent repair",
-        rest: "· Ruby, Sinatra · github.com/bok1c4/cross-shop",
+        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
+        rest: "· Python, Starlette, MCP, Next.js · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Compares my own eBay parser with SearchApi field by field, detects five simulated layout changes against field-health baselines, and has an agent (`claude -p`) repair the parser in a separate git worktree, accepted only when the tests and a held-out page pass.",
+          "Answers plain-language questions from a demo Odoo instance's live data, prepares changes the person approves before anything is written, and repairs import files Odoo refuses; it reaches Odoo through its own MCP server, usable by any MCP client, and records every action in an audit log. Brief, spec and design approved; built task by task, tests first.",
         ],
+        after: { label: "Next in the same workspace:", text: "doc-intake (PDFs and scans to structured data and draft Odoo records through a human review queue, with published accuracy; brief approved) · incident-agent (an agent that investigates faults injected into the platform from its metrics, logs and traces; brief in draft)." },
       },
       {
         title: "Insightify: AI website-optimisation SaaS",
@@ -119,7 +114,7 @@ export const cvs: Cv[] = [
       ["Systems and networking", "POSIX sockets, TCP, poll() and select(), threads, HTTP, TLS, Tor onion services, Linux"],
       ["Cryptography", "AES-256-GCM, OpenSSL (libcrypto), GnuPG (gpgme), OpenPGP (gopenpgp)"],
       ["Data", "PostgreSQL (advisory locks, transactions, materialized views, PL/pgSQL), libpqxx, Redis, RabbitMQ, change data capture"],
-      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, Prometheus, Grafana, OpenTelemetry"],
+      ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, Railway, Neon (on AWS), Cloudflare Workers, Azure (university), Prometheus, Grafana, OpenTelemetry"],
     ],
     experience: [
       {
@@ -188,12 +183,12 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Backend.pdf",
     label: "Backend",
     headline: "Backend Software Engineer · Python, Go, PostgreSQL",
-    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a Go API with Redis caching and rotating refresh tokens, event-driven services on RabbitMQ and WebSockets, and LLM infrastructure with usage limits and tracing.",
+    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a live RAG service on PostgreSQL behind CI-gated deploys, LLM infrastructure with usage limits and tracing, and event-driven services on RabbitMQ and WebSockets. I set up my projects' hosting, databases and tracing myself and pick up a new cloud provider quickly with AI coding agents.",
     skills: [
-      ["Languages", "Python, Go, TypeScript, SQL; also C++, Java (Spring Boot), PHP (Laravel)"],
-      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events, Stripe"],
+      ["Languages", "Python, Go, TypeScript, SQL; also C++, PHP (Laravel)"],
+      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events"],
       ["Data and messaging", "PostgreSQL (materialized views, partial indexes, advisory locks, PL/pgSQL, full-text and vector search), Redis, RabbitMQ, MongoDB, change data capture, Prisma, GORM"],
-      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Railway, Neon, OpenTelemetry, Prometheus, Grafana, Linux"],
+      ["DevOps", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare Workers and D1, Firebase, Azure (university), OpenTelemetry, Prometheus, Grafana Cloud, Linux"],
       ["AI", "OpenAI API, RAG, LLM evaluation, Claude Code, Codex"],
     ],
     experience: [
@@ -221,25 +216,25 @@ export const cvs: Cv[] = [
     earlier: "Frontend Developer (part-time), Zaječar, 2023 · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
       {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
+        title: "ask-boris: RAG service with citations",
+        rest: "· Python, Starlette, PostgreSQL · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
         bullets: [
+          "Starlette service with hybrid vector and full-text search in Postgres (psycopg 3, at most five connections), a 64 KiB request limit and a 55-case eval set that blocks the deploy on failure; the live version passed at 49 of 55.",
         ],
       },
       {
-        title: "ask-boris and platform: LLM service and its infrastructure",
-        rest: "· Python, Starlette, PostgreSQL · Live · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace",
+        title: "platform: shared infrastructure",
+        rest: "· Python, Go, TypeScript · Parts live · github.com/bok1c4/portfolio-workspace (platform folder)",
         bullets: [
-          "Starlette service with hybrid vector and full-text search in Postgres (psycopg 3, at most five connections), a 64 KiB request limit and an eval gate that blocks deploys; behind a model gateway with per-visitor and daily limits and OpenTelemetry tracing to Grafana Cloud.",
           "A CI gate that scans every change for keys, runs each project's tests and eval set and blocks the deploy; Railway deploys wait for it, a release job runs before a version serves, and a daily check compares each Railway service with its plan.",
+          "One model gateway per environment (Cloudflare AI Gateway to OpenRouter) with per-visitor and daily limits in a Cloudflare D1 count store; OpenTelemetry traces, metrics and logs to Grafana Cloud; Neon Postgres per environment.",
         ],
       },
       {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Go, Gin, PostgreSQL, Redis, Nginx, Docker Compose, Stripe · github.com/bok1c4/toy_store",
+        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
+        rest: "· Python, Starlette, MCP · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Go API that is the only caller of an external catalogue, behind a cache-aside Redis layer where a Redis error counts as a miss, so requests still succeed; handler, service and repository layers, parameterised SQL, migrations at start-up.",
-          "15-minute access tokens and 7-day refresh tokens rotated and revocable through Redis; Stripe PaymentIntent checkout confirmed on the server in one transaction; Nginx rate limits of 10 requests a minute on auth and 200 on the API.",
+          "One Python service holds the agent, an MCP server any MCP client can use, the approval step and a 30-day audit log; a change reaches the demo Odoo instance only after the person approves it. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake (documents to draft Odoo records through a review queue) and incident-agent (fault investigation from metrics, logs and traces).",
         ],
       },
       {
@@ -251,7 +246,7 @@ export const cvs: Cv[] = [
         ],
       },
     ],
-    also: "rpg-campaign-manager (university project) · Java 21, Spring Boot 3, Spring Security with JWT access and refresh tokens, role-based access, OpenAPI, React · sales-report-system (take-home, 2024) · NestJS service that builds daily sales reports, MongoDB, RabbitMQ",
+    also: "Password-Manager · C++20, PostgreSQL over TLS, a key per entry sealed with GnuPG to each device · sales-report-system (take-home, 2024) · NestJS service that builds daily sales reports, MongoDB, RabbitMQ",
   },
   {
     slug: "full-stack",
@@ -259,13 +254,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Full_Stack.pdf",
     label: "Full stack",
     headline: "Full-Stack Software Engineer · Python, Go, PostgreSQL, React, Next.js",
-    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), e-commerce back offices with real-time order updates and a Go and Next.js shop with Stripe checkout. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates, and am building an Odoo agent with its own Next.js chat app. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
     skills: [
-      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also Java (Spring Boot), PHP (Laravel), C++"],
-      ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Zod, Angular, Odoo OWL"],
-      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets, Stripe"],
+      ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also PHP (Laravel), C++"],
+      ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Angular, Odoo OWL"],
+      ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, JWT auth and RBAC, WebSockets"],
       ["Data", "PostgreSQL (materialized views, advisory locks, PL/pgSQL), Redis, RabbitMQ, Prisma, GORM"],
-      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Railway, Linux; OpenAI API, RAG"],
+      ["DevOps and AI", "Docker, Docker Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare, Firebase, Azure (university), Linux; MCP, OpenAI API, RAG"],
     ],
     experience: [
       {
@@ -298,25 +293,18 @@ export const cvs: Cv[] = [
     earlier: "Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
       {
-        title: "portfolio-workspace: seven projects built spec-first",
-        rest: "· github.com/bok1c4/portfolio-workspace · Brief, spec and design approved before any code; {counts}.",
-        bullets: [
-        ],
-      },
-      {
         title: "The Ask feature, both sides: ask-boris and bok1c4.com",
-        rest: "· Python, Starlette, PostgreSQL, Next.js 15, React 19, TypeScript · Live · bok1c4.com/ask · github.com/bok1c4/prtf",
+        rest: "· Python, Starlette, PostgreSQL, Next.js 15, React 19, TypeScript · Live · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace · github.com/bok1c4/prtf",
         bullets: [
           "Built both sides of the Ask feature: the Python service, with hybrid vector and full-text search in Postgres and a citation for every line, and the Next.js page that calls it, with browser tests of privacy and timing.",
           "The site builds a page for each project from its repository's README and diagrams at a pinned commit, and eval result pages from a results branch; statically exported and deployed by its own GitHub Actions workflow.",
         ],
       },
       {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Go, Gin, Next.js 14, PostgreSQL, Redis, Stripe, Docker Compose · github.com/bok1c4/toy_store",
+        title: "odoo-copilot: Odoo agent with a chat app",
+        rest: "· Python, Starlette, MCP, Next.js, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Five Docker Compose services: Go API, Next.js frontend, PostgreSQL, Redis and Nginx. Server-rendered home page, client pages with Zustand stores and Zod-checked forms, an admin panel with order management and sales analytics.",
-          "Two-step Stripe PaymentIntent checkout confirmed on the server in one transaction; rotating, revocable refresh tokens in Redis; Redis cache in front of an external catalogue API.",
+          "A Python service (the agent, an MCP server, approvals and an audit log) and a static Next.js chat app on Vercel: ask questions of a demo Odoo instance, approve each change before it is written, and get refused import files back repaired. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake and incident-agent.",
         ],
       },
       {
@@ -327,7 +315,7 @@ export const cvs: Cv[] = [
         ],
       },
     ],
-    also: "rpg-campaign-manager (university project) · Java 21, Spring Boot 3, React · REST API with JWT access and refresh tokens and roles; the React app refreshes its token by itself; one Docker image serves both.",
+    also: "MindLockr · Go, Wails, React, TypeScript, Zustand · desktop app with a Go backend for OpenPGP encryption and a React front end, keeping secrets in a folder on the user's own disk.",
   },
   {
     slug: "web",
@@ -335,13 +323,13 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Web.pdf",
     label: "Web",
     headline: "Software Engineer · Web (React, Next.js, TypeScript)",
-    summary: "Web engineer building for the web since 2022: React, Next.js and TypeScript in the browser, with the Go, Python and PostgreSQL backends behind them. At Fairphone since May 2025, I build production dashboards and the data paths that make them fast. I have shipped e-commerce back offices with real-time updates, the Ask page of a live AI agent, and tested front ends with hundreds of unit tests. My own site, bok1c4.com, is the live example.",
+    summary: "Web engineer building for the web since 2022: React, Next.js and TypeScript in the browser, with the Go, Python and PostgreSQL backends behind them. At Fairphone since May 2025, I build production dashboards and the data paths that make them fast. I have shipped e-commerce back offices with real-time updates, the Ask page of a live AI agent, and a React and TypeScript desktop app over a Go backend. My own site, bok1c4.com, is the live example.",
     skills: [
-      ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Zod, Vite, Angular, Odoo OWL"],
+      ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Vite, Angular, Odoo OWL"],
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
-      ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth, Stripe"],
+      ["Backend for the front end", "REST APIs, WebSockets, Server-Sent Events, Go (Gin, chi), NestJS, Python, JWT auth"],
       ["Data", "PostgreSQL, Redis, Prisma"],
-      ["Platforms", "Vercel, Docker, Nginx, Linux"],
+      ["Platforms", "Vercel, Heroku and Supabase (all on AWS), Cloudflare, Firebase, GitHub Pages, Railway, Azure (university), Docker, Nginx, Linux"],
     ],
     experience: [
       {
@@ -385,24 +373,24 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "rootkit: plant-shop UI prototype",
-        rest: "(university project) · React, TypeScript, Vite · github.com/bok1c4/rootkit",
+        title: "odoo-copilot: chat app for an Odoo agent",
+        rest: "· Next.js, React, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Serbian and English interface with a bilingual text agent that searches plants and takes reservations; runs without a server, keeping accounts and reservations in the browser; 220 Vitest tests in 20 files.",
+          "Designed as a static Next.js app on Vercel that holds no secret, keeps the conversation in React state only and renders record text only as React text nodes; the person approves each change the agent prepares before anything is written. Spec and design approved; built task by task, tests first.",
         ],
       },
       {
-        title: "fp-arena: functional game engine",
-        rest: "(university project) · JavaScript · Play it (bok1c4.github.io/fp-arena) · github.com/bok1c4/fp-arena",
+        title: "Insightify: AI website-optimisation SaaS",
+        rest: "(app private, service public) · Next.js, Go, OpenAI · website-scraper",
         bullets: [
-          "Entity-component-system engine in functional JavaScript: the game state is one immutable value and every system a pure function, which enables rewind, replay from a seed and an autopilot. One HTML file, no libraries, 73 tests.",
+          "Next.js app where a user submits a site and gets a GPT-4o review of its design, content and UX; a Go WebSocket service screenshots the site with headless Chrome as it scrolls and streams progress over the socket.",
         ],
       },
       {
-        title: "toy_store: e-commerce platform",
-        rest: "(university project) · Next.js 14, Go, PostgreSQL, Redis, Stripe · github.com/bok1c4/toy_store",
+        title: "MindLockr: encrypted vault desktop app",
+        rest: "· React, TypeScript, Vite, Zustand, Go, Wails · github.com/bok1c4/MindLockr",
         bullets: [
-          "Server-rendered home page and client pages with Zustand stores, Zod-checked forms, shadcn/ui and dark mode; Stripe.js checkout where card details never reach the backend; admin panel with sales analytics.",
+          "React and TypeScript front end with Zustand stores over a Go backend through Wails bindings: encrypt text with a passphrase, generate PGP key pairs, encrypt-and-sign and decrypt-and-verify messages, all kept in a folder on the user's own disk.",
         ],
       },
     ],
