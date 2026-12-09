@@ -1,0 +1,6 @@
+# Fixture example questions, made up for the tests (C-006, rule C006-14;
+# site R-044).
+questions:
+  - "Fixture example one?"
+  - "Fixture example two?"
+  - "Fixture example three?"

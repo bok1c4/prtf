@@ -8,6 +8,7 @@ export const windows = [
   { href: "/#contact", label: "contact", key: "c" },
   { href: "/projects", label: "projects", key: "p" },
   { href: "/system", label: "system", key: "y" },
+  { href: "/ask", label: "ask", key: "a" },
 ];
 
 /** tmux-style window list. The tab strip scrolls on narrow screens;

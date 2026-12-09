@@ -14,6 +14,9 @@ import { documentFile, githubUrl, PROJECTS, repositoryBySlug, siteData } from "@
 
 export const dynamicParams = false;
 
+/** R-008: the projects with a demo on the site, and where it is (docs/design.md: only ask-boris, from slice 3). */
+const DEMOS: Partial<Record<string, string>> = { "ask-boris": "/ask" };
+
 export function generateStaticParams() {
   // The workspace projects, then the other repositories (R-071, R-074).
   return [...PROJECTS, ...siteData().repositories.map((r) => r.slug)].map((project) => ({ project }));
@@ -86,6 +89,14 @@ export default async function ProjectPage({ params }: Props) {
                 {project !== "evals" && (evals.lastPassed ? "" : ", none passed yet")}
               </span>
             )}
+          </p>
+        )}
+        {DEMOS[project] && (
+          // R-008, in R-077's first part as amendment S-13 places it.
+          <p className="mt-3">
+            <SmartLink href={DEMOS[project]!} className="text-gb-aqua underline underline-offset-2" data-demo-link>
+              Try it: ask a question
+            </SmartLink>
           </p>
         )}
         {status.gates ? (

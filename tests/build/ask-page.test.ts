@@ -30,7 +30,26 @@ describe("the Ask page", () => {
     expect(html).toContain('href="/privacy"');
   });
 
+  it("r044_exactly_the_files_example_questions", async () => {
+    const { html } = await page("/ask");
+    const offered = [...html.matchAll(/data-example[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(offered).toEqual(["Fixture example one?", "Fixture example two?", "Fixture example three?"]);
+  });
+
   it("r018_the_sitemap_lists_it", () => {
     expect(sitemapAddresses()).toContain("/ask");
+  });
+});
+
+describe("the demo link (R-008, as amendment S-13 places it)", () => {
+  it("r008_ask_boris_links_its_demo_in_its_first_part", async () => {
+    const { html } = await page("/projects/ask-boris");
+    const first = html.slice(html.indexOf('aria-labelledby="status-title"'), html.indexOf('data-part="'));
+    expect(first).toContain('data-demo-link');
+    expect(first).toMatch(/href="\/ask"[^>]*data-demo-link|data-demo-link[^>]*href="\/ask"/);
+  });
+
+  it.each(["platform", "evals", "site", "odoo-copilot", "doc-intake", "incident-agent", "cross-shop"])("r008_no_demo_link_on %s", async (project) => {
+    expect((await page(`/projects/${project}`)).html).not.toContain("data-demo-link");
   });
 });

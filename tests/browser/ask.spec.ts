@@ -142,3 +142,20 @@ test("r050_waking_up_shows_the_seconds_and_why_then_r082_sends_the_held_question
   expect(seen).toEqual(["GET /v1/ready", "POST /v1/questions"]);
   await expect(page.locator("[data-why]")).toHaveCount(0);
 });
+
+test("r044_an_example_picked_fills_the_field_and_sends_no_question", async ({ page }) => {
+  const seen = record(page);
+  await page.locator("[data-example]").first().click();
+  await expect(page.locator("#question")).toHaveValue("Fixture example one?");
+  await expect(page.locator("[data-ask]")).toHaveAttribute("data-phase", "ready");
+  // The pick wakes the service (R-049) and spends nothing (R-044).
+  expect(seen).toEqual(["GET /v1/ready"]);
+});
+
+test("r044_opening_the_page_with_examples_sends_nothing", async ({ page }) => {
+  const seen = record(page);
+  await page.reload();
+  await expect(page.locator("[data-example]")).toHaveCount(3);
+  await page.waitForTimeout(500);
+  expect(seen).toEqual([]);
+});

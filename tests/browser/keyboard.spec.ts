@@ -58,3 +58,14 @@ test("r062_top_bar_tabs_reach_the_new_pages", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projects$/);
 });
+
+test("r016_slice_3_the_ask_page_by_chord_and_by_tab", async ({ page }) => {
+  await ready(page, "/");
+  await page.keyboard.press("g");
+  await page.keyboard.press("a");
+  await expect(page).toHaveURL(/\/ask$/);
+  await page.goto("/");
+  await tabTo(page, /^\d:ask$/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/ask$/);
+});
