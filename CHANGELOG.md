@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-09: what the Ask page may send, and when (slice 3, T-24)
+
+`lib/ask/machine.ts`, a pure function from (state, event) to the next state and at most one request, so every rule about sending is in one place the tests read. Nothing on the pages changes yet.
+
+- One ready check when the visitor first types or picks, and never again (R-049); nothing is sent on the page's own initiative, since no event but the visitor's starts a request (R-055).
+- "waking up" and "working" carry the moment they began, so the page can show the whole seconds waited (R-050 as amendment S-12 changes it); no second question while one waits or is answered.
+- A question sent while the service wakes is held and sent once when it is ready; if the ready check fails, nothing is sent and the page shows that the demo cannot be reached (R-082, S-12). A question sent after that is sent once (R-056).
+- An empty question, or one over 500 characters, is not sent, and the page says why (R-046); off the production site's origin nothing is ever sent (R-058).
+- A result's text becomes the assistant's turn; a question that could not be reached is not a turn (R-047).
+
 ## 2026-12-09: the Ask page's client, against the fake service (slice 3, T-23)
 
 The owner started slice 3 ("Start slice 3"). Nothing on the pages changes yet; the page itself is T-25.
