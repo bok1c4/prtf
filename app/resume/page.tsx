@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Carlito } from "next/font/google";
+import localFont from "next/font/local";
 import Container from "@/components/ui/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Prompt from "@/components/ui/Prompt";
@@ -24,9 +24,13 @@ export const metadata: Metadata = {
 
 /** The print font. A system font differs per OS in width, so the same text
     wraps differently and the one-page fit holds on one machine only. */
-const cvFont = Carlito({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+// Carlito, cut down and renamed "Resume Sans" as its licence asks
+// (app/fonts/README.md).
+const cvFont = localFont({
+  src: [
+    { path: "../fonts/ResumeSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/ResumeSans-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-cv",
 });
 

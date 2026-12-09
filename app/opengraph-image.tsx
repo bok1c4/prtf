@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { personal, positioning, SITE } from "@/data";
 
@@ -8,17 +10,9 @@ export const alt = SITE.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const FONT_URL =
-  "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/fonts/ttf/JetBrainsMono-Regular.ttf";
-
+/** JetBrains Mono Regular as TTF, from the repository (app/fonts/README.md). */
 async function loadFont() {
-  try {
-    const response = await fetch(FONT_URL);
-    if (!response.ok) return undefined;
-    return await response.arrayBuffer();
-  } catch {
-    return undefined;
-  }
+  return readFile(join(process.cwd(), "app/fonts/JetBrainsMono-Regular.ttf"));
 }
 
 export default async function OpenGraphImage() {
@@ -33,7 +27,7 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           backgroundColor: "#1d2021",
           color: "#ebdbb2",
-          fontFamily: font ? "JetBrains Mono" : "monospace",
+          fontFamily: "JetBrains Mono",
         }}
       >
         <div
@@ -128,16 +122,7 @@ export default async function OpenGraphImage() {
     ),
     {
       ...size,
-      fonts: font
-        ? [
-            {
-              name: "JetBrains Mono",
-              data: font,
-              style: "normal" as const,
-              weight: 400 as const,
-            },
-          ]
-        : undefined,
+      fonts: [{ name: "JetBrains Mono", data: font, style: "normal" as const, weight: 400 as const }],
     },
   );
 }
