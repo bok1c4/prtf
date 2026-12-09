@@ -10,6 +10,8 @@ export type Manifest = {
   workspace_dir?: string;
   /** A folder used as the results root instead of the results branch. */
   results_dir?: string;
+  /** A folder holding the other repositories instead of the fetched ones. */
+  repos_dir?: string;
 };
 
 export function readManifest(): Manifest {
@@ -19,4 +21,9 @@ export function readManifest(): Manifest {
 /** The folder holding the workspace's files for this build. */
 export function workspaceDir(manifest: Manifest = readManifest()): string {
   return manifest.workspace_dir ?? join(resolve(".workspace"), "main");
+}
+
+/** The folder holding one folder per other repository, by its name (R-074). */
+export function reposDir(manifest: Manifest = readManifest()): string {
+  return manifest.repos_dir ?? join(resolve(".workspace"), "repos");
 }

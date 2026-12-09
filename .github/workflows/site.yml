@@ -81,6 +81,7 @@ jobs:
           WORKSPACE_DIR: tests/fixtures/workspace
           RESULTS_DIR: tests/fixtures/results
           METRICS_DIR: tests/fixtures/metrics
+          REPOS_DIR: tests/fixtures/repos
       - run: npm test
       - name: Install the test browser
         run: npx playwright install --with-deps chromium

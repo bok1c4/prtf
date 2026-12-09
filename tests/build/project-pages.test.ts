@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 // R-003 to R-011, R-015 and R-019, checked on the site built from the
-// fixture workspace: `WORKSPACE_DIR=tests/fixtures/workspace npm run build`.
+// fixture workspace: `WORKSPACE_DIR=tests/fixtures/workspace REPOS_DIR=tests/fixtures/repos npm run build`.
 import { describe, expect, it } from "vitest";
 import { page } from "../support/built-page";
 

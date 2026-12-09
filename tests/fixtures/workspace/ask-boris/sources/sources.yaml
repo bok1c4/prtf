@@ -1,0 +1,18 @@
+# Fixture pin file, made up for the tests: two other repositories, whose
+# files are under tests/fixtures/repos (R-074). The commits are not real.
+
+sources:
+  - kind: repository
+    repository: bok1c4/portfolio-workspace
+    commit: "0000000000000000000000000000000000000001"
+    include: ["**/*.md"]
+  - kind: profile
+    path: ask-boris/sources/profile.md
+  - kind: other_repository
+    repository: bok1c4/cross-shop
+    commit: "1111111111111111111111111111111111111111"
+    include: ["README.md", "LEARNINGS.md", "docs/**/*.md"]
+  - kind: other_repository
+    repository: bok1c4/HTTP-Proxy
+    commit: "2222222222222222222222222222222222222222"
+    include: ["README.md"]

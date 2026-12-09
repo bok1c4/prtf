@@ -3,10 +3,11 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readManifest, workspaceDir, type Manifest } from "@/lib/build/manifest";
+import { readManifest, reposDir, workspaceDir, type Manifest } from "@/lib/build/manifest";
 import { listDocuments, readDocument, readStatusFile, type Document } from "./documents";
 import { REPOSITORY_URL, registerIds, renderMarkdown } from "./markdown";
 import { PROJECTS, readPurposes, type Project } from "./projects";
+import { listRepositories, type Repository } from "./repositories";
 import { readStatus, type Status } from "./status";
 
 type Data = {
@@ -16,6 +17,10 @@ type Data = {
   purposes: Record<Project, string | null>;
   statuses: Record<Project, Status>;
   knownIds: Set<string>;
+  /** The folder holding the other repositories, one folder each. */
+  repos: string;
+  /** The other repositories of the pin file, in its order (R-074). */
+  repositories: Repository[];
 };
 
 let cache: Data | undefined;
@@ -25,6 +30,7 @@ export function siteData(): Data {
   const manifest = readManifest();
   const root = workspaceDir(manifest);
   const documents = listDocuments(root);
+  const repos = reposDir(manifest);
   const read = (file: string) => (documents.some((d) => d.file === file) ? readDocument(root, documents, file) : "");
   cache = {
     manifest,
@@ -33,6 +39,8 @@ export function siteData(): Data {
     purposes: readPurposes(read("README.md")),
     statuses: Object.fromEntries(PROJECTS.map((p) => [p, readStatus(readStatusFile(root, documents, p))])) as Record<Project, Status>,
     knownIds: registerIds(read("shared/DECISIONS.md"), read("shared/CONTRACTS.md")),
+    repos,
+    repositories: listRepositories(root, repos),
   };
   return cache;
 }
