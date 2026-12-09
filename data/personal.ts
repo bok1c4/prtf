@@ -30,14 +30,14 @@ export const positioning: Positioning = {
   askLine:
     "Ask an agent about my work: it answers from my public repositories and documents, with citations. In English, 10 questions a day.",
   highlights: [
-    "NestJS, Go, and Rust services, with the React and Next.js frontends that consume them",
+    "LLM applications in production: a RAG agent with citations and a CI-gated eval set, live on this site, and the platform under it (model gateway, usage limits, tracing)",
     "In production at Fairphone (2025 – present): carbon accounting and critical-material traceability modules in Python and PostgreSQL",
     "DevOps with security in mind: deploying and managing services, hardened Linux servers, Docker, CI/CD, monitoring",
     "Building for the web since 2022, from frontend internships to contract engineering",
   ],
   summary: [
-    "Software engineer with a backend focus: Python, Go, Rust, and PostgreSQL. Building for the web since 2022.",
-    "I take features from stakeholder requirements to deployment, usually building something new while maintaining what is already in production, and I keep learning by building, at work and on my own projects. I build daily with AI coding agents (Claude Code, Codex) and verify every change myself.",
+    "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL, building for the web since 2022. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment.",
+    "In public I build and run a RAG agent with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
   ],
   university:
     "BSc Software Engineering, Singidunum University, Belgrade, alongside the work; a master's degree is planned after.",
@@ -47,7 +47,7 @@ export const positioning: Positioning = {
     "A good meal: pasta, or anything protein-rich.",
   ],
   contactLede:
-    "Looking for systems, networking, C++ or Rust roles, or backend, full-stack and AI engineering roles, full-time or part-time with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
+    "Looking for AI engineer and forward deployed engineer roles, and also systems, backend and full-stack roles, full-time or part-time with flexible working hours, remote friendly (CET), as a B2B contractor or an employee. Open to relocation within Europe for hybrid roles with a couple of office days a week. Email is the fastest way to reach me.",
   workingWith: [
     "Requirements gathered directly from the people who use the software, then turned into a scope both sides understand.",
     "Technical terms and trade-offs explained in plain language, so non-technical stakeholders can decide on priorities and timelines with the full picture.",
@@ -55,6 +55,16 @@ export const positioning: Positioning = {
     "Alongside the stakeholders from the first requirement to delivery, so what ships matches how they actually work.",
   ],
   principles: [
+    {
+      title: "Spec before code",
+      detail:
+        "Brief, spec and design are approved before any code, and every test names the requirement it proves.",
+    },
+    {
+      title: "Evaluate before shipping",
+      detail:
+        "Every AI feature ships with an eval set that gates the deploy, and every result is published, failed runs included.",
+    },
     {
       title: "Model the domain before the endpoints",
       detail:
@@ -64,16 +74,6 @@ export const positioning: Positioning = {
       title: "Design for failure",
       detail:
         "Acknowledgments, retries, and idempotent steps, so a crash midway becomes a retry instead of a data gap.",
-    },
-    {
-      title: "Measure the database",
-      detail:
-        "Query plans and real data volumes before optimizing. PostgreSQL usually has the answer.",
-    },
-    {
-      title: "Keep boundaries clear",
-      detail:
-        "Layers and services that can be understood, tested, and changed on their own.",
     },
     {
       title: "AI writes, I answer for it",
@@ -88,7 +88,7 @@ export const positioning: Positioning = {
   ],
   currently: [
     { label: "role", value: "Software Engineer" },
-    { label: "open to", value: "Systems, networking, C++ or Rust; also backend, full-stack, AI engineering · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
+    { label: "open to", value: "AI engineer and forward deployed engineer roles; also systems, backend, full-stack · full-time or part-time, flexible hours · remote friendly (CET) · relocation within Europe for hybrid roles · B2B contractor or employee" },
     { label: "based", value: "Belgrade, Serbia" },
     {
       label: "degree",
