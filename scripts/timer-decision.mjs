@@ -6,7 +6,8 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { buildNeeded } from "../lib/build/changed.mjs";
-import { parseRemoteHeads, REPOSITORY, RESULTS_BRANCH } from "./fetch-workspace.mjs";
+// Only modules with no package dependency: the `changed` job installs none.
+import { parseRemoteHeads, REPOSITORY, RESULTS_BRANCH } from "../lib/build/workspace-remote.mjs";
 
 const SITE = process.env.SITE_URL || "https://bok1c4.com";
 

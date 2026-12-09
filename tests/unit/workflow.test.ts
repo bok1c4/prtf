@@ -2,6 +2,7 @@
 // where this repository's code runs), with ADR-0006: the rules of the
 // site's workflow, read from the file itself.
 import { readdirSync, readFileSync } from "node:fs";
+import { dirname, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -96,5 +97,29 @@ describe("hosting settings", () => {
   it("r024_vercel_builds_nothing_from_git", () => {
     const config = JSON.parse(readFileSync("vercel.json", "utf8"));
     expect(config.git).toEqual({ deploymentEnabled: false });
+  });
+});
+
+describe("the timer's job installs nothing (R-020)", () => {
+  // The `changed` job runs scripts/timer-decision.mjs with Node alone, no
+  // `npm ci`. On 2026-12-09 an import of the `yaml` package reached it
+  // through scripts/fetch-workspace.mjs and the timer stopped deciding.
+  it("r020_the_timer_imports_only_node_built_ins_and_the_repositorys_own_files", () => {
+    const seen = new Set<string>();
+    const packages: string[] = [];
+    const walk = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      const text = readFileSync(file, "utf8");
+      for (const m of text.matchAll(/^\s*(?:import|export)\s[^"']*?from\s+["']([^"']+)["']/gm)) {
+        const spec = m[1];
+        if (spec.startsWith("node:")) continue;
+        if (spec.startsWith(".")) walk(resolve(dirname(file), spec));
+        else packages.push(`${spec} (from ${relative(process.cwd(), file)})`);
+      }
+    };
+    walk(resolve("scripts/timer-decision.mjs"));
+    expect(packages).toEqual([]);
+    expect(seen.size).toBeGreaterThan(1);
   });
 });

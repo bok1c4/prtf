@@ -23,22 +23,13 @@ import { join, posix, resolve } from "node:path";
 import { pagedRunIds } from "../lib/build/result-pages.mjs";
 import { isIncluded, PIN_FILE, readPins } from "../lib/build/repositories.mjs";
 
-export const REPOSITORY = "https://github.com/bok1c4/portfolio-workspace.git";
-export const RESULTS_BRANCH = "eval-results";
+import { parseRemoteHeads, REPOSITORY, RESULTS_BRANCH } from "../lib/build/workspace-remote.mjs";
+
+export { parseRemoteHeads, REPOSITORY, RESULTS_BRANCH };
 const ROOT = resolve(".workspace");
 
 function git(args, cwd) {
   return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim();
-}
-
-/** The commit each branch points at now, from `git ls-remote` output. */
-export function parseRemoteHeads(output) {
-  const heads = {};
-  for (const line of output.split("\n")) {
-    const [sha, ref] = line.trim().split(/\s+/);
-    if (sha && ref?.startsWith("refs/heads/")) heads[ref.slice("refs/heads/".length)] = sha;
-  }
-  return heads;
 }
 
 function siteCommit() {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09: the timer decides again
+
+The 6-hourly timer (R-020) failed at 11:32 UTC: its job runs `scripts/timer-decision.mjs` with Node alone, and since the other repositories were added (T-29) that script reached the `yaml` package through `scripts/fetch-workspace.mjs`. Found during the owner's monthly cost check (T-28).
+
+- The workspace's address, the results branch's name and the reader of `git ls-remote` move to `lib/build/workspace-remote.mjs`, which uses Node's built-ins only; the timer imports them from there, and `fetch-workspace.mjs` re-exports them.
+- A test walks the timer's imports and fails if any reaches a package.
+
 ## 2026-12-09: the home page tells visitors the agent exists
 
 Amendment S-15 in the workspace, approved by the owner with this wording ("Approve S-15").
