@@ -3,7 +3,17 @@ import { work, type WorkEntry } from "@/data/work";
 import { repositoryParts } from "@/lib/workspace/repository-page";
 import { repositoryByName, repositoryText, repositoryUrl, siteData } from "@/lib/workspace/site-data";
 
-type Card = { key: string; name: string; purpose: string; meta?: string; page?: string; repo?: string; demo?: string };
+type Card = {
+  key: string;
+  name: string;
+  purpose: string;
+  meta?: string;
+  page?: string;
+  repo?: string;
+  demo?: string;
+  /** For a project of several repositories: the page of each that is pinned (S-11). */
+  parts?: { name: string; page: string }[];
+};
 
 function cardOf(entry: WorkEntry): Card {
   if (entry.kind === "workspace") {
@@ -17,11 +27,20 @@ function cardOf(entry: WorkEntry): Card {
       page: `/projects/${entry.project}`,
     };
   }
+  if (entry.kind === "project") {
+    // One card for a project of several repositories, linking each pinned one's page (S-11).
+    const pinned = entry.repositories.map((name) => repositoryByName(name)).filter((r) => r !== undefined);
+    const lead = repositoryByName(entry.repositories[0]);
+    const purpose = (lead && repositoryParts(repositoryText(lead, "README.md")).purpose) ?? entry.purpose;
+    return { key: entry.name, name: entry.name, purpose, parts: pinned.map((r) => ({ name: r.name, page: `/projects/${r.slug}` })) };
+  }
   if (entry.kind === "repository") {
     const pinned = repositoryByName(entry.repository);
     if (!pinned) {
-      // Not in the pin file: a card with the sentence written in data/work.ts (S-5).
-      return { key: entry.name, name: entry.name, purpose: entry.purpose, repo: `https://github.com/bok1c4/${entry.repository}`, demo: entry.demo };
+      // Not in the pin file: a card with the sentence written in data/work.ts
+      // (S-5), and no repository link while the repository is private (S-11).
+      const repo = entry.private ? undefined : `https://github.com/bok1c4/${entry.repository}`;
+      return { key: entry.name, name: entry.name, purpose: entry.purpose, repo, demo: entry.demo };
     }
     // Pinned: its page, and the sentence its page opens with (R-071, S-10).
     const purpose = repositoryParts(repositoryText(pinned, "README.md")).purpose ?? entry.purpose;
@@ -35,7 +54,7 @@ function cardOf(entry: WorkEntry): Card {
  * entry in data/work.ts fails the build rather than going unlisted.
  */
 function checkEveryPinIsShown() {
-  const listed = work.flatMap((c) => c.entries.flatMap((e) => (e.kind === "repository" ? [e.repository] : [])));
+  const listed = work.flatMap((c) => c.entries.flatMap((e) => (e.kind === "repository" ? [e.repository] : e.kind === "project" ? e.repositories : [])));
   for (const repo of siteData().repositories) {
     const times = listed.filter((name) => name === repo.name).length;
     if (times !== 1) throw new Error(`${repo.repository} is pinned but listed ${times} times in data/work.ts`);
@@ -74,6 +93,9 @@ export default function WorkList({ headingLevel = 3 }: { headingLevel?: 2 | 3 })
                     {c.demo && (
                       <SmartLink href={c.demo} external className="link-inline inline-block py-1 text-[13px]">live demo</SmartLink>
                     )}
+                    {c.parts?.map((part) => (
+                      <SmartLink key={part.page} href={part.page} className="link-inline inline-block py-1 text-[13px]" data-part-page={part.name}>{part.name}</SmartLink>
+                    ))}
                   </div>
                   <p className="mt-1 max-w-[80ch] text-[14px] leading-relaxed text-ink-2">{c.purpose}</p>
                 </li>

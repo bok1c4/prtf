@@ -1,4 +1,4 @@
-# Fixture pin file, made up for the tests: three other repositories, whose
+# Fixture pin file, made up for the tests: five other repositories, whose
 # files are under tests/fixtures/repos (R-074). The commits are not real.
 
 sources:
@@ -19,4 +19,14 @@ sources:
   - kind: other_repository
     repository: bok1c4/PGPKeyTypeDetector
     commit: "3333333333333333333333333333333333333333"
+    include: ["README.md"]
+  # Two of Insightify's three repositories; Insightify itself is not pinned
+  # in the fixture (S-11).
+  - kind: other_repository
+    repository: bok1c4/website-scraper
+    commit: "4444444444444444444444444444444444444444"
+    include: ["README.md"]
+  - kind: other_repository
+    repository: bok1c4/Message-Queue
+    commit: "5555555555555555555555555555555555555555"
     include: ["README.md"]
