@@ -7,7 +7,7 @@ import { readManifest, reposDir, workspaceDir, type Manifest } from "@/lib/build
 import { listDocuments, readDocument, readStatusFile, type Document } from "./documents";
 import { REPOSITORY_URL, registerIds, renderMarkdown } from "./markdown";
 import { PROJECTS, readPurposes, type Project } from "./projects";
-import { listRepositories, type Repository } from "./repositories";
+import { listRepositories, readRepositoryFile, repositoryAddress, type Repository } from "./repositories";
 import { readStatus, type Status } from "./status";
 
 type Data = {
@@ -110,4 +110,63 @@ export function disclosures(project: Project): { html: string; file: string } | 
   const path = join(siteData().root, file);
   if (!existsSync(path)) return undefined;
   return { html: renderPart(readFileSync(path, "utf8"), file), file };
+}
+
+// The owner's other repositories (R-071, R-072, R-074).
+
+export type { Repository };
+
+/** The repository on GitHub. */
+export function repositoryUrl(repo: Repository): string {
+  return `https://github.com/${repo.repository}`;
+}
+
+/** A listed file on GitHub at the pinned commit (R-072). */
+export function repositoryFileUrl(repo: Repository, file: string): string {
+  return `${repositoryUrl(repo)}/blob/${repo.commit}/${file}`;
+}
+
+export function repositoryBySlug(slug: string): Repository | undefined {
+  return siteData().repositories.find((r) => r.slug === slug);
+}
+
+/** The pinned repository of this name ("HTTP-Proxy"), if it is pinned. */
+export function repositoryByName(name: string): Repository | undefined {
+  return siteData().repositories.find((r) => r.name === name);
+}
+
+/** The repository and file whose page is at this address. */
+export function repositoryFileAt(address: string): { repo: Repository; file: string } | undefined {
+  for (const repo of siteData().repositories) {
+    const file = repo.files.find((f) => repositoryAddress(repo.slug, f) === address);
+    if (file) return { repo, file };
+  }
+  return undefined;
+}
+
+export function repositoryText(repo: Repository, file: string): string {
+  return readRepositoryFile(siteData().repos, repo, file);
+}
+
+/** The file's first level-one heading, or its name. */
+export function repositoryFileTitle(repo: Repository, file: string): string {
+  return repositoryText(repo, file).match(/^# (.+)$/m)?.[1]?.trim() ?? file.split("/").pop()!.replace(/\.md$/, "");
+}
+
+/**
+ * Text of a repository's file rendered as a workspace document is (R-010,
+ * R-064): links to its other listed files lead to their pages, any other
+ * link to the repository on GitHub at the pinned commit (R-013 as S-2 adds).
+ */
+export function renderRepositoryPart(repo: Repository, text: string, file: string): string {
+  return renderMarkdown(text, {
+    file,
+    commit: repo.commit,
+    addresses: new Map(repo.files.map((f) => [f, repositoryAddress(repo.slug, f)])),
+    knownIds: new Set(),
+    // Only the listed files are fetched; a path with an extension is taken
+    // to be a file, anything else a folder.
+    exists: (path) => /\.[a-z0-9]+$/i.test(path),
+    repositoryUrl: repositoryUrl(repo),
+  });
 }

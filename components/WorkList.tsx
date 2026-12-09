@@ -1,6 +1,7 @@
 import SmartLink from "@/components/ui/SmartLink";
 import { work, type WorkEntry } from "@/data/work";
-import { siteData } from "@/lib/workspace/site-data";
+import { repositoryParts } from "@/lib/workspace/repository-page";
+import { repositoryByName, repositoryText, repositoryUrl, siteData } from "@/lib/workspace/site-data";
 
 type Card = { key: string; name: string; purpose: string; meta?: string; page?: string; repo?: string; demo?: string };
 
@@ -16,7 +17,29 @@ function cardOf(entry: WorkEntry): Card {
       page: `/projects/${entry.project}`,
     };
   }
+  if (entry.kind === "repository") {
+    const pinned = repositoryByName(entry.repository);
+    if (!pinned) {
+      // Not in the pin file: a card with the sentence written in data/work.ts (S-5).
+      return { key: entry.name, name: entry.name, purpose: entry.purpose, repo: `https://github.com/bok1c4/${entry.repository}`, demo: entry.demo };
+    }
+    // Pinned: its page, and the sentence its page opens with (R-071, S-10).
+    const purpose = repositoryParts(repositoryText(pinned, "README.md")).purpose ?? entry.purpose;
+    return { key: entry.name, name: entry.name, purpose, page: `/projects/${pinned.slug}`, repo: repositoryUrl(pinned), demo: entry.demo };
+  }
   return { key: entry.name, name: entry.name, purpose: entry.purpose, meta: entry.period, page: entry.page, repo: entry.repo, demo: entry.demo };
+}
+
+/**
+ * R-070, R-074: every pinned repository is shown, once. A pin with no
+ * entry in data/work.ts fails the build rather than going unlisted.
+ */
+function checkEveryPinIsShown() {
+  const listed = work.flatMap((c) => c.entries.flatMap((e) => (e.kind === "repository" ? [e.repository] : [])));
+  for (const repo of siteData().repositories) {
+    const times = listed.filter((name) => name === repo.name).length;
+    if (times !== 1) throw new Error(`${repo.repository} is pinned but listed ${times} times in data/work.ts`);
+  }
 }
 
 /**
@@ -25,6 +48,7 @@ function cardOf(entry: WorkEntry): Card {
  */
 export default function WorkList({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
+  checkEveryPinIsShown();
   return (
     <div className="space-y-8" data-work>
       {work.map((category) => (
