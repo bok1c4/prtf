@@ -1,0 +1,36 @@
+// T-25: the "Ask" page as built, before any script runs. R-042, R-043.
+import { describe, expect, it } from "vitest";
+import { sitemapAddresses } from "@/app/sitemap";
+import { page } from "../support/built-page";
+
+describe("the Ask page", () => {
+  it("r042_a_field_and_a_control_to_send", async () => {
+    const { status, html } = await page("/ask");
+    expect(status).toBe(200);
+    expect(html).toMatch(/<textarea[^>]*id="question"/);
+    expect(html).toContain("data-send");
+  });
+
+  it("r043_the_limit_before_any_question", async () => {
+    const { text } = await page("/ask");
+    expect(text).toContain("10 questions a day, shared with every demo on the site.");
+    expect(text).toContain("A follow-up counts as a question.");
+    expect(text).toContain("The count starts again at 00:00 UTC.");
+  });
+
+  it("r043_english_only_about_the_owners_work_and_not_kept", async () => {
+    const { text } = await page("/ask");
+    expect(text).toContain("It answers in English, and only about Boris's work.");
+    expect(text).toContain("The conversation is not kept");
+  });
+
+  it("r043_links_to_the_eval_results_and_privacy", async () => {
+    const { html } = await page("/ask");
+    expect(html).toContain('href="/projects/ask-boris/evals"');
+    expect(html).toContain('href="/privacy"');
+  });
+
+  it("r018_the_sitemap_lists_it", () => {
+    expect(sitemapAddresses()).toContain("/ask");
+  });
+});

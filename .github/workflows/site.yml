@@ -82,6 +82,8 @@ jobs:
           RESULTS_DIR: tests/fixtures/results
           METRICS_DIR: tests/fixtures/metrics
           REPOS_DIR: tests/fixtures/repos
+          NEXT_PUBLIC_ASK_SERVICE: http://127.0.0.1:8787
+          NEXT_PUBLIC_SITE_ORIGIN: http://127.0.0.1:4173
       - run: npm test
       - name: Install the test browser
         run: npx playwright install --with-deps chromium

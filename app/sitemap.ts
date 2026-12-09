@@ -17,6 +17,7 @@ export function sitemapAddresses(): string[] {
     ...PROJECTS.map((project) => `/projects/${project}`),
     "/system",
     "/privacy",
+    "/ask",
     `/projects/${tokos.slug}`,
     ...siteData().documents.map((doc) => doc.address),
     // The other repositories' pages and their files (R-018 as changed by S-2).
