@@ -21,7 +21,7 @@ This site is the `site` project of the public repository `bok1c4/portfolio-works
 - **Next.js 15** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** via `@import "tailwindcss"` in `app/globals.css` (no `tailwind.config`, no shadcn/ui)
 - **Bun** for local development; **npm + Node LTS** inside Docker
-- `next/font/google` (JetBrains Mono for the site, Carlito for the printed CV only), `next/og` for the Open Graph image and favicon, `@vercel/analytics`
+- `next/font/local` with the fonts kept in `app/fonts/` (JetBrains Mono for the site and the share image, Carlito renamed "Resume Sans" for the printed CV only; sources and licences in `app/fonts/README.md`), so a build fetches no font, `next/og` for the Open Graph image and favicon, `@vercel/analytics`
 
 ## Commands
 

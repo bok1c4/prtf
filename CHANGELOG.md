@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09: fonts kept in the repository, so a build fetches none
+
+Builds failed now and then with `Cannot read properties of null (reading '1')` from `next/font/google` when Google Fonts did not answer; each was rerun by hand. The fonts are now files in `app/fonts/`, loaded with `next/font/local`. Nothing a visitor sees changes.
+
+- JetBrains Mono for every page, one variable file for weights 100 to 800, cut down to the Latin and Latin Extended characters Google Fonts served the site before (47 KB, against 43 KB from Google).
+- Carlito for the printed CV, cut down the same way and renamed "Resume Sans" inside the font, since its licence reserves the name "Carlito" for unmodified copies.
+- The share image (`app/opengraph-image.tsx`) reads a TTF of JetBrains Mono Regular from the same folder instead of downloading one from GitHub at build time.
+- `app/fonts/README.md` records the source commit of `google/fonts`, the command that cut each file, and both SIL Open Font Licences, which the repository's MIT licence does not cover.
+
 ## 2026-12-09: a page for each of the other repositories
 
 T-31 of the workspace's site design; R-071 to R-075 and R-077 as changed by amendment S-10, approved by the owner ("Approve S-10").

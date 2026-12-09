@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
@@ -8,9 +8,11 @@ import KeyboardNav from "@/components/KeyboardNav";
 import Footer from "@/components/Footer";
 import { personal, SITE } from "@/data";
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+// JetBrains Mono, kept in the repository (app/fonts/README.md), so a build
+// fetches no font.
+const mono = localFont({
+  src: "./fonts/JetBrainsMono-wght.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
 });
