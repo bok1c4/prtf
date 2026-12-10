@@ -1,4 +1,8 @@
-# Boris Nikolić, portfolio
+# prtf
+
+Source of bok1c4.com: a terminal-style portfolio, exported as static files. Next.js 15, React 19, TypeScript.
+
+`web` · `Next.js 15` `React 19` `TypeScript` · [![site](https://github.com/bok1c4/prtf/actions/workflows/site.yml/badge.svg)](https://github.com/bok1c4/prtf/actions/workflows/site.yml) · [bok1c4.com](https://bok1c4.com)
 
 Personal portfolio with a terminal look: JetBrains Mono, a gruvbox dark palette, tmux-style tabs, a lualine-style status line, and an interactive shell. Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4. Live at https://bok1c4.com.
 
