@@ -180,6 +180,11 @@
     line-height: 1.5;
     letter-spacing: 0.02em;
     white-space: nowrap;
+    /* A long title, such as a document's path, is cut short and does not
+       widen the page on a narrow screen (R-061). */
+    max-width: calc(100% - 1.8rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Shell prompt line: user@host:path$ command */
