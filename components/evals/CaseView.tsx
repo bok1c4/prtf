@@ -105,26 +105,30 @@ export default function CaseView({ c, judged }: { c: Case; judged?: (check: Chec
               {c.output.citations && (
                 <>
                   <p className="mt-2">Citations: {c.output.citations.length === 0 ? "none" : ""}</p>
-                  <ol className="mt-1 list-decimal space-y-1 pl-6">
-                    {c.output.citations.map((cit, i) => (
-                      <li key={i}>
-                        <Source value={cit.source} />
-                        {cit.text !== undefined && <p className="mt-1 text-ink-2">{cit.text}</p>}
-                      </li>
-                    ))}
-                  </ol>
+                  {c.output.citations.length > 0 && (
+                    <ol className="mt-1 list-decimal space-y-1 pl-6">
+                      {c.output.citations.map((cit, i) => (
+                        <li key={i}>
+                          <Source value={cit.source} />
+                          {cit.text !== undefined && <p className="mt-1 text-ink-2 [overflow-wrap:anywhere]">{cit.text}</p>}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </>
               )}
               {c.output.sources && (
                 <>
                   <p className="mt-1">Sources, in the order returned:</p>
-                  <ol className="mt-1 list-decimal space-y-1 pl-6">
-                    {c.output.sources.map((s, i) => (
-                      <li key={i}>
-                        <Source value={s} />
-                      </li>
-                    ))}
-                  </ol>
+                  {c.output.sources.length > 0 && (
+                    <ol className="mt-1 list-decimal space-y-1 pl-6">
+                      {c.output.sources.map((s, i) => (
+                        <li key={i}>
+                          <Source value={s} />
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </>
               )}
             </div>

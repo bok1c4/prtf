@@ -180,6 +180,11 @@
     line-height: 1.5;
     letter-spacing: 0.02em;
     white-space: nowrap;
+    /* A long title, such as a document's path, is cut short and does not
+       widen the page on a narrow screen (R-061). */
+    max-width: calc(100% - 1.8rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Shell prompt line: user@host:path$ command */
@@ -459,7 +464,6 @@
 .doc tr:target { background: var(--highlight-soft); }
 .doc blockquote { border-left: 3px solid var(--line-strong); padding-left: 1em; color: var(--muted); }
 .doc tr[id] { scroll-margin-top: 4rem; }
-.doc td:first-child { white-space: nowrap; min-width: 0; }
 .doc .diagram { margin: 1em 0; overflow-x: auto; }
 .doc .diagram svg { max-width: 100%; height: auto; }
 .doc .diagram summary { cursor: pointer; font-size: 13px; color: var(--muted); }

@@ -60,7 +60,8 @@ export function documentFile(file: string): Document | undefined {
 /** The file's first level-one heading, or its name. */
 export function documentTitle(doc: Document): string {
   const text = readDocument(siteData().root, siteData().documents, doc.file);
-  return text.match(/^# (.+)$/m)?.[1]?.trim() ?? doc.file.split("/").pop()!.replace(/\.md$/, "");
+  // A title is shown as plain text, so the backticks of code in it are dropped.
+  return text.match(/^# (.+)$/m)?.[1]?.replace(/`/g, "").trim() ?? doc.file.split("/").pop()!.replace(/\.md$/, "");
 }
 
 export function renderDocument(doc: Document): string {

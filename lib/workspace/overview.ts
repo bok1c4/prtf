@@ -32,11 +32,15 @@ export function decisions(root: string, documents: Document[], project: string):
     .filter((d) => d.file.startsWith(`${project}/docs/adr/`))
     .map((d) => {
       const text = readDocument(root, documents, d.file);
-      const title = (text.match(/^# (.+)$/m)?.[1] ?? d.file).replace(/^ADR-\d+:\s*/, "");
+      const title = (text.match(/^# (.+)$/m)?.[1] ?? d.file).replace(/^ADR-\d+:\s*/, "").replace(/`/g, "");
       const body = section(text, /^Decision$/) ?? "";
       const first = body.split(/\n\n/)[0].replace(/\s+/g, " ").trim();
-      const sentence = first.match(/^.*?\.(\s|$)/)?.[0]?.trim() ?? "";
-      // A decision whose first sentence leads into a list or a block is left to its page.
+      // A decision that opens with a list, a table, a quote, a heading or a
+      // code block has no first sentence: "1." alone would be shown as an
+      // empty list. It is left to its page.
+      const block = /^((\d+[.)]|[-*+]|#{1,6})(\s|$)|>|\||```|~~~)/.test(first);
+      const sentence = block ? "" : first.match(/^.*?\.(\s|$)/)?.[0]?.trim() ?? "";
+      // So is a decision whose first sentence leads into a list or a block.
       return { title, decision: sentence.endsWith(":") ? "" : sentence, address: d.address, file: d.file };
     });
 }
