@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18: Scout under AI systems
+
+At the owner's word on 2026-12-18 (workspace site P-023): Scout is public, micro1 may be named on the portfolio ("Name micro1"), and the portfolio follows it.
+
+- Work's AI systems category has a Scout card (`data/work.ts`), with the first sentence of its README's "What it is", which names micro1's Helix platform. Once ask-boris's pin file lists `bok1c4/scout` (workspace P-023), the card links its page, made of its README at the pinned commit.
+- No CV changes.
+
 ## 2026-12-09: five CVs, the AI one at /resume
 
 Amendment S-17 in the workspace, approved by the owner ("Approve S-17").
