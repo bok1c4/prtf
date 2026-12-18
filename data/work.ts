@@ -118,6 +118,7 @@ export const work: WorkCategory[] = [
       ws("odoo-copilot"),
       ws("doc-intake"),
       ws("incident-agent"),
+      readme("Scout", "scout", "Scout is a local web tool that decides which merged GitHub pull request to turn into the next software-engineering task for training and evaluating AI models on micro1's Helix platform, where I write such tasks."),
       { kind: "project", name: "Insightify", repositories: ["Insightify", "website-scraper", "Message-Queue"], purpose: problem("insightify") },
       readme("SnapSyncAi: AI image-editing SaaS", "SnapSyncAi", problem("snapsyncai"), undefined, true),
     ],
