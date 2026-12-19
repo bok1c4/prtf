@@ -83,7 +83,7 @@ describe("the five CVs (S-17)", () => {
   it("s18_no_workspace_entry_no_counts_and_none_of_the_four", async () => {
     for (const cv of cvs) {
       const { text } = await page(cv.path);
-      expect(text, cv.path).not.toMatch(/portfolio-workspace: seven projects|\{counts\}|merged pull requests/);
+      expect(text, cv.path).not.toMatch(/portfolio-workspace: seven projects|\{counts\}|\d[\d,]* merged pull requests/);
       const listed = [...cv.projects.map((p) => `${p.title} ${p.rest}`), cv.also ?? ""].join(" ");
       expect(listed, cv.slug).not.toMatch(/toy_store|rpg-campaign-manager|rootkit|fp-arena/i);
     }
@@ -126,5 +126,36 @@ describe("the hero follows the AI CV (R-002 as S-17 changes it)", () => {
     expect(`${positioning.taglineLead} · ${positioning.taglineFocus}`).toBe("Software Engineer · AI Engineer · Forward Deployed Engineer");
     expect(home).toContain("AI Engineer · Forward Deployed Engineer");
     expect(home).toContain("For AI engineer and forward deployed engineer roles · also systems, backend and full-stack");
+  });
+});
+
+// The owner's request of 2026-12-19, relayed: micro1 is the newest role, on
+// the site's Experience and on every CV (naming micro1 approved 2026-12-18,
+// workspace site P-023). Nothing claims a task was accepted.
+describe("the micro1 role", () => {
+  it("micro1_is_the_newest_role_in_experience", async () => {
+    const { roles } = await import("@/data/experience");
+    expect(roles[0].company).toBe("micro1");
+    expect(roles[1].company).toBe("Fairphone");
+    expect((await page("/")).text).toContain("Software Engineering Task Author, AI training (contract)");
+  });
+
+  it.each(cvs.map((cv) => [cv.slug, cv]))("micro1_is_the_first_role_on_the_%s_cv", async (_slug, cv) => {
+    expect(cv.experience[0].heading).toBe("Software Engineering Task Author, AI training (contract) · micro1");
+    expect(cv.experience[1].heading).toContain("Fairphone");
+    expect((await page(cv.path)).text).toContain("· micro1");
+  });
+
+  it("the_tasks_projects_are_named_without_status", async () => {
+    const { roles } = await import("@/data/experience");
+    const line = "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.";
+    expect(roles[0].highlights[1]).toBe(line);
+    for (const cv of cvs) expect(cv.experience[0].bullets[1]).toBe(line);
+  });
+
+  it("no_claim_that_a_task_was_accepted", async () => {
+    const { roles } = await import("@/data/experience");
+    const text = [...roles[0].highlights, ...cvs.flatMap((cv) => cv.experience[0].bullets)].join(" ");
+    expect(text).not.toMatch(/accepted|approved|submitted|dropped|shipped tasks|\d+ tasks|#\d+/i);
   });
 });

@@ -49,6 +49,15 @@ export const cvs: Cv[] = [
     ],
     experience: [
       {
+        heading: "Software Engineering Task Author, AI training (contract) · micro1",
+        period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+        bullets: [
+          "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one, set so cheap models fail and frontier models pass only sometimes.",
+          "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+          "Built Scout, a local tool for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+        ],
+      },
+      {
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
         bullets: [
@@ -117,6 +126,15 @@ export const cvs: Cv[] = [
       ["Build and ops", "Make, CMake, sanitizers, Docker, GitHub Actions, GitLab CI, Railway, Neon (on AWS), Cloudflare Workers, Azure (university), Prometheus, Grafana, OpenTelemetry"],
     ],
     experience: [
+      {
+        heading: "Software Engineering Task Author, AI training (contract) · micro1",
+        period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+        bullets: [
+          "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one, set so cheap models fail and frontier models pass only sometimes.",
+          "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+          "Built Scout, a local tool for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+        ],
+      },
       {
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
@@ -193,6 +211,15 @@ export const cvs: Cv[] = [
     ],
     experience: [
       {
+        heading: "Software Engineering Task Author, AI training (contract) · micro1",
+        period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+        bullets: [
+          "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one, set so cheap models fail and frontier models pass only sometimes.",
+          "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+          "Built Scout, a local tool for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+        ],
+      },
+      {
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
         bullets: [
@@ -264,6 +291,15 @@ export const cvs: Cv[] = [
     ],
     experience: [
       {
+        heading: "Software Engineering Task Author, AI training (contract) · micro1",
+        period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+        bullets: [
+          "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one, set so cheap models fail and frontier models pass only sometimes.",
+          "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+          "Built Scout, a local tool for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+        ],
+      },
+      {
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
         bullets: [
@@ -332,6 +368,15 @@ export const cvs: Cv[] = [
       ["Platforms", "Vercel, Heroku and Supabase (all on AWS), Cloudflare, Firebase, GitHub Pages, Railway, Azure (university), Docker, Nginx, Linux"],
     ],
     experience: [
+      {
+        heading: "Software Engineering Task Author, AI training (contract) · micro1",
+        period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+        bullets: [
+          "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one, set so cheap models fail and frontier models pass only sometimes.",
+          "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+          "Built Scout, a local tool for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+        ],
+      },
       {
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, OWL, PostgreSQL, GitLab",
