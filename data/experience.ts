@@ -3,6 +3,21 @@ import type { Education, Role } from "@/types";
 /** Newest first, wording as on the CV. */
 export const roles: Role[] = [
   {
+    // The owner's request of 2026-12-19 (naming micro1 approved 2026-12-18,
+    // workspace site P-023); title and start month confirmed by the owner.
+    title: "Software Engineering Task Author, AI training (contract)",
+    company: "micro1",
+    period: "Dec 2026 – Present",
+    meta: "Remote",
+    highlights: [
+      "Turn merged pull requests from open-source projects into tasks for training and evaluating AI coding agents: a Docker environment at the bug's commit, the reference fix, and hidden tests that accept any correct fix and reject a wrong one.",
+      "Built tasks from pull requests in Scalar (two), Lexical, JupyterLab, Cytoscape Web, Storyblok Monoblok, Jodit, Mozilla pdf.js, Apache Superset, Apache Airflow and react-jsonschema-form.",
+      "Each task has to sit in a difficulty band: cheap models must fail and frontier models pass only sometimes. Each one goes through automated checks, probes, model runs, peer review and manager review.",
+      "Built Scout, a local tool and pipeline for choosing which pull requests are worth the effort: a watch over about 250 repositories, a mechanical screen, a Docker spike and a cheap-model kill test.",
+    ],
+    note: "Contract work; details limited by agreement.",
+  },
+  {
     title: "Software Developer (B2B contract)",
     company: "Fairphone",
     period: "2025 – Present",
