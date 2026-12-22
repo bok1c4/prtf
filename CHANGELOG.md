@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-22
+
+- CVs in both languages: added the micro1 role, AI Trainer, Software Engineering (contract), from December 2026, after Kibnet and Fairphone. At the owner's request it describes the work only as far as the agreement allows, so it repeats what Scout's public README and the blog already say and names no task, source project or internal rule. PDFs printed again.
+- `/system` is replaced by a blog article in both languages, "how my projects work together", which starts by saying what the projects are and follows one invoice through them. The owner asked for it: a page headed "System" explained nothing. `/system` leads to the article, the projects lists link it, and the shared documents keep their addresses. Follows S-21 in the workspace, approved by the owner the same day.
+- Blog: an article in both languages on why ask-boris was retired: an experiment in what free AI models can do, what the 52 recorded runs showed, and why the studio's assistant searches its own database instead. It names what the new assistant does worse and what has not been measured. The section on the runs now also says that the same questions were used for tuning and that some rules were loosened. The line on the retired project links the article.
+- Blog: what was designed and built is also shown inside the articles on its topic: Doc Intake (automation), Odoo Copilot (AI in daily work), the evals of ask-boris (checks before going live), the platform and the Incident Agent idea (architecture). Each says whether it is finished, being built or only an idea.
+- Follows amendment S-20 of the workspace's spec, approved by the owner today:
+  - Every page's footer links the projects and the privacy note.
+  - Serbian pages declare `sr-Latn` in the file itself (`scripts/serbian-lang.mjs`, after every build), and every page that exists in both languages names the other.
+  - Below the projects, one line names ask-boris as retired and links its page. Its page and eval results are back in the sitemap.
+  - Removed the code nothing shows any more: the shell, the old home sections, the status line and the Ask client, with their tests and the fake service. `/ask` still forwards.
+  - Tests name the requirement they prove.
+- CVs in both languages: the GHG entry says the module was built, and Odoo is named without versions. PDFs printed again.
+- CVs in both languages: removed the dashboard load time at the owner's request and added the volume both Fairphone modules process: roughly 12–15 million records in total, including 5+ million posted journal lines for 2025 (corrected the same day from "5+ million records per reporting period").
+- Home: the studio link is shown as "Coming soon" and the sentence about the studio's assistant is hidden until the studio site is hosted. Setting `NEXT_PUBLIC_KIBNET_URL` at build time turns both on.
+- Privacy article, both languages: it now describes what a client can have set up on their own equipment instead of machines the studio runs, with a new section on Linux and Windows virtual machines and scripts.
+- README rewritten for the current site: both languages, the blog, the retired Ask page, ten CVs and how to run it.
+- Blog: added an article in both languages on analyzing GitHub pull requests for AI training tasks, with an interactive candidate review.
+- Blog, both languages: two new articles, on checking what a VPN does when it fails and on moving data without gaps or duplicates, and a section on rehearsing offline signing in the privacy article. Drawn from the owner's own notes, in general terms, with no client details.
+
+## 2026-12-21
+
+- Reworked the portfolio around Boris, selected work and Kibnet. Added a Serbian journal, article metadata and a static knowledge export.
+- Added an animated blog workstation with interactive IDE, SSH/VM and Whonix/Tor monitors and a three-step local simulation.
+- Refined the monitors into a Whonix browser window, a Git review, and a Hugging Face model plus service and test dashboard.
+- Updated the blog scene with a routing terminal, Neovim and LazyGit, Claude Code and OpenCode sessions, and a clickable GrapheneOS phone.
+- Organized the project archive by problem. Added approach and outcome summaries and a Portfolio Workspace page that lists the seven component projects.
+- Listed portfolio projects directly by category and introduced a site-wide Ask Boris conversation bubble.
+
 ## 2026-12-18: Scout under AI systems
 
 At the owner's word on 2026-12-18 (workspace site P-023): Scout is public, micro1 may be named on the portfolio ("Name micro1"), and the portfolio follows it.

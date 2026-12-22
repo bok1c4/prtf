@@ -1,0 +1,21 @@
+.setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding: .85rem; background: var(--diagram-canvas); }
+.setup h4 { margin-bottom: .4rem; }
+.separated { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.process, .common { display: grid; gap: .3rem; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--canvas-2); overflow-wrap: anywhere; }
+.process span, .common span { color: var(--highlight); font: .72rem/1.35 var(--font-mono); }
+.process strong, .common strong { font-size: .85rem; }
+.common { grid-column: 1 / -1; border-style: dashed; }
+.actions { padding: .85rem; border-top: 1px solid var(--line); }
+.comparisonDrawer { width: min(100%, 630px); }
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.outcomes > div { min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--canvas-2); }
+.outcomes dl { margin-block: .55rem; }
+.outcomes dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .35rem; padding-block: .25rem; border-bottom: 1px solid var(--line); font-size: .8rem; overflow-wrap: anywhere; }
+.outcomes dt { color: var(--muted); }
+.outcomes dd { margin: 0; font-weight: 650; }
+.outcomes [data-state="ok"] { color: var(--highlight); }
+.outcomes [data-state="attention"] { color: var(--accent); }
+.observation { padding: .55rem 0; }
+@media (max-width: 540px) {
+  .setup, .outcomes { grid-template-columns: minmax(0, 1fr); }
+}

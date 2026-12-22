@@ -1,8 +1,13 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { localizedPath } from "@/data/locale";
 import Container from "@/components/ui/Container";
 import SmartLink from "@/components/ui/SmartLink";
 import { personal, SITE } from "@/data";
 
 export default function Footer() {
+  const sr = /^\/sr(?:\/|$)/.test(usePathname());
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line print:hidden">
@@ -10,11 +15,7 @@ export default function Footer() {
         width="full"
         className="flex flex-col gap-3 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
       >
-        <p>
-          <span className="text-gb-green">{personal.handle}</span>
-          <span className="text-muted">:~$ </span>
-          echo &quot;© {year} {personal.name}&quot;
-        </p>
+        <p>© {year} {personal.name}</p>
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
           {personal.links.map((link) => (
             <li key={link.href}>
@@ -25,17 +26,22 @@ export default function Footer() {
           ))}
           <li>
             <a href={`mailto:${personal.email}`} className="link-inline">
-              email
+              {sr ? "mejl" : "email"}
             </a>
           </li>
           <li>
             <SmartLink href={SITE.repo} external className="link-inline">
-              source
+              {sr ? "izvorni kod" : "source"}
             </SmartLink>
           </li>
           <li>
-            <SmartLink href="/privacy" className="link-inline">
-              privacy
+            <SmartLink href={localizedPath(sr ? "sr" : "en", "/projects")} className="link-inline">
+              {sr ? "projekti" : "projects"}
+            </SmartLink>
+          </li>
+          <li>
+            <SmartLink href={localizedPath(sr ? "sr" : "en", "/privacy")} className="link-inline">
+              {sr ? "privatnost" : "privacy"}
             </SmartLink>
           </li>
         </ul>
