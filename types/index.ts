@@ -13,39 +13,6 @@ export interface PersonalInfo {
   links: Link[];
 }
 
-export interface Principle {
-  title: string;
-  detail: string;
-}
-
-export interface Fact {
-  label: string;
-  value: string;
-}
-
-export interface Positioning {
-  /** Hero tagline, split so the second half can carry the accent color. */
-  taglineLead: string;
-  taglineFocus: string;
-  /** The roles the owner wants, in the owner's wording (workspace OQ-050):
-   *  the hero's second line and the CV's headline (R-002, R-079). */
-  roleLine: string;
-  subline: string;
-  /** Hero bullets, all taken from the CV summary and experience. */
-  /** S-15: the line in the hero telling a visitor the agent exists; the owner's approved wording. */
-  askLine: string;
-  highlights: string[];
-  /** The CV summary, used by About and by /resume. */
-  summary: string[];
-  university: string;
-  person: string[];
-  /** Availability paragraph under the contact heading. */
-  contactLede: string;
-  workingWith: string[];
-  principles: Principle[];
-  currently: Fact[];
-}
-
 export interface SkillItem {
   name: string;
   note?: string;
@@ -97,16 +64,3 @@ export interface ResumeData {
   label: string;
   updated: string;
 }
-
-export interface AiLoopStep {
-  step: string;
-  detail: string;
-}
-
-export interface AiItem {
-  name: string;
-  detail: string;
-}
-
-
-

@@ -1,38 +1,11 @@
 import type { Metadata } from "next";
-import Container from "@/components/ui/Container";
-import Pane from "@/components/ui/Pane";
-import SectionHeader from "@/components/ui/SectionHeader";
-import SmartLink from "@/components/ui/SmartLink";
+import PrivacyNotice from "@/components/PrivacyNotice";
 import { privacy } from "@/data/privacy";
+import { pageAlternates } from "@/data/locale";
 
 export const metadata: Metadata = {
   title: privacy.title,
   description: privacy.lede,
-  alternates: { canonical: "/privacy" },
+  alternates: pageAlternates("/privacy", "en"),
 };
-
-/** R-022 (changed by S-16): what the site counts, and what is kept of a question. */
-export default function PrivacyPage() {
-  return (
-    <Container width="wide" className="py-8">
-      <Pane title="privacy" labelledBy="privacy-title">
-        <SectionHeader id="privacy-title" path="~" command="cat privacy.md" title={privacy.title} lede={privacy.lede} />
-        <div className="doc">
-          {privacy.sections.map((section) => (
-            <section key={section.heading} data-privacy-section>
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {"link" in section && (
-                <p>
-                  <SmartLink href={section.link.href}>{section.link.label}</SmartLink>
-                </p>
-              )}
-            </section>
-          ))}
-        </div>
-      </Pane>
-    </Container>
-  );
-}
+export default function PrivacyPage() { return <PrivacyNotice language="en" />; }

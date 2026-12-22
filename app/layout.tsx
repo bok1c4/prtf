@@ -3,10 +3,11 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import TopBar from "@/components/TopBar";
-import StatusLine from "@/components/StatusLine";
 import KeyboardNav from "@/components/KeyboardNav";
 import Footer from "@/components/Footer";
 import { personal, SITE } from "@/data";
+import { localizedProjects } from "@/data/projects-sr";
+import { PROJECTS, repositoryBySlug } from "@/lib/workspace/site-data";
 
 // JetBrains Mono, kept in the repository (app/fonts/README.md), so a build
 // fetches no font.
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1d2021",
+  themeColor: "#110b1c",
   colorScheme: "dark",
 };
 
@@ -66,23 +67,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const projectAlternates = localizedProjects.map(([slug]) => slug).filter((slug) =>
+    slug === "tokos-admin-panel" || (PROJECTS as readonly string[]).includes(slug) || repositoryBySlug(slug),
+  );
   return (
-    <html lang="en" className={mono.variable}>
-      {/* pb-8 keeps the footer clear of the fixed status line. In print the
-          minimum height goes: in Firefox it adds a blank second page. */}
-      <body className="flex min-h-dvh flex-col pb-8 antialiased print:min-h-0 print:pb-0">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-accent focus:px-3 focus:py-1.5 focus:text-sm focus:font-bold focus:text-canvas"
-        >
-          Skip to content
-        </a>
-        <TopBar />
+    // The build declares the Serbian pages' own language (scripts/serbian-lang.mjs).
+    <html lang="en" suppressHydrationWarning className={mono.variable}>
+      <body className="flex min-h-dvh flex-col antialiased print:min-h-0">
+        <TopBar projectAlternates={projectAlternates} />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
-        <StatusLine />
         <KeyboardNav />
         <Analytics />
         <script

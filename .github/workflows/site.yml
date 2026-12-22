@@ -82,13 +82,11 @@ jobs:
           RESULTS_DIR: tests/fixtures/results
           METRICS_DIR: tests/fixtures/metrics
           REPOS_DIR: tests/fixtures/repos
-          NEXT_PUBLIC_ASK_SERVICE: http://127.0.0.1:8787
-          NEXT_PUBLIC_SITE_ORIGIN: http://127.0.0.1:4173
       - run: npm test
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
       # R-079 as S-17 changes it: the five CVs, printed from the build, each one A4 page.
-      - name: Print the five CVs, one page each
+      - name: Print the ten CVs, one page each
         run: node scripts/print-cvs.mjs out
       - name: Browser tests
         run: npm run test:browser
@@ -145,7 +143,7 @@ jobs:
           npm run build
       # R-079 as S-17 changes it: the five CVs, printed from this build, so
       # their counts are its own; fails if one is not exactly one A4 page.
-      - name: Print the five CVs, one page each
+      - name: Print the ten CVs, one page each
         run: node scripts/print-cvs.mjs out
       - name: No private name on any page
         run: node scripts/check-private.mjs out

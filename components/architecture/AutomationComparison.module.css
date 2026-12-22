@@ -1,0 +1,20 @@
+.steps {
+  margin: .4rem 0 0;
+  padding-inline-start: 1.35rem;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.steps li + li { margin-top: .25rem; }
+.results { margin: .65rem 0; }
+.time { color: var(--highlight); white-space: nowrap; }
+.results h4 + div { margin-top: .4rem; }
+.reply {
+  margin-top: .6rem;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--canvas-2);
+}
+.reply h5, .reply strong { color: var(--highlight); }
+.reply[data-state="held"] h5 { color: var(--accent); }

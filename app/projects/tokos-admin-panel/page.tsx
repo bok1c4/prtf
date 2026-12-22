@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { pageAlternates } from "@/data/locale";
 import SmartLink from "@/components/ui/SmartLink";
 import Diagrams from "@/components/workspace/Diagrams";
 import { tokos } from "@/data/tokos";
@@ -10,7 +12,7 @@ import { renderMarkdown } from "@/lib/workspace/markdown";
 export const metadata: Metadata = {
   title: tokos.name,
   description: tokos.purpose,
-  alternates: { canonical: `/projects/${tokos.slug}` },
+  alternates: pageAlternates(`/projects/${tokos.slug}`, "en"),
 };
 
 const render = (text: string) =>
@@ -36,6 +38,7 @@ export default function TokosPage() {
           <SmartLink href="/projects" className="underline underline-offset-2">all projects</SmartLink>
         </p>
       </Pane>
+      <CaseNotes slug={tokos.slug} />
       <Part id="what-title" title="What it is" part="what" text={tokos.what} />
       <Part id="arch-title" title="Architecture" part="architecture" text={tokos.architecture} />
       <Part id="how-title" title="How it was built" part="how" text={tokos.how} />

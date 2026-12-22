@@ -3,7 +3,8 @@ import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
 import Diagrams from "@/components/workspace/Diagrams";
-import { projectOfRepository } from "@/data/work";
+import { projectEvidence } from "@/data/project-evidence";
+import { repositoryProjectContext } from "@/data/work";
 import { repositoryAddress } from "@/lib/workspace/repositories";
 import { repositoryParts } from "@/lib/workspace/repository-page";
 import { renderRepositoryPart, repositoryByName, repositoryFileTitle, repositoryFileUrl, repositoryText, repositoryUrl, type Repository } from "@/lib/workspace/site-data";
@@ -40,13 +41,22 @@ export default function RepositoryPage({ repo }: { repo: Repository }) {
   const [main, ...more] = parts.diagrams;
   // S-11: a repository that is part of a project of several says so, and
   // links the project's other pinned repositories.
-  const project = projectOfRepository(repo.name);
+  const context = repositoryProjectContext(repo.name);
+  const project = context?.kind === "project" ? context : undefined;
+  const evidence = context ? projectEvidence[context.name] : undefined;
   const siblings = project ? project.repositories.filter((name) => name !== repo.name).map((name) => repositoryByName(name)).filter((r) => r !== undefined) : [];
 
   return (
     <Container width="full" className="space-y-6 py-8">
       <Pane title={`projects/${repo.slug}`} labelledBy="project-title">
         <SectionHeader id="project-title" path="~/projects" command={`cd ${repo.slug}`} title={repo.name} lede={parts.purpose ?? undefined} />
+        {context && evidence && (
+          <dl className="mb-4 grid max-w-[92ch] gap-4 text-sm text-ink-2 sm:grid-cols-3">
+            <div><dt className="font-bold text-ink">Why it exists</dt><dd>{context.why}</dd></div>
+            <div><dt className="font-bold text-ink">Approach</dt><dd>{evidence.approach}</dd></div>
+            <div><dt className="font-bold text-ink">What it showed</dt><dd>{evidence.outcome}</dd></div>
+          </dl>
+        )}
         <p className="text-[13px] text-muted" data-pin>
           <SmartLink href={repositoryUrl(repo)} external className="text-gb-aqua underline underline-offset-2" data-repository={repo.repository}>
             {repo.repository}

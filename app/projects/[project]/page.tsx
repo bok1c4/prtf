@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -7,15 +8,16 @@ import SmartLink from "@/components/ui/SmartLink";
 import RepositoryPage from "@/components/repositories/RepositoryPage";
 import PageScores from "@/components/workspace/PageScores";
 import ProjectOverview from "@/components/workspace/ProjectOverview";
+import { pageAlternates } from "@/data/locale";
+import { localizedProjects } from "@/data/projects-sr";
+import { workspaceProjectContext } from "@/data/work";
+import { projectEvidence } from "@/data/project-evidence";
 import { readMeasurements } from "@/lib/metrics";
 import { history } from "@/lib/workspace/evals";
 import { isProject } from "@/lib/workspace/projects";
 import { documentFile, githubUrl, PROJECTS, repositoryBySlug, siteData } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
-
-/** R-008: the projects with a demo on the site, and where it is (docs/design.md: only ask-boris, from slice 3). */
-const DEMOS: Partial<Record<string, string>> = { "ask-boris": "/ask" };
 
 export function generateStaticParams() {
   // The workspace projects, then the other repositories (R-071, R-074).
@@ -26,7 +28,7 @@ type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
-  return { title: repositoryBySlug(project)?.name ?? project, alternates: { canonical: `/projects/${project}` } };
+  return { title: repositoryBySlug(project)?.name ?? project, alternates: localizedProjects.some(([slug]) => slug === project) ? pageAlternates(`/projects/${project}`, "en") : { canonical: `/projects/${project}` } };
 }
 
 /** R-004 to R-008: a project's purpose, true status and documents. */
@@ -39,6 +41,8 @@ export default async function ProjectPage({ params }: Props) {
   }
   const { purposes, statuses } = siteData();
   const status = statuses[project];
+  const context = workspaceProjectContext(project);
+  const evidence = projectEvidence[project];
   const statusDoc = documentFile(`${project}/STATUS.md`);
   const statusLink = statusDoc ? statusDoc.address : githubUrl(`${project}/STATUS.md`);
   const measurements = project === "site" ? readMeasurements() : [];
@@ -57,6 +61,13 @@ export default async function ProjectPage({ params }: Props) {
           title={project}
           lede={purposes[project] ?? "Purpose could not be read."}
         />
+        {context && evidence && (
+          <dl className="mb-4 grid max-w-[92ch] gap-4 text-sm text-ink-2 sm:grid-cols-3">
+            <div><dt className="font-bold text-ink">Why it exists</dt><dd>{context.why}</dd></div>
+            <div><dt className="font-bold text-ink">Approach</dt><dd>{evidence.approach}</dd></div>
+            <div><dt className="font-bold text-ink">What it showed</dt><dd>{evidence.outcome}</dd></div>
+          </dl>
+        )}
         <p className="text-[13px]">
           <SmartLink href="/projects" className="text-gb-aqua underline underline-offset-2">
             all projects
@@ -64,6 +75,7 @@ export default async function ProjectPage({ params }: Props) {
         </p>
       </Pane>
 
+      <CaseNotes slug={project} />
       <Pane title="status" labelledBy="status-title">
         <h2 id="status-title" className="text-lg font-bold text-gb-yellow">
           Status
@@ -89,14 +101,6 @@ export default async function ProjectPage({ params }: Props) {
                 {project !== "evals" && (evals.lastPassed ? "" : ", none passed yet")}
               </span>
             )}
-          </p>
-        )}
-        {DEMOS[project] && (
-          // R-008, in R-077's first part as amendment S-13 places it.
-          <p className="mt-3">
-            <SmartLink href={DEMOS[project]!} className="text-gb-aqua underline underline-offset-2" data-demo-link>
-              Try it: ask a question
-            </SmartLink>
           </p>
         )}
         {status.gates ? (

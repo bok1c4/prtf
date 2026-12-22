@@ -1,25 +1,42 @@
-// R-079 as amendments S-17 and S-18 change it: five CVs, the owner's accepted
-// text of 2026-12-09, the AI and forward deployed one at /resume, the
+// R-079 as amendments S-17 and S-18 change it: five CVs, the consulting CV at /resume, the
 // workspace's projects named and the workspace only their link (S-18); R-002 (S-17): the
 // hero follows its headline; R-070: the crypto store is on no CV. The PDFs'
 // one-page fit is checked where they are printed (scripts/print-cvs.mjs) and
 // their addresses in tests/browser/cvs.spec.ts.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { positioning } from "@/data";
 import { cvs } from "@/data/cvs";
+import { serbianCvs } from "@/data/cvs-sr";
 import { page } from "../support/built-page";
 
 const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&");
 const headings = (html: string) => [...html.matchAll(/<h2 id="cv-[a-z-]+"[^>]*>([^<]+)<\/h2>/g)].map((m) => decode(m[1]));
 const textOf = (html: string, attr: string) => decode(html.match(new RegExp(`<p[^>]*${attr}[^>]*>([\\s\\S]*?)</p>`))?.[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() ?? "");
-const SECTIONS = ["Summary", "Skills", "Experience", "Projects", "Education", "Languages"];
+const SECTIONS = ["Summary", "Experience", "Projects", "Skills", "Education", "Languages"];
 
 describe("the five CVs (S-17)", () => {
-  it("s17_resume_is_the_ai_cv_sections_in_order", async () => {
+  it("r079_resume_is_the_consulting_cv_sections_in_order", async () => {
     const { html } = await page("/resume");
-    expect(textOf(html, "data-headline")).toBe("Software Engineer · AI Engineer · Forward Deployed Engineer");
+    expect(textOf(html, "data-headline")).toBe("Founder & Software Engineering Consultant");
     expect(headings(html)).toEqual(SECTIONS);
+    expect(textOf((await page("/sr/resume")).html, "data-headline")).toBe("Osnivač studija i konsultant za razvoj softvera");
+  });
+
+  it("r079_all_ten_cvs_show_kibnet_and_fairphone_as_separate_roles", async () => {
+    for (const cv of [...cvs, ...serbianCvs]) {
+      const { html, text } = await page(cv.path);
+      const roles = [...html.matchAll(/data-cv-role="([^"]+)"/g)].map((match) => decode(match[1]));
+      expect(roles.filter((role) => role.endsWith("· Kibnet")), cv.path).toHaveLength(1);
+      expect(roles.filter((role) => /\(B2B [^)]+\) · Fairphone$/.test(role)), cv.path).toHaveLength(1);
+      expect(roles[0], cv.path).toContain(cv.slug === "ai" ? "Kibnet" : "Fairphone");
+      expect(textOf(html, "data-headline")).toBe(cv.headline);
+      const role = cv.experience.find((entry) => entry.heading.includes("Fairphone"));
+      const sr = cv.path.startsWith("/sr/");
+      expect(role?.bullets.join(" "), cv.path).toContain(sr ? "razvoj novih Odoo modula i održavam postojeće" : "development of new Odoo modules and maintain existing ones");
+      expect(role?.bullets.join(" "), cv.path).toContain(sr ? "pregledam kod u GitLab-u" : "review code in GitLab");
+      expect(roles, cv.path).toContain(sr ? "Samostalni full-stack inženjer" : "Freelance Full-Stack Developer");
+      expect(text, cv.path).not.toMatch(/Tokos/i);
+    }
   });
 
   it.each(cvs.filter((cv) => cv.slug !== "ai").map((cv) => [cv.path, cv.headline]))("s17_each_other_cv_has_its_page %s", async (path, headline) => {
@@ -39,10 +56,10 @@ describe("the five CVs (S-17)", () => {
   it("s18_the_projects_are_the_owners_lists_in_order", () => {
     const titles = Object.fromEntries(cvs.map((cv) => [cv.slug, cv.projects.map((p) => p.title.split(":")[0])]));
     expect(titles).toEqual({
-      ai: ["ask-boris", "evals and platform", "odoo-copilot", "Insightify"],
+      ai: ["Project intake assistant", "evals and platform", "odoo-copilot", "Insightify"],
       systems: ["HTTP-Proxy", "Password-Manager", "Socket programming in C", "MindLockr", "platform"],
-      backend: ["ask-boris", "platform", "odoo-copilot", "Insightify backend services"],
-      "full-stack": ["The Ask feature, both sides", "odoo-copilot", "Insightify"],
+      backend: ["Project intake assistant", "platform", "odoo-copilot", "Insightify backend services"],
+      "full-stack": ["Project intake assistant", "odoo-copilot", "Insightify"],
       web: ["bok1c4.com", "odoo-copilot", "Insightify", "MindLockr"],
     });
     expect(cvs.find((cv) => cv.slug === "backend")?.also).toMatch(/^Password-Manager .* sales-report-system /);
@@ -117,14 +134,5 @@ describe("the five CVs (S-17)", () => {
   it("r070_no_crypto_store_on_any_cv", async () => {
     // "Cryptography" and libcrypto are skills, not the store (R-070).
     for (const cv of cvs) expect((await page(cv.path)).text, cv.path).not.toMatch(/crypto[- ]?(store|payments)|rust-store/i);
-  });
-});
-
-describe("the hero follows the AI CV (R-002 as S-17 changes it)", () => {
-  it("s17_the_heros_tagline_is_resumes_headline", async () => {
-    const home = (await page("/")).text;
-    expect(`${positioning.taglineLead} · ${positioning.taglineFocus}`).toBe("Software Engineer · AI Engineer · Forward Deployed Engineer");
-    expect(home).toContain("AI Engineer · Forward Deployed Engineer");
-    expect(home).toContain("For AI engineer and forward deployed engineer roles · also systems, backend and full-stack");
   });
 });

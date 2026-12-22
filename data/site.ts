@@ -1,9 +1,20 @@
+export const portfolioRole = {
+  en: "Founder & Software Engineering Consultant",
+  sr: "Osnivač studija i konsultant za razvoj softvera",
+} as const;
+
 export const SITE = {
   url: "https://bok1c4.com",
   name: "Boris Nikolić",
-  // S-17: the title follows the AI and forward deployed CV's headline.
-  title: "Boris Nikolić · Software Engineer · AI Engineer · Forward Deployed Engineer",
+  title: `Boris Nikolić — ${portfolioRole.en}`,
   description:
-    "Boris Nikolić · Software Engineer · AI Engineer · Forward Deployed Engineer",
+    "Boris Nikolić works with teams on software consulting, integrations and custom solutions. Read the engineering blog and CV.",
   repo: "https://github.com/bok1c4/prtf",
 } as const;
+
+/** The studio site's address. Not set until that site is hosted: its links are then shown as "Coming soon". */
+export const kibnetUrl = process.env.NEXT_PUBLIC_KIBNET_URL || null;
+
+export function studioHome(language: "en" | "sr") {
+  return kibnetUrl ? new URL(`/${language}/`, kibnetUrl).href : null;
+}

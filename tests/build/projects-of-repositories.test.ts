@@ -7,7 +7,7 @@ import { page } from "../support/built-page";
 
 /** The one card whose data-card is `name`, as HTML. */
 async function card(name: string): Promise<string> {
-  const { html } = await page("/");
+  const { html } = await page("/projects");
   const start = html.indexOf(`data-card="${name}"`);
   expect(start).toBeGreaterThan(-1);
   return html.slice(start, html.indexOf("</li>", start));
@@ -27,7 +27,7 @@ describe("Insightify, one project of three repositories", () => {
   });
 
   it("s11_no_other_card_names_its_repositories", async () => {
-    const { html } = await page("/");
+    const { html } = await page("/projects");
     expect(html).not.toContain('data-card="Message-Queue"');
     expect(html).not.toMatch(/data-card="[^"]*website-scraper[^"]*"/);
   });
