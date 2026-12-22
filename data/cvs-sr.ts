@@ -31,7 +31,7 @@ const earlier = "Frontend programer (nepuno radno vreme), Zaječar, 2023. · Pra
 const ownership = "Vodim razvoj novih Odoo modula i održavam postojeće. Sa korisnicima definišem zahteve, pregledam kod u GitLab-u i vodim izmene do produkcije.";
 const materials = "Izradio FairMaterials od početka (u produkciji od avgusta 2026). Stavke nabavke pretvara u grame zlata, kobalta, kalaja i volframa prema verzionisanim recepturama, raspodeljuje ih po programima odgovorne nabavke i beleži u potpisanoj evidenciji uz zaokruživanje na 1 µg metodom najvećeg ostatka.";
 const carbon = "Razvio GHG modul za obračun emisija. Finansijske i nabavne stavke pretvaraju se u kgCO₂e pomoću pravila za izbor emisionih faktora i kursa za odgovarajući period.";
-const timing = "Skratio učitavanje FairMaterials izveštaja sa 2,8 s na 0,55 s. OWL prikaz koristi JSON rute i materijalizovane SQL prikaze koji se osvežavaju redom zavisnosti.";
+const volume = "Moduli FairMaterials i GHG obrađuju preko 5 miliona knjigovodstvenih, nabavnih i skladišnih zapisa po izveštajnom periodu.";
 const rebuild = "Omogućio ponovni obračun u delovima i nastavak posle prekida. PostgreSQL zaključavanja, atomsko preuzimanje posla i idempotentna obrada omogućavaju zamenu rezultata u jednom koraku.";
 const cdc = "Napravio prototip CDC API-ja. Spoljni sistemi preuzimaju Odoo izmene u grupama sa kursorom i potvrdom redosleda.";
 const admin = "Izradio administraciju prodavnice u Next.js-u i TypeScript-u za proizvode, kategorije, porudžbine i istoriju.";
@@ -63,7 +63,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Korisnički interfejs", "React, Next.js, Tailwind CSS, Odoo OWL"],
       ["Cloud i DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon, Supabase, AWS, Railway, Cloudflare Workers i D1, Firebase, Grafana, Azure (studije), OpenTelemetry, Linux"],
     ],
-    experience: [founder, fairphone(ownership, materials, carbon, timing), freelance(admin, events)],
+    experience: [founder, fairphone(ownership, materials, carbon, volume), freelance(admin, events)],
     earlier,
     projects: [studioAssistant, {
       ...platform,
@@ -85,7 +85,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, libpqxx, Redis, RabbitMQ, CDC"],
       ["Izgradnja i rad", "Make, CMake, sanitizatori, Docker, GitHub Actions, GitLab CI, Railway, Neon, AWS, Cloudflare Workers, Azure (studije), Prometheus, Grafana i OpenTelemetry"],
     ],
-    experience: [fairphone(rebuild, cdc, timing, materials, ownership), founder, freelance(events)],
+    experience: [fairphone(rebuild, cdc, materials, volume, ownership), founder, freelance(events)],
     earlier,
     projects: [
       project("HTTP-Proxy: višeslojni šifrovani proksi", "· C++17, OpenSSL, niti · github.com/bok1c4/HTTP-Proxy", "HTTP putuje kroz 1–5 proksi čvorova uz AES-256-GCM po slojevima. CI pokriva jedinice mrežnog koda i end-to-end testove sa 1, 2 i 5 čvorova."),
@@ -105,7 +105,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["DevOps", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Heroku, Neon, Supabase, AWS, Railway, Cloudflare, Firebase, Azure (studije), OpenTelemetry, Prometheus, Grafana, Linux"],
       ["AI", "OpenAI API, RAG, evaluacije LLM-a, Claude Code, Codex"],
     ],
-    experience: [fairphone(materials, carbon, rebuild, timing, cdc, ownership), founder, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
+    experience: [fairphone(materials, carbon, rebuild, volume, cdc, ownership), founder, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
     earlier,
     projects: [
       studioAssistant,
@@ -125,7 +125,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, materijalizovani prikazi, Redis, RabbitMQ, Prisma, GORM"],
       ["DevOps i AI", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Heroku, AWS, Railway, Cloudflare, Firebase, Azure (studije), Linux, MCP, RAG, OpenAI API"],
     ],
-    experience: [fairphone(ownership, materials, carbon, timing, rebuild), founder, freelance(admin, events), frontend],
+    experience: [fairphone(ownership, materials, carbon, volume, rebuild), founder, freelance(admin, events), frontend],
     earlier: "Praksa u veb razvoju, školski program, Zaječar, 2022.",
     projects: [studioAssistant, copilot, insight],
     also: "MindLockr · Go, Wails, React, TypeScript, Zustand · desktop trezor za lokalno OpenPGP šifrovanje.",
@@ -133,7 +133,7 @@ const translated: Record<Cv["slug"], Content> = {
   web: {
     label: "Veb",
     headline: "Veb inženjer · Portali i izveštaji",
-    summary: "Razvijam veb interfejse za svakodnevni rad u React-u, Next.js-u i TypeScript-u. Za Fairphone sam skratio učitavanje produkcijskog izveštaja sa 2,8 s na 0,55 s. Za onlajn prodavnicu sam napravio administraciju koja prikazuje nove porudžbine u realnom vremenu.",
+    summary: "Razvijam veb interfejse za svakodnevni rad u React-u, Next.js-u i TypeScript-u. Za Fairphone razvijam izveštajne prikaze nad produkcijskim podacima. Za onlajn prodavnicu sam napravio administraciju koja prikazuje nove porudžbine u realnom vremenu.",
     skills: [
       ["Korisnički interfejs", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Vite, Angular, Odoo OWL"],
       ["Testiranje", "Vitest, jedinični testovi, GitHub Actions"],
@@ -141,7 +141,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, Redis, Prisma"],
       ["Platforme", "Vercel, Heroku, Supabase, AWS, Cloudflare, Firebase, GitHub Pages, Railway, Azure (studije), Docker, Nginx, Linux"],
     ],
-    experience: [fairphone(timing, materials, carbon, ownership), founder, freelance(admin, events), frontend, intern],
+    experience: [fairphone(materials, carbon, volume, ownership), founder, freelance(admin, events), frontend, intern],
     projects: [
       project("bok1c4.com: lični portfolio", "· Next.js 15, React 19, TypeScript, Tailwind CSS · github.com/bok1c4/prtf",
         "Statički sajt iz fiksiranih verzija repozitorijuma prikazuje dokumentaciju i rezultate evaluacija. Browser testovi proveravaju privatnost, a build priprema verzije CV-ja za štampu na jednoj strani."),

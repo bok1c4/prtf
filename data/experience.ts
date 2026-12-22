@@ -12,6 +12,9 @@ export const founderRole: Role = {
 export const fairphoneScope =
   "Lead development of new Odoo modules and maintain existing ones. Work with stakeholders on requirements, review code in GitLab, and take changes through to production.";
 
+export const fairphoneVolume =
+  "Process 5+ million accounting, purchasing and stock records per reporting period across the FairMaterials and GHG modules.";
+
 export const fairphoneOverview = [
   fairphoneScope,
   "Work includes material traceability and greenhouse-gas reporting from finance and purchasing data.",
@@ -30,7 +33,8 @@ export const roles: Role[] = [
       "FairMaterials, designed and built from scratch (live since August 2026): turns received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, splits them across fair-sourcing programs with largest-remainder rounding at 1 µg, and posts them to a signed material ledger.",
       "GHG module for carbon accounting: finance and supply collectors turn journal items and received purchase lines into kgCO₂e, using rule-matched emission factors and per-period currency rates.",
       "Resumable background jobs: chunked rebuilds under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
-      "Reporting: OWL dashboards on JSON routes backed by materialized SQL views refreshed in dependency order; FairMaterials dashboard load cut from 2.8 s to 0.55 s.",
+      "Reporting: OWL dashboards on JSON routes backed by materialized SQL views refreshed in dependency order.",
+      fairphoneVolume,
       "CDC API (prototype): external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
       fairphoneScope,
     ],

@@ -1,5 +1,5 @@
 import { portfolioRole } from "./site";
-import { fairphoneScope } from "./experience";
+import { fairphoneScope, fairphoneVolume } from "./experience";
 
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
@@ -75,7 +75,7 @@ export const cvs: Cv[] = [
           fairphoneScope,
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
           "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
-          "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with OWL dashboards on JSON routes backed by materialized SQL views, refreshed in dependency order.",
+          fairphoneVolume,
         ],
       },
       {
@@ -135,8 +135,8 @@ export const cvs: Cv[] = [
         bullets: [
           "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
           "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-          "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with materialized SQL views refreshed in dependency order.",
           "Designed and built FairMaterials from scratch (live since August 2026): converts purchase lines into grams of four metals through time-versioned recipes, with largest-remainder rounding at 1 µg, posted to a signed material ledger.",
+          fairphoneVolume,
           fairphoneScope,
         ],
       },
@@ -212,7 +212,7 @@ export const cvs: Cv[] = [
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
           "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
           "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
-          "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with JSON routes backed by materialized SQL views, refreshed in dependency order.",
+          fairphoneVolume,
           "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
           fairphoneScope,
         ],
@@ -278,7 +278,7 @@ export const cvs: Cv[] = [
           fairphoneScope,
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes and posts them to a signed material ledger.",
           "Built the GHG module for carbon accounting: collectors compute kgCO₂e from journal items and purchase lines.",
-          "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s: OWL dashboards on JSON routes, backed by materialized SQL views refreshed in dependency order.",
+          fairphoneVolume,
           "Made rebuilds resumable with chunked jobs under PostgreSQL advisory locks and idempotent replays, so a failed run never leaves a period empty.",
         ],
       },
@@ -325,7 +325,7 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV_Web.pdf",
     label: "Web",
     headline: "Web Engineer · Portals & Dashboards",
-    summary: "I build web interfaces for day-to-day work using React, Next.js and TypeScript. For Fairphone, I improved a reporting dashboard and reduced its load time from 2.8 s to 0.55 s. For an online shop, I built an admin panel that displays live order updates.",
+    summary: "I build web interfaces for day-to-day work using React, Next.js and TypeScript. For Fairphone, I build reporting dashboards on production data. For an online shop, I built an admin panel that displays live order updates.",
     skills: [
       ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Vite, Angular, Odoo OWL"],
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
@@ -338,8 +338,8 @@ export const cvs: Cv[] = [
         heading: "Software Developer (B2B contract) · Fairphone",
         period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
         bullets: [
-          "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s: OWL dashboards on JSON routes, backed by materialized SQL views refreshed in dependency order.",
           "Designed and built FairMaterials from scratch (live since August 2026), which tracks gold, cobalt, tin and tungsten in purchased products, and the GHG module, which reports kgCO₂e from finance and supply data.",
+          fairphoneVolume,
           fairphoneScope,
         ],
       },

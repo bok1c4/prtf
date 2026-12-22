@@ -11,6 +11,7 @@ const copy = {
     assistant: "Before a consultation, the assistant on the studio site can help you describe the project you have in mind.",
     links: "Links",
     studio: "Visit the studio",
+    soon: "Coming soon",
     blog: "Read the blog",
     cv: "View my CV",
     email: "Email me",
@@ -20,6 +21,7 @@ const copy = {
     assistant: "Pre konsultacije, asistent na sajtu studija može da vam pomogne da opišete šta vam treba.",
     links: "Linkovi",
     studio: "Sajt studija",
+    soon: "Uskoro",
     blog: "Čitajte blog",
     cv: "Pogledajte moj CV",
     email: "Pišite mi",
@@ -38,8 +40,8 @@ const icons = {
 export default function ProfileLinks({ language }: { language: keyof typeof copy }) {
   const content = copy[language];
   const studio = studioHome(language);
-  const links: { label: string; href: string; icon: keyof typeof icons; id?: string }[] = [
-    ...(studio ? [{ label: content.studio, href: studio, icon: "studio" as const }] : []),
+  const links: { label: string; href: string | null; icon: keyof typeof icons; id?: string }[] = [
+    { label: content.studio, href: studio, icon: "studio" },
     { label: content.blog, href: localizedPath(language, "/blog"), icon: "blog" },
     { label: content.cv, href: localizedPath(language, "/resume"), icon: "cv" },
     ...personal.links.map(({ label, href }) => ({
@@ -55,21 +57,32 @@ export default function ProfileLinks({ language }: { language: keyof typeof copy
           <h1 id="home-title">{personal.name}</h1>
           <p className="profile-role">{portfolioRole[language]}</p>
           <p className="profile-about">{content.about}</p>
-          <p className="profile-about">{content.assistant}</p>
+          {studio && <p className="profile-about">{content.assistant}</p>}
         </header>
         <nav aria-label={content.links}>
           <ul className="profile-list">
-            {links.map(({ label, href, icon, id }) => (
-              <li key={href} id={id} tabIndex={id ? -1 : undefined}>
-                <SmartLink className={icon === "studio" ? "profile-studio" : undefined} href={href}>
+            {links.map(({ label, href, icon, id }) => {
+              const face = (
+                <>
                   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d={icons[icon]} />
                   </svg>
                   <span>{label}</span>
-                  <span className="profile-arrow" aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span>
-                </SmartLink>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={label} id={id} tabIndex={id ? -1 : undefined}>
+                  {href === null ? (
+                    <div className="profile-soon">{face}<span>{content.soon}</span></div>
+                  ) : (
+                    <SmartLink className={icon === "studio" ? "profile-studio" : undefined} href={href}>
+                      {face}
+                      <span className="profile-arrow" aria-hidden="true">{href.startsWith("/") ? "→" : "↗"}</span>
+                    </SmartLink>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>

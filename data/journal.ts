@@ -157,19 +157,24 @@ export const journal: Article[] = [
   {
     slug: "digitalna-privatnost",
     category: "Privatnost i infrastruktura",
-    title: "Privatna komunikacija, izolovane mreže i Monero čvor",
-    description: "Kako biramo radni telefon i kanal za poverljive razgovore, odvajamo virtuelne mašine i potpisujemo Monero transakcije van mreže.",
+    title: "Virtuelne mašine, privatna komunikacija i Monero čvor",
+    description: "Šta možemo da podesimo na vašoj opremi: odvojene Linux i Windows mašine, pristup kroz VPN i Tor, privatnu komunikaciju i Monero čvor.",
     sections: [
       { title: "Radni telefon i poverljivi razgovori", grapheneProfiles: true, messagingComparison: true, paragraphs: [
         "Novinaru može biti važno da zaštiti razgovor sa izvorom. Političaru ili njegovom timu može biti važno da odvoji javne naloge i društvene mreže od interne komunikacije. Za radni telefon razmatramo GrapheneOS na podržanom uređaju, uz praktičnu proveru aplikacija, ažuriranja, rezervnih kopija i oporavka naloga ako se telefon izgubi.",
         "SimpleX Chat za povezivanje sagovornika koristi pozivnicu i može da radi bez broja telefona ili javnog korisničkog imena. XMPP je federisan i omogućava izbor servera. Kada kompatibilni klijenti imaju uključen OMEMO, sadržaj razgovora je šifrovan od uređaja do uređaja. Čak i tada je važno ko vidi metapodatke, kako su podešena obaveštenja i šta se čuva u rezervnim kopijama.",
       ] },
+      { title: "Šta sve može da radi u virtuelnoj mašini", paragraphs: [
+        "Virtuelna mašina je poseban računar unutar vašeg računara ili servera. Može da ima svoj sistem, svoju mrežu i svoja pravila pristupa. Mašine postavljamo na opremi ili serveru koji vi izaberete, a pristup i ključevi ostaju kod vas.",
+        "Na Linuxu to može da bude interni servis, baza ili Monero čvor. Windows mašina ima smisla kad program za knjigovodstvo ili stari alat radi samo na Windowsu, pa ga držimo odvojeno od ostatka mreže. Za osetljivo pregledanje može da postoji zasebna mašina čiji saobraćaj ide samo kroz Tor.",
+        "Ponovljive korake pišemo kao skripte u Bash-u, PowerShell-u ili Python-u: pravljenje mašine iz istog šablona, firewall pravila, ažuriranja i rezervne kopije. Snimak stanja (snapshot) pomaže pre rizične izmene, ali ne menja rezervnu kopiju na drugom uređaju. Zato probamo i vraćanje podataka.",
+      ] },
       { title: "Virtuelne mašine bez javne IP adrese", architecture: "privacy", paragraphs: [
-        "U našem okruženju virtuelne mašine imaju privatne adrese. Administrativni pristup ide kroz VPN, a pravila firewall-a određuju koji uređaji i segmenti smeju da dođu do kog servisa. Proveravamo i pokušaje pristupa iz segmenta koji nema dozvolu, kao i ponašanje veze kad VPN tunel padne.",
+        "Ako servis ne treba da bude dostupan sa interneta, mašini dajemo samo privatnu adresu. Administrativni pristup ide kroz VPN, a pravila firewall-a određuju koji uređaji i segmenti smeju da dođu do kog servisa. Proveravamo i pokušaje pristupa iz segmenta koji nema dozvolu, kao i ponašanje veze kad VPN tunel padne.",
         "Whonix odvaja aplikacije u Workstation-u od Gateway-a koji njihov saobraćaj prosleđuje kroz Tor. Kod toka koji ide prvo kroz VPN, pa kroz Tor, internet provajder vidi vezu sa VPN serverom. Za sajt na javnom vebu poslednja tačka tog toka je Tor izlazni čvor. Svaki deo puta ima drugačiji uvid u vezu. Dodatni hopovi menjaju kome poveravate koji deo saobraćaja, a dobit od kombinovanja VPN-a i Tor-a zavisi od podešavanja i toga od koga štitite podatke.",
       ] },
-      { title: "Iz prakse · Monero čvor, pregled i potpisivanje", moneroWorkflow: true, paragraphs: [
-        "Na Unix gateway-u smo postavili pun Monero čvor sa sopstvenom kopijom lanca. Čvor sinhronizuje i proverava lanac, view-only novčanik koristi privatni view key za pregled uplata, a odvojena mašina bez mrežne veze čuva privatni spend key i služi za potpisivanje transakcija.",
+      { title: "Primer · Monero čvor, pregled i potpisivanje", moneroWorkflow: true, paragraphs: [
+        "Ako želite da primate Monero bez oslanjanja na tuđ čvor, možemo da vam postavimo pun čvor sa sopstvenom kopijom lanca. Takav raspored smo već postavljali na Unix gateway-u. Čvor sinhronizuje i proverava lanac, view-only novčanik koristi privatni view key za pregled uplata, a odvojena mašina bez mrežne veze čuva privatni spend key i služi za potpisivanje transakcija.",
         "Zanimljiv detalj je da view-only novčanik sam prepoznaje primljene uplate. Za precizan prikaz potrošenih izlaza trebaju mu dodatni podaci iz novčanika koji ima ključ za potpisivanje. U edukativnoj prodavnici ovakav raspored omogućava da sistem proveri da li je narudžbina plaćena, dok mogućnost trošenja ostaje na odvojenom uređaju.",
       ] },
       { title: "Kako biramo šta treba razdvojiti", paragraphs: [
@@ -194,6 +199,8 @@ export const journal: Article[] = [
       { label: "GrapheneOS — odvojeni korisnički profili", url: "https://grapheneos.org/features#improved-user-profiles" },
       { label: "GrapheneOS — pristup fajlovima i kontaktima", url: "https://grapheneos.org/usage#storage-access" },
       { label: "Whonix — rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
+      { label: "cloud-init — podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
+      { label: "Microsoft — PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
     ],
   },
   {

@@ -651,8 +651,10 @@ body:has(.profile-links) main {
 .profile-intro .profile-role { color: var(--highlight); font: 650 clamp(.83rem, 1.65vw, .99rem)/1.5 var(--font-mono); }
 .profile-about { max-width: 38ch; font-size: 1rem; line-height: 1.65; }
 .profile-list { display: grid; gap: .48rem; }
-.profile-list a { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr) auto; align-items: center; gap: .72rem; min-height: 51px; border: 1px solid var(--line); border-radius: .53rem; padding: .58rem .83rem; background: var(--surface); color: var(--ink); font-weight: 650; }
+.profile-list :is(a, .profile-soon) { display: grid; grid-template-columns: 1.15rem minmax(0, 1fr) auto; align-items: center; gap: .72rem; min-height: 51px; border: 1px solid var(--line); border-radius: .53rem; padding: .58rem .83rem; background: var(--surface); color: var(--ink); font-weight: 650; }
 .profile-list :is(svg, .profile-arrow) { width: 1.1rem; color: var(--muted); }
+.profile-list .profile-soon { border-style: dashed; background: none; color: var(--muted); }
+.profile-soon span:last-child { font-size: .8rem; font-weight: 400; }
 .profile-list .profile-studio { border-color: #824a72; background: linear-gradient(105deg, #37203b, #291734); }
 .profile-studio :is(svg, .profile-arrow) { color: var(--accent); }
 .profile-list a:hover { border-color: var(--accent); background: var(--accent-soft); }

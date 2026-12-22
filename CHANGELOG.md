@@ -3,6 +3,10 @@
 ## 2026-12-22
 
 - CVs in both languages: the GHG entry says the module was built, and Odoo is named without versions. PDFs printed again.
+- CVs in both languages: removed the dashboard load time at the owner's request and added the volume both Fairphone modules process, 5+ million records per reporting period.
+- Home: the studio link is shown as "Coming soon" and the sentence about the studio's assistant is hidden until the studio site is hosted. Setting `NEXT_PUBLIC_KIBNET_URL` at build time turns both on.
+- Privacy article, both languages: it now describes what a client can have set up on their own equipment instead of machines the studio runs, with a new section on Linux and Windows virtual machines and scripts.
+- README rewritten for the current site: both languages, the blog, the retired Ask page, ten CVs and how to run it.
 - Blog: added an article in both languages on analyzing GitHub pull requests for AI training tasks, with an interactive candidate review.
 
 ## 2026-12-21

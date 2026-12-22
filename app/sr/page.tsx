@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ProfileLinks from "@/components/ProfileLinks";
 import { portfolioRole } from "@/data/site";
 
-const description = "Boris Nikolić · konsultacije, integracije i softver po meri. Sajt studija, blog i CV.";
+const description = "Boris Nikolić · konsultacije, integracije i softver po meri. Blog i CV.";
 
 export const metadata: Metadata = {
   title: portfolioRole.sr,

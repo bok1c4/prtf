@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { journal } from "@/data/journal";
+import { studioHome } from "@/data/site";
 import { work } from "@/data/work";
 import { page } from "../support/built-page";
 
@@ -12,7 +13,13 @@ describe("portfolio and journal", () => {
       const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
       expect(main).toContain('id="home-title"');
       expect(text).toContain(role);
-      expect(main).toContain(address === "/sr" ? "asistent na sajtu studija" : "assistant on the studio site");
+      const studio = studioHome(address === "/sr" ? "sr" : "en");
+      if (studio) expect(main).toContain(`href="${studio}"`);
+      else {
+        expect(main).toMatch(/<div class="profile-soon">/);
+        expect(main).toContain(address === "/sr" ? "Uskoro" : "Coming soon");
+        expect(main).not.toMatch(/asistent na sajtu studija|assistant on the studio site/);
+      }
       for (const href of address === "/sr" ? ["/sr/blog", "/sr/resume"] : ["/blog", "/resume"]) {
         expect(main).toContain(`href="${href}"`);
       }

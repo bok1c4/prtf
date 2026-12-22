@@ -97,26 +97,31 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
   },
   "digitalna-privatnost": {
     category: "Privacy and infrastructure",
-    title: "Private communication, isolated networks and a Monero node",
-    description: "Choosing a work phone and a confidential channel, separating virtual machines and signing Monero transactions offline.",
+    title: "Virtual machines, private communication and a Monero node",
+    description: "What we can set up on your equipment: separate Linux and Windows machines, access through VPN and Tor, private communication and a Monero node.",
     sections: [
       { title: "Work phones and confidential conversations", grapheneProfiles: true, messagingComparison: true, paragraphs: [
         "A journalist may need to protect a conversation with a source. A public official or their team may need to separate public accounts and social media from internal communications. We consider GrapheneOS on a supported device and check apps, updates, backups and account recovery.",
         "SimpleX Chat uses invitations and can work without a phone number or public username. XMPP is federated and lets users choose a server. Compatible clients with OMEMO enabled encrypt message contents end to end. Metadata exposure, notifications and backups still matter.",
       ] },
+      { title: "What can run in a virtual machine", paragraphs: [
+        "A virtual machine is a separate computer inside your own computer or server. It can have its own system, network and access rules. We set machines up on equipment or a server you choose, and access and keys stay with you.",
+        "On Linux, that can be an internal service, a database or a Monero node. A Windows machine makes sense when accounting software or an older tool only runs on Windows, so we keep it apart from the rest of the network. Sensitive browsing can have its own machine whose traffic only goes through Tor.",
+        "We write repeatable steps as scripts in Bash, PowerShell or Python: creating a machine from the same template, firewall rules, updates and backups. A snapshot helps before a risky change, but it does not replace a backup on another device. That is why we also test restoring the data.",
+      ] },
       { title: "Virtual machines without public IP addresses", architecture: "privacy", paragraphs: [
-        "Our virtual machines use private addresses. Administration goes through a VPN, with firewall rules deciding which devices and network segments can reach each service. We test access from restricted segments and what happens if the VPN tunnel drops.",
+        "If a service does not need to be reachable from the internet, we give its machine only a private address. Administration goes through a VPN, with firewall rules deciding which devices and network segments can reach each service. We test access from restricted segments and what happens if the VPN tunnel drops.",
         "Whonix separates applications in the Workstation from the Gateway that routes their traffic through Tor. In a VPN-then-Tor setup, the internet provider sees the VPN connection. For a public website, the last hop is a Tor exit relay. Each part of the route sees different information, and any privacy benefit depends on configuration and who you are protecting against.",
       ] },
-      { title: "From our work · A node, a view-only wallet and offline signing", moneroWorkflow: true, paragraphs: [
-        "We ran a full Monero node with its own chain copy on a Unix gateway. The node synchronizes and verifies the chain. A view-only wallet uses a private view key to track incoming payments, while a separate offline machine holds the private spend key and signs transactions.",
+      { title: "Example · A node, a view-only wallet and offline signing", moneroWorkflow: true, paragraphs: [
+        "If you want to accept Monero without relying on someone else's node, we can set up a full node with its own copy of the chain. We have set this up before, on a Unix gateway. The node synchronizes and verifies the chain. A view-only wallet uses a private view key to track incoming payments, while a separate offline machine holds the private spend key and signs transactions.",
         "A view-only wallet can identify incoming payments. For an accurate picture of what has been spent, it needs additional information from the signing wallet. In an educational checkout, this lets a service check orders while the ability to spend stays on a different device.",
       ] },
       { title: "Choosing what to separate", paragraphs: [
         "We use the same principle in software work: the part that displays information can be separate from the part authorized to act. When reducing dependence on a provider, we compare self-managed and federated options by who maintains them, who has access and how data can be moved or restored after a failure.",
       ] },
     ],
-    sourceLabels: ["GrapheneOS — device support and security", "SimpleX — user guide", "XMPP Standards Foundation — OMEMO", "Whonix — Gateway and Workstation", "Tor Project — using Tor with a VPN", "Monero — offline signing and view-only wallets", "Monero — remote nodes", "Tor Project — traffic visibility with Tor and HTTPS", "Mullvad — example of what happens when a VPN disconnects", "Monero — what a full node does", "Monero — what a view-only wallet can see", "SimpleX — private message routing", "SimpleX — migrating data to a new device", "XMPP Standards Foundation — Message Archive Management (MAM)", "GrapheneOS — isolated user profiles", "GrapheneOS — access to files and contacts", "Whonix — risks of combining Tor and tunnels"],
+    sourceLabels: ["GrapheneOS — device support and security", "SimpleX — user guide", "XMPP Standards Foundation — OMEMO", "Whonix — Gateway and Workstation", "Tor Project — using Tor with a VPN", "Monero — offline signing and view-only wallets", "Monero — remote nodes", "Tor Project — traffic visibility with Tor and HTTPS", "Mullvad — example of what happens when a VPN disconnects", "Monero — what a full node does", "Monero — what a view-only wallet can see", "SimpleX — private message routing", "SimpleX — migrating data to a new device", "XMPP Standards Foundation — Message Archive Management (MAM)", "GrapheneOS — isolated user profiles", "GrapheneOS — access to files and contacts", "Whonix — risks of combining Tor and tunnels", "cloud-init — configuring a Linux machine on first boot", "Microsoft — PowerShell scripting"],
   },
   "monolit-ili-mikroservisi": {
     category: "Privacy and infrastructure",
