@@ -11,16 +11,20 @@ describe("projects list", () => {
   it("r003_lists_the_seven_projects_with_links", async () => {
     const { status, html } = await page("/projects");
     expect(status).toBe(200);
-    for (const p of PROJECTS) expect(html).toContain(`href="/projects/${p}"`);
-    for (const p of PROJECTS) expect(html).toContain(`data-card="${p}"`);
+    for (const p of PROJECTS.filter((project) => project !== "ask-boris")) {
+      expect(html).toContain(`href="/projects/${p}"`);
+      expect(html).toContain(`data-card="${p}"`);
+    }
+    expect(html).not.toContain('href="/projects/ask-boris"');
   });
 
   it("r003_each_entry_has_its_phase_and_purpose", async () => {
-    const { text } = await page("/projects");
-    expect(text).toContain("evals phase: Spec");
+    const { html, text } = await page("/projects");
+    expect(text).toContain("Catch changes in assistant behavior");
+    expect(text).toContain("phase: Spec");
     expect(text).toContain("Fixture project evals, made up for the tests.");
     expect(text).not.toContain("It has a second sentence.");
-    expect(text).toContain("incident-agent Purpose could not be read.");
+    expect(html.match(/data-card="incident-agent"[\s\S]*?<\/li>/)?.[0]).toContain("Purpose could not be read.");
   });
 });
 
@@ -66,8 +70,9 @@ describe("a page for every project", () => {
   // Projects with no list under tests/fixtures/results; those with one are
   // in eval-history.test.ts (R-028).
   it.each(PROJECTS.filter((p) => !existsSync(join(process.cwd(), "tests/fixtures/results", p, "index.json"))))("r008_no_eval_or_demo_part_without_one %s", async (p) => {
-    const { text } = await page(`/projects/${p}`);
-    expect(text.toLowerCase()).not.toMatch(/eval results|coming soon|\bdemo\b/);
+    const { html } = await page(`/projects/${p}`);
+    expect(html).not.toContain("data-eval-link");
+    expect(html).not.toContain("data-demo-link");
   });
 });
 
@@ -101,12 +106,11 @@ describe("documents as pages", () => {
     expect(html).toContain('href="https://github.com/bok1c4/portfolio-workspace/blob/fixture/ask-boris/BRIEF.md"');
   });
 
-  it("r015_system_page_shows_the_architecture_and_links_shared_documents", async () => {
-    const { status, html, text } = await page("/system");
-    expect(status).toBe(200);
-    expect(text).toContain("Architecture");
-    for (const name of ["decisions", "contracts", "conventions", "open_questions", "readme"]) {
-      expect(html).toContain(`href="/system/docs/${name}"`);
+  it("keeps shared documents available after consolidating the project archive", async () => {
+    for (const address of ["/system", "/projects/portfolio-workspace"]) {
+      const { html, status } = await page(address);
+      expect(status).toBe(200);
+      expect(html).toContain('href="https://bok1c4.com/projects"');
     }
     expect((await page("/system/docs/decisions")).status).toBe(200);
   });

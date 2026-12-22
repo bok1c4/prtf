@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-22
+
+- CVs in both languages: the GHG entry says the module was built, and Odoo is named without versions. PDFs printed again.
+- Blog: added an article in both languages on analyzing GitHub pull requests for AI training tasks, with an interactive candidate review.
+
+## 2026-12-21
+
+- Reworked the portfolio around Boris, selected work and Kibnet. Added a Serbian journal, article metadata and a static knowledge export.
+- Added an animated blog workstation with interactive IDE, SSH/VM and Whonix/Tor monitors and a three-step local simulation.
+- Refined the monitors into a Whonix browser window, a Git review, and a Hugging Face model plus service and test dashboard.
+- Updated the blog scene with a routing terminal, Neovim and LazyGit, Claude Code and OpenCode sessions, and a clickable GrapheneOS phone.
+- Organized the project archive by problem. Added approach and outcome summaries and a Portfolio Workspace page that lists the seven component projects.
+- Listed portfolio projects directly by category and introduced a site-wide Ask Boris conversation bubble.
+
 ## 2026-12-18: Scout under AI systems
 
 At the owner's word on 2026-12-18 (workspace site P-023): Scout is public, micro1 may be named on the portfolio ("Name micro1"), and the portfolio follows it.

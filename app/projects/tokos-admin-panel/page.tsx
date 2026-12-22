@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -36,6 +37,7 @@ export default function TokosPage() {
           <SmartLink href="/projects" className="underline underline-offset-2">all projects</SmartLink>
         </p>
       </Pane>
+      <CaseNotes slug={tokos.slug} />
       <Part id="what-title" title="What it is" part="what" text={tokos.what} />
       <Part id="arch-title" title="Architecture" part="architecture" text={tokos.architecture} />
       <Part id="how-title" title="How it was built" part="how" text={tokos.how} />

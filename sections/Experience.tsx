@@ -1,8 +1,9 @@
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { education, roles } from "@/data";
+import { fairphoneOverview, founderRole } from "@/data/experience";
+import SmartLink from "@/components/ui/SmartLink";
 
-/** Roles as `git log`, newest first, the period as the ref. */
 export default function Experience() {
   return (
     <Pane id="experience" title="~/experience.md" labelledBy="experience-title">
@@ -10,10 +11,9 @@ export default function Experience() {
         id="experience-title"
         command="git log --oneline experience"
         title="Experience"
-        lede="Newest first. Client work is described at the level the engagement allows."
       />
-      <ol className="space-y-5 text-[14px]" aria-label="Experience, newest first">
-        {roles.map((role) => (
+      <ol className="space-y-5 text-[14px]" aria-label="Experience">
+        {[founderRole, ...roles].map((role) => (
           <li
             key={`${role.period}-${role.title}`}
             className="grid gap-1.5 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-3"
@@ -27,13 +27,13 @@ export default function Experience() {
                 <span className="text-muted"> · </span>
                 <span className="text-gb-green">{role.company}</span>
               </p>
-              {(role.meta || role.summary) && (
+              {role.meta && (
                 <p className="text-[13px] text-muted">
-                  {[role.meta, role.summary].filter(Boolean).join(" · ")}
+                  {role.meta}
                 </p>
               )}
               <ul className="mt-1.5 space-y-1">
-                {role.highlights.map((item) => (
+                {(role.company === "Fairphone" ? fairphoneOverview : role.highlights).map((item) => (
                   <li key={item} className="flex gap-2 leading-relaxed text-ink-2">
                     <span aria-hidden="true" className="text-gb-bg4">
                       -
@@ -51,6 +51,7 @@ export default function Experience() {
         <span className="text-gb-blue">education:</span> {education.degree},{" "}
         {education.institution}
       </p>
+      <SmartLink className="editorial-secondary" href="/resume">View my CV</SmartLink>
     </Pane>
   );
 }

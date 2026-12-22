@@ -46,7 +46,7 @@ describe("an other repository's project page", () => {
   it("s10_purpose_is_the_first_sentence_of_what_it_is_on_page_and_card", async () => {
     const { text } = await page("/projects/http-proxy");
     expect(text).toContain("HTTP-Proxy is a fixture chain of proxy hops.");
-    const home = (await page("/")).html;
+    const home = (await page("/projects")).html;
     const card = between(home, 'data-card="HTTP-Proxy"');
     const end = card.indexOf("</li>");
     expect(card.slice(0, end)).toContain("HTTP-Proxy is a fixture chain of proxy hops.");
@@ -125,7 +125,7 @@ describe("an other repository's files as pages", () => {
 
 describe("the other repositories elsewhere", () => {
   it("s5_a_repository_not_pinned_stays_a_card", async () => {
-    const card = between((await page("/")).html, 'data-card="MindLockr"');
+    const card = between((await page("/projects")).html, 'data-card="MindLockr"');
     const one = card.slice(0, card.indexOf("</li>"));
     expect(one).toContain("MindLockr is a desktop app for keeping secrets encrypted in a folder on your own disk.");
     expect(one).toContain('href="https://github.com/bok1c4/MindLockr"');

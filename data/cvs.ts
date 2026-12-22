@@ -1,3 +1,6 @@
+import { portfolioRole } from "./site";
+import { fairphoneScope } from "./experience";
+
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
 // CONTENT_REVIEW.md). Generated once from that text; edit here from now on.
@@ -32,14 +35,30 @@ export const cvHeader = {
   languages: "English: fluent, all work communication in English · Serbian: native",
 };
 
+const founder: CvRole = {
+  heading: `${portfolioRole.en} · Kibnet`,
+  period: "Present",
+  bullets: [
+    "Run client consultations, define project scope, and agree on how the team will review and roll out business applications, integrations and private AI.",
+  ],
+};
+
+const studioAssistant: CvProject = {
+  title: "Project intake assistant",
+  rest: "· Studio website · Astro, TypeScript",
+  bullets: [
+    "Built with the studio team. Visitors can describe a project in their own words, answer follow-up questions and prepare a brief to share before a consultation.",
+  ],
+};
+
 export const cvs: Cv[] = [
   {
     slug: "ai",
     path: "/resume",
     file: "Boris_Nikolic_CV.pdf",
-    label: "AI and forward deployed",
-    headline: "Software Engineer · AI Engineer · Forward Deployed Engineer",
-    summary: "Software engineer building LLM applications and production backends in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I turn specifications written by non-technical stakeholders into production Odoo modules, from requirements to deployment. In public I build and run a RAG agent, live since December 2026, with a CI-gated eval set, a shared eval harness and an LLM platform with a model gateway, usage limits and tracing, each spec-first with every decision documented. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
+    label: "Founder & Consulting",
+    headline: portfolioRole.en,
+    summary: "I work alongside client teams to understand how a process works, identify what can be automated, and build around the systems they already use. My work covers business applications, integrations and private AI with human review. I set up my projects' hosting, databases and tracing myself.",
     skills: [
       ["AI and LLM", "RAG, hybrid retrieval (vector and full-text search, reciprocal rank fusion), embeddings (bge-m3), LLM evaluation (CI eval gates, LLM-as-judge checked against human labels), prompt engineering, structured JSON output, OpenAI API (GPT-4o, Assistants API), OpenRouter, Cloudflare AI Gateway, agentic coding (Claude Code, Codex)"],
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++"],
@@ -48,35 +67,28 @@ export const cvs: Cv[] = [
       ["Cloud and DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon and Supabase (all on AWS), Railway, Cloudflare Workers and D1, Firebase, Grafana Cloud, Azure (university), OpenTelemetry, Linux"],
     ],
     experience: [
+      founder,
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
+        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: [
-          "Own Fairphone's two EU-side sustainability modules, both live in production: gather requirements from non-technical stakeholders, explain trade-offs in plain language, and take each change through GitLab merge-request review to production.",
+          fairphoneScope,
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
-          "Built GHG carbon accounting: backported Odoo's ESG module from v19 to v16, with finance and supply collectors that compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
+          "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with OWL dashboards on JSON routes backed by materialized SQL views, refreshed in dependency order.",
-          "Use AI across the delivery loop (reading specifications, stakeholder communication, planning, coding) and now evaluate where it helps and where it does not; this led to odoo-copilot, now in build, an assistant that lets stakeholders build correct import files without a developer.",
         ],
       },
       {
-        heading: "Freelance Full-Stack Developer · Tokos (online shop)",
+        heading: "Freelance Full-Stack Developer",
         period: "2024",
         bullets: [
-          "Built the shop's admin panel in Next.js and TypeScript (products, categories, orders, order history) and a Go service that pushes new orders and product changes to it in real time over WebSockets; PostgreSQL with Prisma and GORM.",
+          "Built an online shop's admin panel in Next.js and TypeScript (products, categories, orders, order history) and a Go service that pushes new orders and product changes to it in real time over WebSockets; PostgreSQL with Prisma and GORM.",
         ],
       },
     ],
     earlier: "Frontend Developer (part-time), high-school partner company, Zaječar, 2023: React components built to spec in a production codebase · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
-      {
-        title: "ask-boris: RAG agent with citations",
-        rest: "· Python, PostgreSQL, Starlette · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
-        bullets: [
-          "Answers questions about my work from 2,680 passages of 12 pinned repositories, citing a source for every line; hybrid retrieval over bge-m3 vectors and full-text search, merged by rank; declines out-of-scope and non-English questions.",
-          "Its 55-case eval set runs in CI and blocks the deploy on failure; the live version passed at 49 of 55. Took it from 29 to 49 of 55 passing over six runs in one day by tracing each failure to its cause, such as a reasoning model spending its output budget and cutting off JSON, and text search ranking passages by stop words. Every run, failed ones included, is published at bok1c4.com/projects/ask-boris/evals.",
-        ],
-      },
+      studioAssistant,
       {
         title: "evals and platform: eval harness and LLM infrastructure",
         rest: "· Python, Go, TypeScript · Parts live · github.com/bok1c4/portfolio-workspace",
@@ -107,8 +119,8 @@ export const cvs: Cv[] = [
     path: "/resume/systems",
     file: "Boris_Nikolic_CV_Systems.pdf",
     label: "Systems",
-    headline: "Software Engineer · Systems, Networking and Backend",
-    summary: "Software engineer working close to the system: sockets, encryption, concurrency and PostgreSQL. In public I write C, C++17/20 and Go: a multi-hop encrypting proxy, a multi-device password manager and socket servers, each tested in CI. In production at Fairphone since May 2025, I build PostgreSQL-backed Python services with resumable, lock-safe background jobs.",
+    headline: "Systems Engineer · Reliability & Infrastructure",
+    summary: "I build and operate systems that can recover from interruptions and safely retry work. At Fairphone, I developed resumable background jobs for production Odoo modules. My public work covers Linux networking and concurrent services in C, C++ and Go.",
     skills: [
       ["Languages", "C, C++ (C++17, C++20), Go, Python, SQL; also TypeScript, Rust"],
       ["Systems and networking", "POSIX sockets, TCP, poll() and select(), threads, HTTP, TLS, Tor onion services, Linux"],
@@ -119,20 +131,21 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
+        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: [
           "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
           "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with materialized SQL views refreshed in dependency order.",
           "Designed and built FairMaterials from scratch (live since August 2026): converts purchase lines into grams of four metals through time-versioned recipes, with largest-remainder rounding at 1 µg, posted to a signed material ledger.",
-          "Own both EU-side sustainability modules, live in production: requirements with stakeholders, GitLab merge-request review, deployment.",
+          fairphoneScope,
         ],
       },
+      founder,
       {
-        heading: "Freelance Full-Stack Developer · Tokos (online shop)",
+        heading: "Freelance Full-Stack Developer",
         period: "2024",
         bullets: [
-          "Built a Go service that pushes new orders and product changes to the shop's Next.js admin panel in real time over WebSockets; PostgreSQL with GORM and Prisma.",
+          "Built a Go service that pushes new orders and product changes to an online shop's Next.js admin panel in real time over WebSockets; PostgreSQL with GORM and Prisma.",
         ],
       },
     ],
@@ -182,8 +195,8 @@ export const cvs: Cv[] = [
     path: "/resume/backend",
     file: "Boris_Nikolic_CV_Backend.pdf",
     label: "Backend",
-    headline: "Backend Software Engineer · Python, Go, PostgreSQL",
-    summary: "Backend engineer working in Python, Go, TypeScript and PostgreSQL. At Fairphone since May 2025, I own two production Odoo modules end to end, from stakeholder requirements to deployment, including resumable background jobs and a change data capture API. In public: a live RAG service on PostgreSQL behind CI-gated deploys, LLM infrastructure with usage limits and tracing, and event-driven services on RabbitMQ and WebSockets. I set up my projects' hosting, databases and tracing myself and pick up a new cloud provider quickly with AI coding agents.",
+    headline: "Backend Software Engineer · APIs & Integrations",
+    summary: "I turn business rules into APIs and data workflows in Python, Go and PostgreSQL. At Fairphone, I develop and maintain Odoo modules and built a prototype API for sharing updates with external systems. I set up my projects' hosting, databases and tracing myself.",
     skills: [
       ["Languages", "Python, Go, TypeScript, SQL; also C++, PHP (Laravel)"],
       ["Backend", "REST API design, Go (Gin, chi), NestJS, Odoo module development, Starlette, JWT auth and RBAC, WebSockets, Server-Sent Events"],
@@ -194,34 +207,29 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
+        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: [
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
-          "Built GHG carbon accounting: backported Odoo's ESG module from v19 to v16, with finance and supply collectors that compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
+          "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
           "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s with JSON routes backed by materialized SQL views, refreshed in dependency order.",
           "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-          "Own the full cycle with stakeholders: requirements, plain-language trade-offs, GitLab merge-request review, deployment to production.",
+          fairphoneScope,
         ],
       },
+      founder,
       {
-        heading: "Freelance Full-Stack Developer · Tokos (online shop)",
+        heading: "Freelance Full-Stack Developer",
         period: "2024",
         bullets: [
-          "Built a Go service that pushes new orders and product changes to the shop's admin panel in real time over WebSockets, and the Next.js admin panel itself; PostgreSQL with GORM and Prisma.",
+          "Built an online shop's Next.js admin panel and a Go service that pushes new orders and product changes to it in real time over WebSockets; PostgreSQL with GORM and Prisma.",
           "Built NestJS servers and REST APIs with authentication and PostgreSQL, with their React frontends.",
         ],
       },
     ],
     earlier: "Frontend Developer (part-time), Zaječar, 2023 · Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
-      {
-        title: "ask-boris: RAG service with citations",
-        rest: "· Python, Starlette, PostgreSQL · Live since December 2026 · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace (ask-boris folder)",
-        bullets: [
-          "Starlette service with hybrid vector and full-text search in Postgres (psycopg 3, at most five connections), a 64 KiB request limit and a 55-case eval set that blocks the deploy on failure; the live version passed at 49 of 55.",
-        ],
-      },
+      studioAssistant,
       {
         title: "platform: shared infrastructure",
         rest: "· Python, Go, TypeScript · Parts live · github.com/bok1c4/portfolio-workspace (platform folder)",
@@ -253,8 +261,8 @@ export const cvs: Cv[] = [
     path: "/resume/full-stack",
     file: "Boris_Nikolic_CV_Full_Stack.pdf",
     label: "Full stack",
-    headline: "Full-Stack Software Engineer · Python, Go, PostgreSQL, React, Next.js",
-    summary: "Backend-focused full-stack engineer: Python, Go, TypeScript and PostgreSQL on the server, React and Next.js in the browser. At Fairphone since May 2025, I take features from stakeholder requirements to production, from the database job to the dashboard. I have built both sides of a live AI feature (a RAG service and the page that calls it), an e-commerce back office with real-time order updates, and am building an Odoo agent with its own Next.js chat app. I set up my projects' hosting, databases and tracing myself, build daily with AI coding agents (Claude Code, Codex) that let me pick up a new cloud provider quickly, and verify every change myself.",
+    headline: "Full-Stack Software Engineer · Business Applications",
+    summary: "I take a workflow from stakeholder requirements to a working application, covering the database, backend and interface. For an online shop, I built an admin panel and a service that delivers live order updates. I set up my projects' hosting, databases and tracing myself.",
     skills: [
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also PHP (Laravel), C++"],
       ["Frontend", "React, Next.js (App Router, Server Components), Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Angular, Odoo OWL"],
@@ -265,20 +273,21 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, PostgreSQL, OWL, GitLab",
+        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: [
-          "Own Fairphone's two EU-side sustainability modules, both live in production, through the full cycle: requirements from non-technical stakeholders, plain-language trade-offs, GitLab merge-request review, deployment.",
+          fairphoneScope,
           "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes and posts them to a signed material ledger.",
-          "Built GHG carbon accounting: backported Odoo's ESG module from v19 to v16, with collectors that compute kgCO₂e from journal items and purchase lines.",
+          "Built the GHG module for carbon accounting: collectors compute kgCO₂e from journal items and purchase lines.",
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s: OWL dashboards on JSON routes, backed by materialized SQL views refreshed in dependency order.",
           "Made rebuilds resumable with chunked jobs under PostgreSQL advisory locks and idempotent replays, so a failed run never leaves a period empty.",
         ],
       },
+      founder,
       {
-        heading: "Freelance Full-Stack Developer · Tokos (online shop)",
+        heading: "Freelance Full-Stack Developer",
         period: "2024",
         bullets: [
-          "Built the shop's content management and its admin panel in Next.js and TypeScript: products, categories, orders and order history.",
+          "Built content management and a Next.js and TypeScript admin panel for an online shop, covering products, categories, orders and order history.",
           "Built the notification system: a Go service that pushes new orders and product changes to the admin panel in real time over WebSockets; PostgreSQL with Prisma and GORM.",
         ],
       },
@@ -292,14 +301,7 @@ export const cvs: Cv[] = [
     ],
     earlier: "Web Development Intern (school programme), Zaječar, 2022.",
     projects: [
-      {
-        title: "The Ask feature, both sides: ask-boris and bok1c4.com",
-        rest: "· Python, Starlette, PostgreSQL, Next.js 15, React 19, TypeScript · Live · bok1c4.com/ask · github.com/bok1c4/portfolio-workspace · github.com/bok1c4/prtf",
-        bullets: [
-          "Built both sides of the Ask feature: the Python service, with hybrid vector and full-text search in Postgres and a citation for every line, and the Next.js page that calls it, with browser tests of privacy and timing.",
-          "The site builds a page for each project from its repository's README and diagrams at a pinned commit, and eval result pages from a results branch; statically exported and deployed by its own GitHub Actions workflow.",
-        ],
-      },
+      studioAssistant,
       {
         title: "odoo-copilot: Odoo agent with a chat app",
         rest: "· Python, Starlette, MCP, Next.js, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
@@ -322,8 +324,8 @@ export const cvs: Cv[] = [
     path: "/resume/web",
     file: "Boris_Nikolic_CV_Web.pdf",
     label: "Web",
-    headline: "Software Engineer · Web (React, Next.js, TypeScript)",
-    summary: "Web engineer building for the web since 2022: React, Next.js and TypeScript in the browser, with the Go, Python and PostgreSQL backends behind them. At Fairphone since May 2025, I build production dashboards and the data paths that make them fast. I have shipped e-commerce back offices with real-time updates, the Ask page of a live AI agent, and a React and TypeScript desktop app over a Go backend. My own site, bok1c4.com, is the live example.",
+    headline: "Web Engineer · Portals & Dashboards",
+    summary: "I build web interfaces for day-to-day work using React, Next.js and TypeScript. For Fairphone, I improved a reporting dashboard and reduced its load time from 2.8 s to 0.55 s. For an online shop, I built an admin panel that displays live order updates.",
     skills: [
       ["Frontend", "React, Next.js (App Router, Server Components, static export), TypeScript, JavaScript, Tailwind CSS, shadcn/ui, Zustand, Redux Toolkit, Vite, Angular, Odoo OWL"],
       ["Testing and quality", "Vitest, unit tests of pure logic, GitHub Actions"],
@@ -334,18 +336,19 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo 16, OWL, PostgreSQL, GitLab",
+        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
         bullets: [
           "Cut the FairMaterials dashboard's load time from 2.8 s to 0.55 s: OWL dashboards on JSON routes, backed by materialized SQL views refreshed in dependency order.",
-          "Designed and built FairMaterials from scratch (live since August 2026), which tracks gold, cobalt, tin and tungsten in purchased products, and GHG carbon accounting, which reports kgCO₂e from finance and supply data.",
-          "Work from specifications written by non-technical stakeholders, explain trade-offs in plain language, and take each change through GitLab merge-request review to production.",
+          "Designed and built FairMaterials from scratch (live since August 2026), which tracks gold, cobalt, tin and tungsten in purchased products, and the GHG module, which reports kgCO₂e from finance and supply data.",
+          fairphoneScope,
         ],
       },
+      founder,
       {
-        heading: "Freelance Full-Stack Developer · Tokos (online shop)",
+        heading: "Freelance Full-Stack Developer",
         period: "2024",
         bullets: [
-          "Built the shop's admin panel in Next.js and TypeScript (products, categories, orders, order history), updated in real time over WebSockets by a Go notification service I also wrote.",
+          "Built an online shop's admin panel in Next.js and TypeScript (products, categories, orders, order history), updated in real time over WebSockets by a Go notification service I also wrote.",
         ],
       },
       {
@@ -368,8 +371,8 @@ export const cvs: Cv[] = [
         title: "bok1c4.com: portfolio site",
         rest: "· Next.js 15, React 19, TypeScript, Tailwind CSS · Live · github.com/bok1c4/prtf",
         bullets: [
-          "Builds a page for each project from its repository's README and diagrams at a pinned commit, eval result pages from a results branch, and an Ask page wired to ask-boris's production service.",
-          "Built in slices against an approved spec, where every test names the requirement it proves: browser tests of privacy and timing on the Ask page, a check on every build that no private project's name appears, and a one-page CV printed from the site's own /resume route.",
+          "Publishes project documentation and evaluation results from versioned repositories, alongside an engineering blog with interactive examples in English and Serbian.",
+          "Added browser checks for interactive diagrams, language navigation and the CV downloads. Each PDF is generated from its web page.",
         ],
       },
       {

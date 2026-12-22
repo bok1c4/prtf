@@ -22,5 +22,5 @@ export default async function SystemDocumentPage({ params }: Props) {
   const { name } = await params;
   const doc = documentAt(`/system/docs/${name.join("/")}`);
   if (!doc) notFound();
-  return <DocumentView doc={doc} back={{ href: "/system", label: "system" }} />;
+  return <DocumentView doc={doc} back={{ href: "/projects", label: "all projects" }} />;
 }

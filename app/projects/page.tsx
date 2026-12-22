@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
-import Pane from "@/components/ui/Pane";
-import SectionHeader from "@/components/ui/SectionHeader";
+import SmartLink from "@/components/ui/SmartLink";
 import WorkList from "@/components/WorkList";
+import { kibnetUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "The seven projects of the AI portfolio, each with its true phase and its documents.",
+  description:
+    "Explore projects by the problems they solve, from document intake and reliable AI to privacy and digital products.",
   alternates: { canonical: "/projects" },
 };
 
@@ -14,16 +15,18 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <Container width="full" className="py-8">
-      <Pane title="projects" labelledBy="projects-title">
-        <SectionHeader
-          id="projects-title"
-          path="~/workspace"
-          command="ls"
-          title="Projects"
-          lede="Every project, grouped by kind. The seven workspace projects are built spec-first, brief, spec, design, then code, and their pages show the phase each is really in."
-        />
-        <WorkList headingLevel={2} />
-      </Pane>
+      <header className="mb-7 space-y-2">
+        <h1 className="font-display text-5xl">Projects</h1>
+        <p className="max-w-[65ch] text-ink-2">
+          Notes on what I built, the problems behind each project and what it produced.
+        </p>
+      </header>
+      <WorkList headingLevel={2} />
+      {kibnetUrl && (
+        <div className="editorial-actions border-t border-line pt-5">
+          <SmartLink className="editorial-secondary" href={kibnetUrl}>Visit Kibnet for new projects</SmartLink>
+        </div>
+      )}
     </Container>
   );
 }

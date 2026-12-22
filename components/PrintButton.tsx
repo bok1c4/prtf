@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { buttonClasses } from "@/components/ui/ButtonLink";
 
-export default function PrintButton() {
+export default function PrintButton({ label = "Print or save as PDF" }: { label?: string }) {
   // The CV font is used only in print, so the browser would not fetch it
   // until the print dialog opens, and the first print would fall back to a
   // system font with different line breaks. Load it up front instead.
@@ -24,7 +24,7 @@ export default function PrintButton() {
       onClick={() => window.print()}
       className={buttonClasses("primary", "sm")}
     >
-      Print or save as PDF
+      {label}
     </button>
   );
 }

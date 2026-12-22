@@ -1,8 +1,9 @@
 import type { PersonalInfo, Positioning } from "@/types";
+import { portfolioRole } from "./site";
 
 export const personal: PersonalInfo = {
   name: "Boris Nikolić",
-  title: "Software Engineer",
+  title: portfolioRole.en,
   handle: "boris@prtf",
   email: "borisnikolic2302@gmail.com",
   location: "Belgrade, Serbia",

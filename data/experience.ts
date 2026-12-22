@@ -1,5 +1,22 @@
 import type { Education, Role } from "@/types";
 
+export const founderRole: Role = {
+  title: "Founder and Software Consultant",
+  company: "Kibnet",
+  period: "Present",
+  highlights: [
+    "I work with clients to understand where work gets stuck, then scope and build web applications, integrations and private AI around their existing processes.",
+  ],
+};
+
+export const fairphoneScope =
+  "Lead development of new Odoo modules and maintain existing ones. Work with stakeholders on requirements, review code in GitLab, and take changes through to production.";
+
+export const fairphoneOverview = [
+  fairphoneScope,
+  "Work includes material traceability and greenhouse-gas reporting from finance and purchasing data.",
+];
+
 /** Newest first, wording as on the CV. */
 export const roles: Role[] = [
   {
@@ -8,14 +25,14 @@ export const roles: Role[] = [
     period: "2025 – Present",
     meta: "Contracted via KIBNET, Belgrade",
     summary:
-      "Python · Odoo 16 · PostgreSQL · OWL · GitLab. Owns the EU-side sustainability modules, both live.",
+      "Python · Odoo · PostgreSQL · OWL · GitLab. Odoo module development, maintenance and delivery.",
     highlights: [
       "FairMaterials, designed and built from scratch (live since August 2026): turns received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, splits them across fair-sourcing programs with largest-remainder rounding at 1 µg, and posts them to a signed material ledger.",
-      "GHG carbon accounting: backported Odoo's ESG module from v19 to v16 and built finance and supply collectors that turn journal items and received purchase lines into kgCO₂e, using rule-matched emission factors and per-period currency rates.",
+      "GHG module for carbon accounting: finance and supply collectors turn journal items and received purchase lines into kgCO₂e, using rule-matched emission factors and per-period currency rates.",
       "Resumable background jobs: chunked rebuilds under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
       "Reporting: OWL dashboards on JSON routes backed by materialized SQL views refreshed in dependency order; FairMaterials dashboard load cut from 2.8 s to 0.55 s.",
       "CDC API (prototype): external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-      "Full cycle with stakeholders: requirements, plain-language trade-offs, GitLab merge-request review, deployment to production.",
+      fairphoneScope,
     ],
     note: "Client-owned, licensed software; details limited by agreement.",
   },

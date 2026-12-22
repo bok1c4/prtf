@@ -15,13 +15,18 @@ import { pdfPages } from "../lib/build/pdf-pages.mjs";
 import { serve } from "../tests/support/static-server.mjs";
 
 // The same list as data/cvs.ts, kept here so this script needs no build step.
-export const CVS = [
+const ENGLISH_CVS = [
   { path: "/resume", file: "Boris_Nikolic_CV.pdf" },
   { path: "/resume/systems", file: "Boris_Nikolic_CV_Systems.pdf" },
   { path: "/resume/backend", file: "Boris_Nikolic_CV_Backend.pdf" },
   { path: "/resume/full-stack", file: "Boris_Nikolic_CV_Full_Stack.pdf" },
   { path: "/resume/web", file: "Boris_Nikolic_CV_Web.pdf" },
 ];
+
+export const CVS = [...ENGLISH_CVS, ...ENGLISH_CVS.map(({ path, file }) => ({
+  path: `/sr${path}`,
+  file: file.replace(/\.pdf$/, "_SR.pdf"),
+}))];
 
 async function main(out = "out") {
   const server = await serve(out, 0);

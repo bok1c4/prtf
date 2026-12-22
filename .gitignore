@@ -3,6 +3,7 @@ node_modules/
 
 # next.js
 .next/
+.next-dev/
 out/
 
 # production
@@ -38,3 +39,6 @@ next-env.d.ts
 # page scores, fetched from the branch site-metrics when the site builds
 .metrics/
 measurement/
+
+# PDFs generated for local CV preview
+/public/Boris_Nikolic_CV*.pdf

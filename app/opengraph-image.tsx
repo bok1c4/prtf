@@ -1,128 +1,22 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { personal, positioning, SITE } from "@/data";
+import { personal, SITE } from "@/data";
+import { portfolioRole } from "@/data/site";
 
-/** Made once at build time: the site is exported as static files (ADR-0001). */
 export const dynamic = "force-static";
-
 export const alt = SITE.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** JetBrains Mono Regular as TTF, from the repository (app/fonts/README.md). */
-async function loadFont() {
-  return readFile(join(process.cwd(), "app/fonts/JetBrainsMono-Regular.ttf"));
-}
-
-export default async function OpenGraphImage() {
-  const font = await loadFont();
+export default function OpenGraphImage() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          backgroundColor: "#1d2021",
-          color: "#ebdbb2",
-          fontFamily: "JetBrains Mono",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            padding: "18px 40px",
-            backgroundColor: "#3c3836",
-            fontSize: 22,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              backgroundColor: "#b8bb26",
-              color: "#1d2021",
-              padding: "2px 12px",
-              fontWeight: 700,
-            }}
-          >
-            [prtf]
-          </div>
-          <div style={{ display: "flex", color: "#d5c4a1" }}>0:home 1:work 2:exp 3:skills</div>
-          <div style={{ display: "flex", marginLeft: "auto", color: "#a89984" }}>
-            {personal.handle}
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-            padding: "48px 64px",
-            gap: 22,
-          }}
-        >
-          <div style={{ display: "flex", fontSize: 26, color: "#d5c4a1" }}>
-            <span style={{ color: "#b8bb26" }}>{personal.handle}</span>
-            <span style={{ color: "#a89984" }}>:~$&nbsp;</span>
-            <span>cat README.md</span>
-          </div>
-          <div style={{ display: "flex", fontSize: 54, color: "#fabd2f", fontWeight: 700 }}>
-            # {personal.name}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              fontSize: 34,
-              lineHeight: 1.25,
-              maxWidth: 1040,
-            }}
-          >
-            <div style={{ display: "flex" }}>{positioning.taglineLead} ·</div>
-            <div style={{ display: "flex", color: "#8ec07c" }}>
-              {positioning.taglineFocus}
-            </div>
-          </div>
-          <div style={{ display: "flex", fontSize: 22, lineHeight: 1.35, color: "#a89984", marginTop: 8, maxWidth: 1040 }}>
-            {positioning.roleLine}
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            backgroundColor: "#3c3836",
-            fontSize: 22,
-            color: "#d5c4a1",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              backgroundColor: "#b8bb26",
-              color: "#1d2021",
-              padding: "10px 24px",
-              fontWeight: 700,
-            }}
-          >
-            NORMAL
-          </div>
-          <div style={{ display: "flex", padding: "10px 24px" }}>
-            Python · Go · PostgreSQL · React
-          </div>
-          <div style={{ display: "flex", marginLeft: "auto", padding: "10px 24px", color: "#a89984" }}>
-            {SITE.url.replace("https://", "")}
-          </div>
-        </div>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center",
+        width: "100%", height: "100%", padding: 86, background: "#110b1c", color: "#f3e9ff" }}>
+        <div style={{ display: "flex", color: "#76e9ec", fontSize: 30 }}>{portfolioRole.en}</div>
+        <div style={{ display: "flex", fontSize: 88, fontWeight: 700, margin: "16px 0 8px" }}>{personal.name}</div>
+        <div style={{ display: "flex", fontSize: 36 }}>Consulting, integrations and custom software</div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [{ name: "JetBrains Mono", data: font, style: "normal" as const, weight: 400 as const }],
-    },
+    size,
   );
 }

@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
  *  give the pane an accessible name with `aria-labelledby` on a
  *  heading inside it. */
 export default function Pane({
-  title,
   id,
   labelledBy,
   className,
@@ -28,9 +27,6 @@ export default function Pane({
       tabIndex={-1}
       className={cn("pane scroll-mt-16 focus:outline-none", className)}
     >
-      <span className="pane-title" aria-hidden="true">
-        ┤ {title} ├
-      </span>
       {children}
     </section>
   );
