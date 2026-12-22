@@ -117,11 +117,19 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "If you want to accept Monero without relying on someone else's node, we can set up a full node with its own copy of the chain. We have set this up before, on a Unix gateway. The node synchronizes and verifies the chain. A view-only wallet uses a private view key to track incoming payments, while a separate offline machine holds the private spend key and signs transactions.",
         "A view-only wallet can identify incoming payments. For an accurate picture of what has been spent, it needs additional information from the signing wallet. In an educational checkout, this lets a service check orders while the ability to spend stays on a different device.",
       ] },
+      { title: "What a signing rehearsal teaches", paragraphs: [
+        "We first go through the whole cycle with a small amount. That shows whether the files move in the right order and whether the person doing it knows what to check on the screen.",
+      ], solutions: [
+        { title: "Balance first, then the transaction", detail: "The view-only wallet first receives the data on spent outputs. A transaction prepared before that is deleted and built again." },
+        { title: "Read the address and amount before signing", detail: "The offline machine shows both. It is the last place where a wrong address can be caught." },
+        { title: "Full shutdown", detail: "The machine that holds the key is shut down completely. A snapshot of its memory could contain the unlocked key." },
+        { title: "Less disk space", detail: "A pruned node saves about two thirds of the space. Pruning an existing database does not shrink the file itself, so a new copy is made for that." },
+      ] },
       { title: "Choosing what to separate", paragraphs: [
         "We use the same principle in software work: the part that displays information can be separate from the part authorized to act. When reducing dependence on a provider, we compare self-managed and federated options by who maintains them, who has access and how data can be moved or restored after a failure.",
       ] },
     ],
-    sourceLabels: ["GrapheneOS — device support and security", "SimpleX — user guide", "XMPP Standards Foundation — OMEMO", "Whonix — Gateway and Workstation", "Tor Project — using Tor with a VPN", "Monero — offline signing and view-only wallets", "Monero — remote nodes", "Tor Project — traffic visibility with Tor and HTTPS", "Mullvad — example of what happens when a VPN disconnects", "Monero — what a full node does", "Monero — what a view-only wallet can see", "SimpleX — private message routing", "SimpleX — migrating data to a new device", "XMPP Standards Foundation — Message Archive Management (MAM)", "GrapheneOS — isolated user profiles", "GrapheneOS — access to files and contacts", "Whonix — risks of combining Tor and tunnels", "cloud-init — configuring a Linux machine on first boot", "Microsoft — PowerShell scripting"],
+    sourceLabels: ["GrapheneOS — device support and security", "SimpleX — user guide", "XMPP Standards Foundation — OMEMO", "Whonix — Gateway and Workstation", "Tor Project — using Tor with a VPN", "Monero — offline signing and view-only wallets", "Monero — remote nodes", "Tor Project — traffic visibility with Tor and HTTPS", "Mullvad — example of what happens when a VPN disconnects", "Monero — what a full node does", "Monero — what a view-only wallet can see", "SimpleX — private message routing", "SimpleX — migrating data to a new device", "XMPP Standards Foundation — Message Archive Management (MAM)", "GrapheneOS — isolated user profiles", "GrapheneOS — access to files and contacts", "Whonix — risks of combining Tor and tunnels", "cloud-init — configuring a Linux machine on first boot", "Microsoft — PowerShell scripting", "Monero — pruning a node"],
   },
   "monolit-ili-mikroservisi": {
     category: "Privacy and infrastructure",
@@ -239,6 +247,72 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before release" } },
     ],
     sourceLabels: ["Scout — documentation and source code", "GitHub — about pull requests"],
+  },
+  "vpn-provera-prekida": {
+    category: "Privacy and infrastructure",
+    title: "Does your VPN still protect you when the connection drops?",
+    description: "How we check that traffic from a computer and its virtual machines stops when the VPN tunnel fails, instead of carrying on around it.",
+    sections: [
+      { title: "“Connected” is not enough proof", paragraphs: [
+        "The app says the VPN is on. That does not tell you what happens when its process crashes, while the computer is starting or when a laptop moves from cable to Wi-Fi. Those are the moments when some traffic can go straight out through the internet provider.",
+        "A kill switch and lockdown mode are often confused. In Mullvad, for example, the kill switch works while the app is maintaining a connection. Lockdown decides what may pass when the VPN is off. If a computer should never reach the internet without the VPN, that mode has to be on too.",
+      ] },
+      { title: "Four layers that do not depend on each other", paragraphs: [
+        "When a computer also runs virtual machines, their traffic passes through different rules from its own. That is why we put protection in several places, so a mistake in one layer does not open a way out.",
+      ], solutions: [
+        { title: "An exit tied to the tunnel", detail: "The virtual machines' network may forward traffic only to the VPN tunnel device. No tunnel means no exit." },
+        { title: "A firewall that rejects by default", detail: "Forwarded traffic is rejected unless a rule explicitly lets it through." },
+        { title: "No fallback route", detail: "The default route goes through the tunnel. We check that it does not return to the ordinary connection after a failure." },
+        { title: "A machine with no path to the internet", detail: "A sensitive machine sits on an internal network and can reach the internet only through a gateway." },
+      ] },
+      { title: "First we break it on purpose", flow: ["Record traffic on the network card", "Interrupt the VPN", "Look for packets outside the tunnel"], paragraphs: [
+        "We record on the physical network card, because inside the tunnel you only see what is already protected. We set aside the connection to the VPN server and review what remains. ARP and DHCP are part of how a local network works, so we expect those.",
+        "While recording, we disconnect by hand, kill the VPN process, change servers, suspend the computer and switch networks. To check startup, we record from a second device. Every test has its expected result written down beforehand.",
+      ] },
+      { title: "What is easy to miss", paragraphs: [
+        "The most dangerous case is an app that says it is working while the firewall rules never loaded. After a kernel or VPN app update, we check the rules themselves, not the icon.",
+      ], solutions: [
+        { title: "IPv6", detail: "Rules written only for IPv4 do not cover IPv6. We check the two separately." },
+        { title: "Exceptions (split tunneling)", detail: "An excluded app goes around the VPN by design. That list should be short and known." },
+        { title: "Android", detail: "Mullvad keeps a public list of leaks a VPN app cannot prevent by itself, such as the system's own connectivity check." },
+      ] },
+      { title: "How much a VPN in front of Tor helps", paragraphs: [
+        "The internet provider then sees a VPN connection, and the VPN provider sees that you use Tor. You have moved your trust to another company. Whonix's documentation questions whether this order adds any protection at all.",
+        "So we first ask who you are protecting the data from. Sometimes Tor is enough, sometimes a VPN, and sometimes the answer is a machine with no network. You end up with a list of tests and results that you can repeat after every major change.",
+      ], relatedArticle: { slug: "digitalna-privatnost", label: "Related · Virtual machines, private communication and a Monero node" } },
+    ],
+    sourceLabels: ["Mullvad — kill switch, lockdown and firewall rules", "Mullvad — known leaks by system", "libvirt — tying a network to one exit device", "Whonix — combining a VPN and Tor"],
+  },
+  "prenos-podataka-bez-rupa": {
+    category: "Privacy and infrastructure",
+    title: "How do we move data without gaps or duplicates?",
+    description: "How a long job continues after an interruption and how another system receives every change, using an online shop as the example.",
+    sections: [
+      { title: "The job stops halfway", paragraphs: [
+        "Picture a shop that recalculates a report from several years of orders every night. An hour in, the server restarts. Does the job start again? Is half the report new and half old? Were some orders counted twice?",
+        "I build jobs like this in Odoo modules that process accounting, purchasing and stock records. The shop example is made up, but the rules are the same.",
+      ] },
+      { title: "A job that can continue", flow: ["Take the next part", "Process and save", "Record how far you got"], paragraphs: [
+        "We split a large job into smaller parts and, after each one, save the result and the position reached. After an interruption, the job continues from the last saved part.",
+      ], solutions: [
+        { title: "One worker per job", detail: "Before it starts, the job is locked in the database, for example with a PostgreSQL advisory lock, so two processes cannot run it at once." },
+        { title: "Safe to repeat", detail: "The same part can be processed twice and the result stays the same. This is called idempotency." },
+        { title: "Swapped in one step", detail: "The new result is prepared on the side and replaces the old one only when it is complete. A failed run does not leave an empty report." },
+      ] },
+      { title: "The other system asks only for changes", flow: ["Ask for changes since the last one", "Write them on your side", "Confirm receipt"], paragraphs: [
+        "A data warehouse or another program does not have to copy the whole database every time. It remembers how far it got and asks only for what came later. I built a prototype of such an API: it sends changes in batches and moves forward only when the other side confirms receipt.",
+        "If the confirmation never arrives, the same batch is sent again. A record can then arrive twice, but it is not skipped. That is why the receiver writes by record identifier, so a second arrival only confirms what is already there.",
+      ] },
+      { title: "A deleted record cannot report itself", paragraphs: [
+        "When an order disappears from the database, a query for changed rows no longer sees it. The other system keeps showing it. So we record a deletion as an event of its own and keep it until every receiver has collected it.",
+        "The first connection needs the same care: a starting snapshot of the data, then every change from that moment on, with no gap in between.",
+      ] },
+      { title: "What we try before release", paragraphs: [
+        "We kill the process mid-run. We send the same batch twice. We hold back a confirmation. We delete a record while the transfer is running. Then we compare record counts and totals on both sides. If they match after all that, an ordinary day is easier to trust.",
+        "Small volumes often do not need this. If a nightly copy takes a minute and nobody is waiting for fresh data, a simple copy is the better choice.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before release" } },
+    ],
+    sourceLabels: ["PostgreSQL — advisory locks and locking", "PostgreSQL — insert or update in one step", "Microservices.io — repeated messages and an idempotent receiver", "Debezium — changes, deletions and the starting snapshot from PostgreSQL"],
   },
 };
 

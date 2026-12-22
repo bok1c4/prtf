@@ -177,6 +177,14 @@ export const journal: Article[] = [
         "Ako želite da primate Monero bez oslanjanja na tuđ čvor, možemo da vam postavimo pun čvor sa sopstvenom kopijom lanca. Takav raspored smo već postavljali na Unix gateway-u. Čvor sinhronizuje i proverava lanac, view-only novčanik koristi privatni view key za pregled uplata, a odvojena mašina bez mrežne veze čuva privatni spend key i služi za potpisivanje transakcija.",
         "Zanimljiv detalj je da view-only novčanik sam prepoznaje primljene uplate. Za precizan prikaz potrošenih izlaza trebaju mu dodatni podaci iz novčanika koji ima ključ za potpisivanje. U edukativnoj prodavnici ovakav raspored omogućava da sistem proveri da li je narudžbina plaćena, dok mogućnost trošenja ostaje na odvojenom uređaju.",
       ] },
+      { title: "Šta proba potpisivanja nauči", paragraphs: [
+        "Ceo krug prvo prolazimo sa malim iznosom. Tada se vidi da li se fajlovi prenose pravim redom i da li osoba koja će to raditi zna šta proverava na ekranu.",
+      ], solutions: [
+        { title: "Prvo stanje, pa transakcija", detail: "View-only novčanik najpre dobije podatke o potrošenim izlazima. Transakciju pripremljenu pre toga brišemo i pravimo ponovo." },
+        { title: "Adresa i iznos se čitaju pre potpisa", detail: "Mašina bez mreže prikazuje oba podatka. To je poslednje mesto na kom pogrešna adresa može da se uhvati." },
+        { title: "Potpuno gašenje", detail: "Mašinu sa ključem gasimo do kraja. Snimak njene memorije mogao bi da sadrži otključan ključ." },
+        { title: "Manje prostora na disku", detail: "Orezan (pruned) čvor štedi oko dve trećine prostora. Orezivanje postojeće baze ne smanjuje sam fajl, pa se za to pravi nova kopija." },
+      ] },
       { title: "Kako biramo šta treba razdvojiti", paragraphs: [
         "Isti princip koristimo u razvoju softvera. Odvajamo deo koji prikazuje podatke od dela koji sme da izvrši osetljivu radnju. Kad je cilj manja zavisnost od jednog provajdera, upoređujemo sopstveno hostovanje i federisane opcije prema tome ko održava servis, ko ima pristup i kako se podaci prenose ili vraćaju ako jedan sistem otkaže.",
       ] },
@@ -201,6 +209,7 @@ export const journal: Article[] = [
       { label: "Whonix — rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
       { label: "cloud-init — podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
       { label: "Microsoft — PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
+      { label: "Monero — orezivanje (pruning) čvora", url: "https://www.getmonero.org/resources/moneropedia/pruning.html" },
     ],
   },
   {
@@ -346,6 +355,84 @@ export const journal: Article[] = [
       { label: "GitHub — o pull request-ovima", url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" },
     ],
   },
+  {
+    slug: "vpn-provera-prekida",
+    category: "Privatnost i infrastruktura",
+    title: "Da li VPN stvarno štiti kad veza padne?",
+    description: "Kako proveravamo da saobraćaj računara i virtuelnih mašina staje kad VPN tunel padne, umesto da nastavi mimo njega.",
+    sections: [
+      { title: "Poruka „povezano“ nije dovoljan dokaz", paragraphs: [
+        "Aplikacija pokazuje da je VPN uključen. To ne govori šta se dešava kad proces padne, kad se računar tek podiže ili kad laptop pređe sa kabla na Wi-Fi. Baš tada deo saobraćaja može da ode direktno preko internet provajdera.",
+        "Zaštita pri prekidu (kill switch) i režim zaključavanja (lockdown) često se mešaju. Kod Mullvad-a, na primer, kill switch radi dok aplikacija održava vezu. Lockdown odlučuje šta sme da prođe i kad je VPN isključen. Ako računar nikad ne treba da izađe na internet bez VPN-a, treba uključiti i taj režim.",
+      ] },
+      { title: "Četiri sloja koji ne zavise jedan od drugog", paragraphs: [
+        "Kad na istom računaru rade i virtuelne mašine, njihov saobraćaj prolazi kroz druga pravila nego saobraćaj samog računara. Zato zaštitu postavljamo na više mesta. Greška u jednom sloju tada ne otvara put napolje.",
+      ], solutions: [
+        { title: "Izlaz vezan za tunel", detail: "Mreža virtuelnih mašina sme da prosleđuje saobraćaj samo na uređaj VPN tunela. Kad tunela nema, nema ni izlaza." },
+        { title: "Firewall koji podrazumevano odbija", detail: "Prosleđeni saobraćaj se odbija ako nijedno pravilo izričito ne kaže da sme da prođe." },
+        { title: "Bez rezervne rute", detail: "Podrazumevana ruta ide kroz tunel. Proveravamo da se posle pada ne vrati na običnu vezu." },
+        { title: "Mašina bez puta ka internetu", detail: "Osetljiva mašina je na internoj mreži i do interneta može samo preko gateway-a." },
+      ] },
+      { title: "Prvo ga namerno pokvarimo", flow: ["Snimamo saobraćaj na mrežnoj kartici", "Prekinemo VPN", "Tražimo pakete mimo tunela"], paragraphs: [
+        "Snimamo na fizičkoj mrežnoj kartici, jer se u tunelu vidi samo ono što je već zaštićeno. Vezu ka VPN serveru izdvojimo, pa pregledamo šta je ostalo. ARP i DHCP su deo rada lokalne mreže i njih očekujemo.",
+        "Dok snimanje traje, ručno prekinemo vezu, ugasimo VPN proces, promenimo server, uspavamo računar i promenimo mrežu. Za proveru podizanja sistema snimamo sa drugog uređaja. Svaki test ima unapred zapisan očekivani ishod.",
+      ] },
+      { title: "Šta se lako previdi", paragraphs: [
+        "Najopasniji je slučaj kad aplikacija kaže da radi, a pravila firewall-a nisu učitana. Zato posle ažuriranja kernela i VPN aplikacije proveravamo sama pravila, a ne ikonicu.",
+      ], solutions: [
+        { title: "IPv6", detail: "Pravila napisana samo za IPv4 ne pokrivaju IPv6. Obe verzije proveravamo odvojeno." },
+        { title: "Izuzeci (split tunneling)", detail: "Izuzeta aplikacija namerno ide mimo VPN-a. Taj spisak treba da bude kratak i poznat." },
+        { title: "Android", detail: "Mullvad vodi javni spisak curenja koja VPN aplikacija ne može sama da spreči, poput provere veze koju radi sistem." },
+      ] },
+      { title: "Koliko VPN ispred Tora pomaže", paragraphs: [
+        "Internet provajder tada vidi VPN vezu, a VPN provajder vidi da koristite Tor. Poverenje ste preneli na drugu firmu. Dokumentacija Whonix-a dovodi u pitanje da li takav redosled uopšte donosi dodatnu zaštitu.",
+        "Zato prvo pitamo od koga štitite podatke. Nekad je dovoljan Tor, nekad VPN, a nekad mašina koja uopšte nema mrežu. Na kraju dobijate spisak testova sa rezultatima, koji možete da ponovite posle svake veće izmene.",
+      ], relatedArticle: { slug: "digitalna-privatnost", label: "Povezano · Virtuelne mašine, privatna komunikacija i Monero čvor" } },
+    ],
+    sources: [
+      { label: "Mullvad — kill switch, lockdown i pravila firewall-a", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/security.md" },
+      { label: "Mullvad — poznata curenja po sistemima", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/known-issues.md" },
+      { label: "libvirt — vezivanje mreže za jedan izlazni uređaj", url: "https://libvirt.org/formatnetwork.html" },
+      { label: "Whonix — kombinovanje VPN-a i Tora", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
+    ],
+  },
+  {
+    slug: "prenos-podataka-bez-rupa",
+    category: "Privatnost i infrastruktura",
+    title: "Kako prenosimo podatke bez rupa i duplikata?",
+    description: "Kako dugačka obrada nastavlja posle prekida i kako drugi sistem dobija svaku promenu, na primeru onlajn prodavnice.",
+    sections: [
+      { title: "Obrada stane na pola", paragraphs: [
+        "Zamislite prodavnicu koja svake noći preračunava izveštaj iz nekoliko godina porudžbina. Posle sat vremena server se restartuje. Da li posao kreće ispočetka? Da li je pola izveštaja novo, a pola staro? Da li su neke porudžbine uračunate dvaput?",
+        "Takve poslove razvijam u Odoo modulima koji obrađuju knjigovodstvene, nabavne i skladišne zapise. Primer sa prodavnicom je izmišljen, a pravila su ista.",
+      ] },
+      { title: "Posao koji ume da nastavi", flow: ["Uzmi sledeći deo", "Obradi i sačuvaj", "Zabeleži dokle si stigao"], paragraphs: [
+        "Veliki posao delimo na manje delove i posle svakog čuvamo rezultat i mesto do kog smo stigli. Posle prekida posao nastavlja od poslednjeg sačuvanog dela.",
+      ], solutions: [
+        { title: "Jedan radnik po poslu", detail: "Pre početka posao se zaključa u bazi, na primer kroz advisory lock u PostgreSQL-u, da ga dva procesa ne rade istovremeno." },
+        { title: "Ponavljanje bez posledica", detail: "Isti deo može da se obradi dvaput, a rezultat ostaje isti. To je idempotentnost." },
+        { title: "Zamena u jednom koraku", detail: "Novi rezultat se priprema sa strane i zamenjuje stari tek kad je ceo gotov. Neuspela obrada ne ostavlja prazan izveštaj." },
+      ] },
+      { title: "Drugi sistem traži samo promene", flow: ["Traži promene posle poslednje", "Upiši ih kod sebe", "Potvrdi prijem"], paragraphs: [
+        "Skladište podataka ili drugi program ne mora svaki put da kopira celu bazu. Pamti dokle je stigao i traži samo ono što je došlo posle toga. Napravio sam prototip takvog API-ja: šalje promene u paketima i pomera se napred tek kad druga strana potvrdi prijem.",
+        "Ako potvrda izostane, isti paket se šalje ponovo. Podatak tako može da stigne dvaput, ali se ne preskače. Zato primalac upisuje po identifikatoru zapisa, pa drugi dolazak samo potvrdi postojeće stanje.",
+      ] },
+      { title: "Obrisan zapis ne može sam da se javi", paragraphs: [
+        "Kad porudžbina nestane iz baze, upit za izmenjene redove je više ne vidi. Drugi sistem je onda i dalje prikazuje. Brisanje zato beležimo kao poseban događaj i čuvamo ga dok ga svi primaoci ne preuzmu.",
+        "Isto važi za prvo povezivanje: potreban je početni snimak podataka, a zatim promene od tog trenutka, bez rupe između njih.",
+      ] },
+      { title: "Šta probamo pre puštanja u rad", paragraphs: [
+        "Ugasimo proces usred obrade. Pošaljemo isti paket dvaput. Zadržimo potvrdu. Obrišemo zapis dok prenos traje. Na kraju uporedimo broj zapisa i zbirove na obe strane. Ako se slažu posle svega toga, vredi verovati i običnom danu.",
+        "Za mali obim ovo često nije potrebno. Ako noćna kopija traje minut i niko ne čeka sveže podatke, jednostavna kopija je bolji izbor.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
+    ],
+    sources: [
+      { label: "PostgreSQL — advisory lock i zaključavanje", url: "https://www.postgresql.org/docs/current/explicit-locking.html" },
+      { label: "PostgreSQL — upis ili izmena u jednom koraku", url: "https://www.postgresql.org/docs/current/sql-insert.html" },
+      { label: "Microservices.io — ponovljene poruke i idempotentan primalac", url: "https://microservices.io/patterns/data/transactional-outbox.html" },
+      { label: "Debezium — promene, brisanja i početni snimak iz PostgreSQL-a", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html" },
+    ],
+  },
 ];
 
-export const journalUpdated = "2026-12-21";
+export const journalUpdated = "2026-12-22";

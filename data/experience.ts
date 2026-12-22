@@ -13,7 +13,7 @@ export const fairphoneScope =
   "Lead development of new Odoo modules and maintain existing ones. Work with stakeholders on requirements, review code in GitLab, and take changes through to production.";
 
 export const fairphoneVolume =
-  "Process 5+ million accounting, purchasing and stock records per reporting period across the FairMaterials and GHG modules.";
+  "Process roughly 12–15 million accounting, purchasing and stock records across the FairMaterials and GHG modules, including 5+ million posted journal lines for 2025.";
 
 export const fairphoneOverview = [
   fairphoneScope,

@@ -71,7 +71,7 @@ export default function BlogArticle({ slug, language }: { slug: string; language
         <p className="eyebrow">{article.category}</p>
         <h1>{article.title}</h1>
         <p>{article.description}</p>
-        <p className="journal-aside">{personal.name} · <time dateTime={journalUpdated}>{sr ? "21. decembar 2026." : "December 21, 2026"}</time></p>
+        <p className="journal-aside">{personal.name} · <time dateTime={journalUpdated}>{sr ? "22. decembar 2026." : "December 22, 2026"}</time></p>
         {tools && <TechnologyLogos language={language} ids={tools} />}
       </header>
       <div className="journal-body">

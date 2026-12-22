@@ -22,6 +22,8 @@ export const articleTechnologies: Partial<Record<string, Technology[]>> = {
   "privatni-ai": ["ollama", "nvidia"],
   "online-naplata": ["stripe"],
   "digitalna-privatnost": ["grapheneos", "torproject", "simplex", "xmpp", "monero"],
+  "vpn-provera-prekida": ["linux", "torproject"],
+  "prenos-podataka-bez-rupa": ["postgresql", "python", "odoo"],
   "monolit-ili-mikroservisi": ["postgresql"],
   "provera-pre-produkcije": ["owasp", "postgresql"],
   "od-brenda-do-objave": ["figma", "davinciresolve"],
