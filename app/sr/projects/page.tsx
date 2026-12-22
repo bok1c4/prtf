@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RetiredProject from "@/components/RetiredProject";
 import SmartLink from "@/components/ui/SmartLink";
+import { systemArticle } from "@/data/journal";
 import { pageAlternates } from "@/data/locale";
 import { projectGroups } from "@/data/projects-sr";
 
@@ -9,7 +10,8 @@ export const metadata: Metadata = { title: "Projekti", alternates: pageAlternate
 export default function ProjectsPage() {
   return (
     <div className="journal-shell">
-      <header className="journal-intro"><h1>Projekti</h1><p>Problemi koje sam istraživao i softver koji sam pravio.</p></header>
+      <header className="journal-intro"><h1>Projekti</h1><p>Problemi koje sam istraživao i softver koji sam pravio.</p>
+        <SmartLink className="link-inline" href={`/sr/blog/${systemArticle}`}>Kako nekoliko njih radi zajedno, na jednom računu</SmartLink></header>
       {projectGroups.map(({ title, entries }) => (
         <section className="editorial-section" key={title}>
           <div className="editorial-section-head"><h2>{title}</h2></div>

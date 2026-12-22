@@ -11,11 +11,10 @@ Built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS v4, an
 | `/` | `/sr` | Introduction and links |
 | `/blog` | `/sr/blog` | Articles with interactive examples |
 | `/projects` | `/sr/projects` | Projects by category, with documents and eval results |
-| `/system` | `/sr/system` | How the portfolio's projects fit together |
 | `/resume` | `/sr/resume` | Five CVs: main, systems, backend, full-stack and web |
 | `/privacy` | `/sr/privacy` | What the site records about a visit |
 
-`/ask`, the address of the former assistant, only forwards visitors. `/blog/knowledge.json` publishes the articles as data, with stable IDs and source links.
+`/system` leads to the article on how the projects work together, and `/ask`, the address of the former assistant, only forwards visitors. `/blog/knowledge.json` publishes the articles as data, with stable IDs and source links.
 
 Project documents and eval results come from the public repository [`bok1c4/portfolio-workspace`](https://github.com/bok1c4/portfolio-workspace), read at fixed commits when the site is built. `/build.json` states those commits.
 

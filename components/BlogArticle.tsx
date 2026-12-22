@@ -89,8 +89,8 @@ export default function BlogArticle({ slug, language }: { slug: string; language
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {section.solutions && (
               <ul className="automation-options">
-                {section.solutions.map(({ title, detail, anchor }) => (
-                  <li key={title}>{anchor ? <SmartLink href={`#${anchor}`}>{title}</SmartLink> : <strong>{title}</strong>} · {detail}</li>
+                {section.solutions.map(({ title, detail, anchor, href = anchor && `#${anchor}` }) => (
+                  <li key={title}>{href ? <SmartLink href={href}>{title}</SmartLink> : <strong>{title}</strong>} · {detail}</li>
                 ))}
               </ul>
             )}

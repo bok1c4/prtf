@@ -17,7 +17,7 @@ type Section = {
   calendarReminderWorkflow?: true;
   inventoryIntegration?: true;
   pullRequestReview?: true;
-  solutions?: { title: string; detail: string; anchor?: string }[];
+  solutions?: { title: string; detail: string; anchor?: string; href?: string }[];
   relatedArticle?: { slug: string; label: string };
 };
 type Source = { label: string; url: string };
@@ -91,6 +91,12 @@ export const journal: Article[] = [
       { title: "Šta smo naučili o osvežavanju baze znanja", paragraphs: [
         "Dok smo upoređivali revizije GitHub repozitorijuma, videli smo da nova revizija može da promeni link do izvora iako je tekst dokumenta ostao isti. Zato u planu za lokalnu bazu odvojeno čuvamo sadržaj i njegovu tačnu reviziju. Kolektor povlači izmene iz odobrenih izvora, pretraga pronalazi pasus i njegov link, a eventualni model može da sastavi odgovor iz tih odlomaka. Isti pregled promena može da posluži za nacrt blog beleške koju autor proverava pre objave.",
       ] },
+      { title: "Iz mog rada · Pitanja i izmene u Odoo-u", flow: ["Pitanje običnim rečima", "Odgovor sa linkom do zapisa", "Predlog izmene", "Čovek odobrava"], paragraphs: [
+        "„Koji kupci kasne sa plaćanjem?“ Odoo Copilot projektujem da na takvo pitanje odgovori iz podataka u Odoo-u i pokaže zapise iz kojih je odgovor nastao. Kad predloži izmenu, osoba vidi tačno šta će se promeniti pre nego što odobri. Model ne može sam da pokrene odobrenje.",
+        "Drugi zadatak je fajl za uvoz koji Odoo odbija. Alat treba da pokrene Odoo-ovu proveru uvoza, objasni grešku, predloži ispravljen fajl i ponovo ga proveri. Projekat je u ranoj izradi, za probni Odoo sa izmišljenom firmom.",
+      ], solutions: [
+        { title: "Odoo Copilot", href: "/sr/projects/odoo-copilot", detail: "Stranica projekta i trenutna faza." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
     sources: [
       { label: "Open WebUI — odgovori uz pretragu dokumenata", url: "https://docs.openwebui.com/getting-started/essentials/" },
@@ -228,6 +234,18 @@ export const journal: Article[] = [
       { title: "Oporavak proveravamo do kraja", paragraphs: [
         "Ponovno pokretanje procesa je prvi korak. Zatim proveravamo da li su upisani nalozi sačuvani, da li se red prazni i da li daje najviše jedno slanje po poslu u dogovorenom toku isporuke. Za zaseban servis planiramo i nadzor reda, ugovor između delova i pravila ponavljanja.",
       ] },
+      { title: "Iz mog rada · Zajednička osnova za više servisa", flow: ["Opis servisa", "Testovi", "Objava", "Logovi i merenja na jednom mestu"], paragraphs: [
+        "Kad ima više servisa, svakom trebaju objava, ključevi, ograničenje potrošnje i praćenje rada. Da se to ne pravi svaki put iznova, napravio sam zajedničku platformu. Servis jednom opiše šta mu treba, a platforma ga objavljuje tek kad testovi prođu.",
+        "Pozivi AI modela idu kroz jednu tačku, gde se broje i ograničavaju. Veći deo prve faze je napravljen i proveren na probnom servisu. Cena ovog pristupa je dodatno održavanje, pa za jednu aplikaciju obično nije potreban.",
+      ], solutions: [
+        { title: "Platforma", href: "/sr/projects/platform", detail: "Stranica projekta i trenutna faza." },
+      ] },
+      { title: "Ideja · Agent koji traži uzrok kvara", flow: ["Namerno izazvan kvar", "Agent čita logove i merenja", "Poređenje sa pravim uzrokom"], paragraphs: [
+        "Kad stane jedan od više servisa, trag je često razbacan. Incident Agent je zamišljen da ga skupi i predloži uzrok. Kvar izazivamo namerno, agentu ne kažemo koji je, pa njegov odgovor možemo da uporedimo sa istinom. Pristup je samo za čitanje i ništa ne popravlja sam.",
+        "Ovo je za sada nacrt ideje, bez koda i rezultata.",
+      ], solutions: [
+        { title: "Incident Agent", href: "/sr/projects/incident-agent", detail: "Stranica projekta i trenutna faza." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
   },
   {
@@ -247,6 +265,15 @@ export const journal: Article[] = [
         "Na primer, kad je uvoz podataka podeljen u manje poslove, čuvamo napredak za nastavak posle prekida. U naplati koristimo stabilnu referencu potvrde i ključ porudžbine za isporuku. Cilj je da ponovno izvršavanje vrati posao u ispravno stanje.",
       ] },
       { title: "Lekcija iz projekata", paragraphs: ["Kod asistenta primeri lepih odgovora pokrivaju samo deo posla. Vredi isprobati pitanja bez izvora, dvosmislene upite i nedostupan servis, pa pogledati i neuspele rezultate. Sličan princip važi za poslovne aplikacije: testiramo ponovljenu fakturu, prekid veze i korisnika bez dozvole, pre nego što stvarni posao zavisi od tog toka."] },
+      { title: "Iz mog rada · 52 provere jednog asistenta", flow: ["Pitanja sa poznatim očekivanjima", "Ocena odgovora", "Prolaz ili zabrana objave"], paragraphs: [
+        "Za ask-boris, raniji asistent na ovom sajtu, napravio sam zajednički alat za evaluacije. Od 7. do 18. decembra 2026. zabeležene su 52 provere: 31 je prošla, 11 je palo, a 10 nije završeno. Sve su objavljene, i one loše.",
+        "Prolaz ne znači da je svaki odgovor bio tačan. U proveri od 18. decembra 49 od 55 primera je prošlo, a granice su bile ispunjene. Ista pitanja smo koristili i dok smo ga popravljali, a neka pravila smo usput ublažili, pa bi na novim pitanjima mogao da prođe slabije. Zato uz ocenu objavljujemo pojedinačne primere i spisak tih izmena.",
+        "Nezavršenu proveru ne računamo kao prolaz. Ako model ne odgovori ili se potroši dnevni limit, ne znamo koliko je nova verzija dobra.",
+      ], solutions: [
+        { title: "Rezultati ask-boris", href: "/projects/ask-boris/evals", detail: "Sve provere i pojedinačni primeri, na engleskom." },
+        { title: "Zašto smo ga povukli", href: "/sr/blog/ask-boris-eksperiment", detail: "Šta je pokazao eksperiment sa besplatnim modelima." },
+        { title: "Evaluacije", href: "/sr/projects/evals", detail: "Kako radi zajednički alat." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
     sources: [
       { label: "OWASP ASVS", url: "https://owasp.org/projects/asvs/" },
@@ -311,6 +338,12 @@ export const journal: Article[] = [
         "Kada dobavljači šalju fakture različitog izgleda, OCR može da izdvoji tekst sa skena, a model može da predloži broj dokumenta, datume i stavke. Pravila proveravaju zbir i duplikate. Osoba zadužena za obradu potvrđuje podatke pre uvoza. n8n je jedna opcija za povezivanje tih koraka. Složeniji red sa zahtevima za oporavak i evidenciju možemo da razvijemo kao zaseban servis.",
         "Na početku uzimamo uzorak stvarnih dokumenata sa odobrenjem. Testiramo čitljiv i nečitljiv sken, pogrešan zbir i nedostajuće polje, pa merimo tačnost po polju i broj ručnih ispravki.",
       ] },
+      { title: "Iz mog rada · Od računa do nacrta u Odoo-u", flow: ["Račun", "Pročitana polja", "Pregled uz dokument", "Nacrt računa u Odoo-u"], paragraphs: [
+        "Doc Intake projektujem za jedan jasan posao: ulazni račun na engleskom postaje nacrt u Odoo-u. Osoba vidi pročitane podatke pored samog dokumenta, ispravlja ih i prihvata ili odbija. Bez tog koraka ništa ne ide dalje.",
+        "Alat može da napravi samo nacrt, i to za dobavljača koji već postoji. Ne knjiži, ne plaća i ne briše. Tačnost se meri po polju, na izmišljenim računima čije su tačne vrednosti unapred poznate. Dizajn je završen, a prvi deo je u izradi.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/sr/projects/doc-intake", detail: "Stranica projekta i trenutna faza." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
     sources: [
       { label: "n8n — povezivanje alata i obrada podataka", url: "https://docs.n8n.io/" },
@@ -433,6 +466,118 @@ export const journal: Article[] = [
       { label: "Debezium — promene, brisanja i početni snimak iz PostgreSQL-a", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html" },
     ],
   },
+  {
+    slug: "kako-projekti-rade-zajedno",
+    category: "AI i automatizacija",
+    title: "Od računa u PDF-u do unosa u Odoo: kako moji projekti rade zajedno",
+    description: "Šta je portfolio-workspace, koji problem rešava i šta je od toga gotovo, objašnjeno na jednom računu.",
+    sections: [
+      { title: "Šta je ovo?", paragraphs: [
+        "Portfolio-workspace je moj javni projekat u kome gradim nekoliko AI alata za posao i sve što im treba da rade pouzdano: mesto gde se izvršavaju, provere pre objave i praćenje grešaka. Zamišljen je kao mala firma: ima dokumente koje treba uneti, poslovni program u koji se unose i ljude koji odobravaju izmene.",
+        "Pravim ga da pokažem ceo put, a ne samo demo. Lako je napraviti asistenta koji jednom tačno odgovori. Teže je znati da li će raditi i sutra, ko je odobrio izmenu i šta se desi kad pogreši. Podaci u projektu su izmišljeni, bez podataka klijenata.",
+      ] },
+      { title: "Primer: račun stiže u PDF-u", flow: ["Račun u PDF-u", "Pročitani podaci", "Čovek proverava", "Nacrt u Odoo-u", "Zapis ko je odobrio"], paragraphs: [
+        "Dobavljač pošalje račun. Doc Intake čita dobavljača, datum, stavke i iznose i stavlja ih u red za pregled. Osoba vidi šta je pročitano, ispravi grešku i prihvati.",
+        "Tek tada Odoo Copilot pravi nacrt u Odoo-u, poslovnom programu za prodaju, nabavku i knjigovodstvo. Zahtev bez prihvatanja odbija. Uz svaki upis ostaje zapis da je odobren. AI čita dokument, a odluku donosi čovek.",
+        "Ovo je dogovoreni tok. Oba alata su još u izradi, pa ga za sada opisuje dokumentacija, a ne javni demo.",
+      ] },
+      { title: "Koji delovi postoje i čemu služe", paragraphs: [
+        "Svaki deo radi jedan posao i može da se menja bez prepravljanja ostalih. Šta tačno razmenjuju zapisano je unapred, kao ugovor između dva dela.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/sr/projects/doc-intake", detail: "Pretvara PDF i sken u podatke koje čovek može da proveri." },
+        { title: "Odoo Copilot", href: "/sr/projects/odoo-copilot", detail: "Odgovara na pitanja iz Odoo-a. Podrazumevano samo čita, a za izmenu traži odobrenje." },
+        { title: "Incident Agent", href: "/sr/projects/incident-agent", detail: "Treba da traži uzrok kvara u logovima i merenjima, bez prava da bilo šta menja." },
+        { title: "Platforma", href: "/sr/projects/platform", detail: "Zajednička osnova: objava, pristup AI modelima, ograničenje potrošnje i praćenje rada." },
+        { title: "Evaluacije", href: "/sr/projects/evals", detail: "Pušta iste test primere pre objave i beleži šta je prošlo, a šta nije." },
+        { title: "Sajt", href: "/sr/projects/site", detail: "Mesto na kom su projekti, dokumentacija i rezultati dostupni svima." },
+      ] },
+      { title: "Kako izmena stiže do korisnika", flow: ["Izmena koda", "Testovi", "Provera AI odgovora", "Objava", "Praćenje rada"], paragraphs: [
+        "Običan test proverava da li dugme radi. AI odgovor može da izgleda ubedljivo i da bude pogrešan, zato ima posebnu proveru: skup pitanja sa poznatim očekivanjima i granicu koju mora da pređe. Ako je ne pređe, nova verzija se ne objavljuje.",
+        "Rezultati se čuvaju i kad su loši. Neuspešna proba pokazuje šta treba popraviti i sprečava da se ista greška vrati.",
+      ] },
+      { title: "Šta je gotovo, a šta nije", paragraphs: [
+        "Stanje na dan 22. decembra 2026. Aktuelna faza piše na stranici svakog projekta.",
+      ], solutions: [
+        { title: "Radi", detail: "Ovaj sajt, veći deo prve faze platforme i evaluacije kojima je proveravan ask-boris." },
+        { title: "U izradi", detail: "Odoo Copilot i Doc Intake." },
+        { title: "U planu", detail: "Incident Agent. Za sada postoji samo nacrt ideje." },
+        { title: "Povučeno", href: "/projects/ask-boris", detail: "ask-boris, raniji asistent na ovom sajtu. Njegovi rezultati testiranja ostaju javni, na engleskom." },
+      ], relatedArticle: { slug: "ask-boris-eksperiment", label: "Zašto smo povukli ask-boris" } },
+      { title: "Šta od ovoga možete da primenite kod sebe", paragraphs: [
+        "Ne treba vam sedam projekata. Za prvi korak dovoljan je jedan posao koji se ponavlja, na primer unos računa, i tri pravila: AI predlaže, čovek odobrava, a svaka izmena ostavlja trag.",
+        "Zatim skupite dvadesetak stvarnih primera i proverite rezultat pre nego što alat dobije pristup pravim podacima. Taj mali skup kasnije služi za proveru svake nove verzije.",
+      ], relatedArticle: { slug: "n8n-ai-workflow", label: "Povezano · Šta možemo da automatizujemo" } },
+    ],
+    sources: [
+      { label: "portfolio-workspace — ceo projekat na GitHub-u (engleski)", url: "https://github.com/bok1c4/portfolio-workspace" },
+      { label: "Arhitektura — dijagrami i tok podataka (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/ARCHITECTURE.md" },
+      { label: "Odluke — šta je izabrano i zašto (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/DECISIONS.md" },
+      { label: "Ugovori — šta delovi razmenjuju (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/CONTRACTS.md" },
+    ],
+  },
+  {
+    slug: "ask-boris-eksperiment",
+    category: "AI i automatizacija",
+    title: "Koliko daleko može besplatan AI? Šta smo naučili od ask-borisa",
+    description: "Zašto smo povukli asistenta na besplatnim modelima i zašto nam više odgovara pretraga nad sopstvenom bazom.",
+    sections: [
+      { title: "Šta smo hteli da proverimo", paragraphs: [
+        "ask-boris je bio eksperiment sa jednim pitanjem: šta mogu da urade besplatni AI modeli, bez ijednog plaćenog poziva? Napravili smo asistenta koji odgovara na pitanja o mom radu iz javnih dokumenata i uz odgovor navodi izvore. To je RAG: sistem prvo pronađe odlomke, a model iz njih napiše odgovor.",
+        "Koristili smo otvorene modele kroz besplatne kvote na Cloudflare-u, a OpenRouter kao rezervu. Asistent je stigao do javne verzije na ovom sajtu, pa smo mogli da vidimo i kako se ponaša u stvarnom radu.",
+      ] },
+      { title: "Šta je bilo dobro", paragraphs: [
+        "Mali besplatni modeli umeju da sastave koristan odgovor kad dobiju prave odlomke. Od 55 test pitanja prva provera je prošla 29, a poslednja 49. Najviše su pomogli bolja pretraga i jasnija pravila.",
+        "Taj skok treba čitati oprezno. Asistenta smo popravljali na istim pitanjima, a neka pravila ocenjivanja smo usput ublažili. Nismo automatski merili ni da li citirani odlomak zaista potvrđuje rečenicu. Sve te izmene su javno zapisane uz rezultate.",
+      ] },
+      { title: "Zašto nije odgovarao našem sistemu", paragraphs: [
+        "Problem nije bio jedan loš odgovor. Previše toga je zavisilo od servisa na koji ne možemo da utičemo.",
+      ], solutions: [
+        { title: "Kapacitet nije zagarantovan", detail: "Od 52 provere, 4 su stale jer provajder nije imao slobodnog kapaciteta. Posetilac bi u tom trenutku ostao bez odgovora." },
+        { title: "Dnevna kvota se potroši", detail: "Još 3 provere su stale kad je potrošena besplatna kvota za taj dan. Zato je i posetilac imao ograničenje od 10 pitanja dnevno." },
+        { title: "Pitanje odlazi drugoj firmi", detail: "Model radi kod provajdera, pa tamo stiže i tekst pitanja. Za javni portfolio to je prihvatljivo, a za klijenta koji opisuje svoj posao nije dobra polazna tačka." },
+        { title: "Prvi odgovor se čeka", detail: "Servis se gasio kad ga niko ne koristi. U jednom merenju prvo pitanje posle pauze čekalo je oko 17 sekundi." },
+        { title: "Model može da pogreši i uz izvor", detail: "Citat pokazuje odakle je odlomak, ali ne dokazuje da ga je model tačno prepričao." },
+      ] },
+      { title: "Šta pravimo umesto toga", flow: ["Odobreni dokumenti", "Baza na našem serveru", "Pretraga", "Odlomak i link do tačnog reda"], paragraphs: [
+        "Asistent studija pretražuje sopstvenu SQLite bazu. U nju ulaze samo dokumenti koje smo odobrili, a kopija se osvežava na šest sati. Ako GitHub ne odgovara, ostaje poslednja dobra verzija.",
+        "Za pitanja o projektima trenutno koristi samo prvi deo RAG-a, pretragu. Umesto da model prepriča tekst, posetilac dobija originalan odlomak i link do tačnog reda u tačnoj verziji dokumenta. Kad ne nađe odgovor, to i kaže. Sajt studija još nije javno objavljen.",
+      ] },
+      { title: "Poređenje na istom poslu", paragraphs: [
+        "Posao je isti: posetilac pita kako radi neki projekat i želi da proveri odgovor.",
+      ], solutions: [
+        { title: "Odgovor", detail: "ask-boris piše nov tekst uz citate. Asistent studija prikazuje postojeći odlomak." },
+        { title: "Pitanje posetioca", detail: "Kod ask-borisa ide provajderu modela. Kod asistenta studija pretražuje se na našem serveru, bez upisa u bazu ili log aplikacije." },
+        { title: "Zavisnost", detail: "ask-borisu za svaki odgovor treba slobodan model. Asistent studija odgovara iz lokalne kopije i kad je GitHub nedostupan." },
+        { title: "Prednost ask-borisa", detail: "Bolje spaja više dokumenata i razume pitanje postavljeno drugim rečima. Pretraga po rečima to često promaši." },
+        { title: "Šta još ne znamo", detail: "Asistenta studija nismo proverili na istih 55 pitanja, pa ne tvrdimo da je tačniji. Biramo ga zbog predvidljivosti i kontrole nad podacima." },
+      ] },
+      { title: "Gde stoje privatni podaci", paragraphs: [
+        "Sadašnja baza sadrži samo javne, odobrene dokumente. Privatne beleške i dokumenti klijenata nisu u njoj, pa asistent ne može da ih prikaže ni greškom.",
+        "Isti princip vredi i za interne dokumente firme, ali u odvojenoj bazi, sa prijavom i dozvolama po ulozi. Ako tu zatreba i model koji piše odgovor, može da radi na opremi firme. Tada podaci ne moraju da izađu iz njene mreže.",
+      ], relatedArticle: { slug: "privatni-ai", label: "Povezano · Privatni AI na računaru ili u firmi" } },
+      { title: "Kada bismo šta izabrali", paragraphs: [
+        "Eksperiment nam je uštedeo pogrešnu odluku i ostavio skup pitanja i alat za provere koje možemo ponovo da koristimo.",
+      ], solutions: [
+        { title: "Besplatni modeli", detail: "Za učenje, prototip i javne podatke, kad prekid nikome ne zaustavlja posao." },
+        { title: "Pretraga nad sopstvenom bazom", detail: "Kad je važnije da vidite tačan izvor nego lepo napisan odgovor." },
+        { title: "Plaćeni API", detail: "Kad treba kvalitetno pisanje ili zaključivanje, a podaci smeju kod provajdera pod dogovorenim uslovima." },
+        { title: "Lokalni model", detail: "Kad treba da piše odgovore, a podaci moraju da ostanu kod vas. Traži opremu, održavanje i proveru na vašim primerima." },
+      ], relatedArticle: { slug: "ai-u-svakodnevnom-radu", label: "Povezano · Kada biramo API, lokalni AI ili rešenje po meri" } },
+    ],
+    sources: [
+      { label: "ask-boris — svi rezultati testiranja (engleski)", url: "https://bok1c4.com/projects/ask-boris/evals" },
+      { label: "ask-boris — šta je menjano posle čitanja rezultata (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/ask-boris/evals/DISCLOSURES.md" },
+      { label: "Cloudflare Workers AI — besplatna dnevna kvota i cene", url: "https://developers.cloudflare.com/workers-ai/platform/pricing/" },
+      { label: "OpenRouter — ograničenja besplatnih modela", url: "https://openrouter.ai/docs/api_reference/limits" },
+      { label: "SQLite FTS5 — pretraga teksta u lokalnoj bazi", url: "https://www.sqlite.org/fts5.html" },
+    ],
+  },
 ];
+
+/** Why ask-boris was retired. */
+export const retiredArticle = "ask-boris-eksperiment";
+
+/** The article that explains how the workspace's projects fit together; `/system` leads to it. */
+export const systemArticle = "kako-projekti-rade-zajedno";
 
 export const journalUpdated = "2026-12-22";

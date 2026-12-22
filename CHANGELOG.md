@@ -2,9 +2,11 @@
 
 ## 2026-12-22
 
+- `/system` is replaced by a blog article in both languages, "how my projects work together", which starts by saying what the projects are and follows one invoice through them. The owner asked for it: a page headed "System" explained nothing. `/system` leads to the article, the projects lists link it, and the shared documents keep their addresses. Follows S-21 in the workspace, approved by the owner the same day.
+- Blog: an article in both languages on why ask-boris was retired: an experiment in what free AI models can do, what the 52 recorded runs showed, and why the studio's assistant searches its own database instead. It names what the new assistant does worse and what has not been measured. The section on the runs now also says that the same questions were used for tuning and that some rules were loosened. The line on the retired project links the article.
+- Blog: what was designed and built is also shown inside the articles on its topic: Doc Intake (automation), Odoo Copilot (AI in daily work), the evals of ask-boris (checks before going live), the platform and the Incident Agent idea (architecture). Each says whether it is finished, being built or only an idea.
 - Follows amendment S-20 of the workspace's spec, approved by the owner today:
-  - Every page's footer links the projects, the architecture and the privacy note.
-  - `/system` shows the architecture and the shared documents again, not the projects list.
+  - Every page's footer links the projects and the privacy note.
   - Serbian pages declare `sr-Latn` in the file itself (`scripts/serbian-lang.mjs`, after every build), and every page that exists in both languages names the other.
   - Below the projects, one line names ask-boris as retired and links its page. Its page and eval results are back in the sitemap.
   - Removed the code nothing shows any more: the shell, the old home sections, the status line and the Ask client, with their tests and the fake service. `/ask` still forwards.

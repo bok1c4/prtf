@@ -28,6 +28,7 @@ export const articleTechnologies: Partial<Record<string, Technology[]>> = {
   "provera-pre-produkcije": ["owasp", "postgresql"],
   "od-brenda-do-objave": ["figma", "davinciresolve"],
   "n8n-ai-workflow": ["n8n", "go", "python"],
+  "ask-boris-eksperiment": ["python", "postgresql", "sqlite"],
   "github-pr-analiza": ["python", "sqlite", "docker"],
 };
 

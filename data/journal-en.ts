@@ -50,6 +50,12 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       { title: "What we learned about keeping sources current", paragraphs: [
         "When we compared GitHub revisions, a new commit could change the source link even when the document text stayed the same. Our local knowledge design keeps those two things separate. A collector brings in updates from approved sources, search returns an excerpt with its exact revision link, and a model can optionally draft an answer from the selected excerpts. The same change report can start a blog draft for the author to check before publishing.",
       ] },
+      { title: "From my work · Questions and changes in Odoo", flow: ["A question in plain words", "An answer linked to records", "A proposed change", "A person approves"], paragraphs: [
+        "“Which customers are late with payment?” I am designing Odoo Copilot to answer that from the data in Odoo and show the records behind the answer. When it proposes a change, a person sees exactly what will change before approving it. The model cannot trigger the approval itself.",
+        "The second job is an import file that Odoo refuses. The tool should run Odoo's own import check, explain the error, propose a corrected file and check it again. The project is in an early build, for a demo Odoo with a fictional company.",
+      ], solutions: [
+        { title: "Odoo Copilot", href: "/projects/odoo-copilot", detail: "The project page and its current phase." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
     sourceLabels: ["Open WebUI — answering from documents", "Anthropic — Claude Messages API", "OpenAI — structured model outputs"],
   },
@@ -146,6 +152,18 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       { title: "Verify recovery all the way through", paragraphs: [
         "Restarting the process is the first step. Then we check that committed orders are still present, the queue drains and each job produces at most one delivery under the agreed fulfillment flow. Running a separate service also calls for queue monitoring, an interface contract and retry rules.",
       ] },
+      { title: "From my work · A shared base for several services", flow: ["Service description", "Tests", "Release", "Logs and measurements in one place"], paragraphs: [
+        "With several services, each one needs releases, keys, usage limits and monitoring. To avoid building that again every time, I built a shared platform. A service describes what it needs once, and the platform releases it only after its tests pass.",
+        "Calls to AI models go through one point, where they are counted and limited. Most of the first stage is built and checked with a sample service. The price of this approach is extra maintenance, so a single application usually does not need it.",
+      ], solutions: [
+        { title: "Platform", href: "/projects/platform", detail: "The project page and its current phase." },
+      ] },
+      { title: "Idea · An agent that looks for the cause of a failure", flow: ["A failure caused on purpose", "The agent reads logs and measurements", "Compared with the real cause"], paragraphs: [
+        "When one of several services stops, the clues are often scattered. Incident Agent is meant to collect them and suggest a cause. We cause the failure on purpose and do not tell the agent which one it is, so its answer can be compared with the truth. Its access is read-only and it repairs nothing itself.",
+        "For now this is a draft of an idea, with no code or results.",
+      ], solutions: [
+        { title: "Incident Agent", href: "/projects/incident-agent", detail: "The project page and its current phase." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
   },
   "provera-pre-produkcije": {
@@ -164,6 +182,15 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "For imports split into small jobs, we save progress to resume after interruption. For payments, a stable confirmation reference and order fulfillment key give the retry the same identity. The goal is to recover consistent state when work runs again.",
       ] },
       { title: "Lessons from projects", paragraphs: ["Good assistant answers cover only part of the job. We test unsupported and ambiguous questions, unavailable services and failed outcomes. Business apps get similar checks, such as duplicate invoices, connection loss and users without permission, before real work depends on them."] },
+      { title: "From my work · 52 checks of one assistant", flow: ["Questions with known expectations", "Answers scored", "Release allowed or blocked"], paragraphs: [
+        "For ask-boris, the former assistant on this site, I built a shared evaluation tool. From December 7 to 18, 2026 it recorded 52 runs: 31 passed, 11 failed and 10 did not finish. All of them are published, including the bad ones.",
+        "A pass does not mean every answer was right. In the run of December 18, 49 of 55 cases passed and the thresholds were met. We used the same questions while improving it and loosened some rules along the way, so it could do worse on new ones. That is why we publish the individual cases and a list of those changes beside the score.",
+        "An unfinished run does not count as a pass. If the model does not respond or the daily limit runs out, we do not know how good the new version is.",
+      ], solutions: [
+        { title: "ask-boris results", href: "/projects/ask-boris/evals", detail: "Every run and its individual cases." },
+        { title: "Why we retired it", href: "/blog/ask-boris-eksperiment", detail: "What the experiment with free models showed." },
+        { title: "Evals", href: "/projects/evals", detail: "How the shared tool works." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
     sourceLabels: ["OWASP ASVS", "PostgreSQL — reading an execution plan"],
     projectLabel: "Examples of published evaluations",
@@ -217,6 +244,12 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "If invoices arrive in different layouts, OCR can extract text and a model can suggest the invoice number, dates and line items. Rules check totals and duplicates. Staff approve the data before import. n8n can connect the steps. A queue with more demanding recovery and audit needs can be built as its own service.",
         "We begin with an approved sample of real documents. We test readable and unreadable scans, wrong totals and missing fields, then measure per-field accuracy and manual corrections.",
       ] },
+      { title: "From my work · From an invoice to a draft in Odoo", flow: ["Invoice", "Extracted fields", "Review beside the document", "Draft bill in Odoo"], paragraphs: [
+        "I am designing Doc Intake for one clear job: a supplier invoice in English becomes a draft in Odoo. A person sees the extracted data beside the document, corrects it and accepts or rejects it. Nothing moves on without that step.",
+        "The tool can only create a draft, and only for a supplier that already exists. It does not post, pay or delete. Accuracy is measured per field, on made-up invoices whose correct values are known in advance. The design is finished and the first part is being built.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/projects/doc-intake", detail: "The project page and its current phase." },
+      ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
     sourceLabels: ["n8n — integrations and data processing", "n8n — extracting structured data from text", "n8n — scheduling a workflow", "n8n — reading CSV and XLSX files", "n8n — calling existing APIs", "n8n — code inside a workflow", "Make — scheduling automation", "Microsoft — approvals in Power Automate"],
   },
@@ -313,6 +346,99 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before release" } },
     ],
     sourceLabels: ["PostgreSQL — advisory locks and locking", "PostgreSQL — insert or update in one step", "Microservices.io — repeated messages and an idempotent receiver", "Debezium — changes, deletions and the starting snapshot from PostgreSQL"],
+  },
+  "kako-projekti-rade-zajedno": {
+    category: "AI and automation",
+    title: "From a PDF invoice to an Odoo entry: how my projects work together",
+    description: "What portfolio-workspace is, the problem it solves and how much of it is finished, explained with one invoice.",
+    sections: [
+      { title: "What is this?", paragraphs: [
+        "Portfolio-workspace is my public project where I build several AI tools for business, along with what they need to work reliably: a place to run, checks before release and a way to trace errors. Think of it as a small company: it has documents to enter, a business system to enter them into and people who approve changes.",
+        "I build it to show the whole path and not only a demo. It is easy to make an assistant that answers correctly once. It is harder to know whether it will work tomorrow, who approved a change and what happens when it is wrong. The project's data is made up and contains no client data.",
+      ] },
+      { title: "Example: an invoice arrives as a PDF", flow: ["PDF invoice", "Extracted data", "A person checks", "Draft in Odoo", "Record of the approval"], paragraphs: [
+        "A supplier sends an invoice. Doc Intake reads the supplier, date, line items and amounts and puts them in a review queue. A person sees what was read, corrects mistakes and accepts it.",
+        "Only then does Odoo Copilot create a draft in Odoo, a business system for sales, purchasing and accounting. It refuses a request without that acceptance. Every write leaves a record that it was approved. AI reads the document and a person makes the decision.",
+        "This is the agreed flow. Both tools are still being built, so for now it is described in the documentation and is not a public demo.",
+      ] },
+      { title: "The parts and what each one is for", paragraphs: [
+        "Each part does one job and can change without rebuilding the others. What they exchange is written down in advance, as a contract between two parts.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/projects/doc-intake", detail: "Turns PDFs and scans into data a person can check." },
+        { title: "Odoo Copilot", href: "/projects/odoo-copilot", detail: "Answers questions from Odoo. It only reads by default and asks for approval before a change." },
+        { title: "Incident Agent", href: "/projects/incident-agent", detail: "Meant to look for the cause of a failure in logs and measurements, with no right to change anything." },
+        { title: "Platform", href: "/projects/platform", detail: "The shared base: releases, access to AI models, usage limits and monitoring." },
+        { title: "Evals", href: "/projects/evals", detail: "Runs the same test cases before a release and records what passed and what did not." },
+        { title: "Site", href: "/projects/site", detail: "Where the projects, their documentation and their results are open to everyone." },
+      ] },
+      { title: "How a change reaches users", flow: ["Code change", "Tests", "AI answers checked", "Release", "Monitoring"], paragraphs: [
+        "An ordinary test checks whether a button works. An AI answer can sound convincing and still be wrong, so it has its own check: a set of questions with known expectations and a threshold it has to reach. If it falls short, the new version is not released.",
+        "Results are kept even when they are bad. A failed run shows what to fix and helps stop the same mistake from returning.",
+      ] },
+      { title: "What is finished and what is not", paragraphs: [
+        "As of December 22, 2026. Each project's page shows its current phase.",
+      ], solutions: [
+        { title: "Working", detail: "This site, most of the platform's first stage and the evals that checked ask-boris." },
+        { title: "Being built", detail: "Odoo Copilot and Doc Intake." },
+        { title: "Planned", detail: "Incident Agent. So far there is only a draft of the idea." },
+        { title: "Retired", href: "/projects/ask-boris", detail: "ask-boris, the former assistant on this site. Its test results stay public." },
+      ], relatedArticle: { slug: "ask-boris-eksperiment", label: "Why we retired ask-boris" } },
+      { title: "What you can use in your own business", paragraphs: [
+        "You do not need seven projects. One repetitive job is enough to start, such as entering invoices, with three rules: AI suggests, a person approves and every change leaves a trace.",
+        "Then collect about twenty real examples and check the results before the tool gets access to live data. That small set later serves to check every new version.",
+      ], relatedArticle: { slug: "n8n-ai-workflow", label: "Related · What can we automate?" } },
+    ],
+    sourceLabels: ["portfolio-workspace — the whole project on GitHub", "Architecture — diagrams and data flow", "Decisions — what was chosen and why", "Contracts — what the parts exchange"],
+  },
+  "ask-boris-eksperiment": {
+    category: "AI and automation",
+    title: "How far can free AI go? What we learned from ask-boris",
+    description: "Why we retired an assistant built on free models, and why searching our own database suits us better.",
+    sections: [
+      { title: "What we wanted to find out", paragraphs: [
+        "ask-boris was an experiment with one question: what can free AI models do without a single paid call? We built an assistant that answers questions about my work from public documents and cites its sources. This is RAG: the system first finds passages, then a model writes an answer from them.",
+        "We used open models through free quotas on Cloudflare, with OpenRouter as a backup. The assistant reached a public version on this site, so we could also see how it behaved in real use.",
+      ] },
+      { title: "What went well", paragraphs: [
+        "Small free models can write a useful answer when they are given the right passages. Of 55 test questions, the first run passed 29 and the last one 49. Better search and clearer rules helped the most.",
+        "That jump needs care. We improved the assistant on the same questions and loosened some of the scoring rules along the way. We also had no automatic measure of whether a cited passage really supports the sentence. All of these changes are published beside the results.",
+      ] },
+      { title: "Why it did not fit our system", paragraphs: [
+        "The problem was not one bad answer. Too much depended on a service we cannot influence.",
+      ], solutions: [
+        { title: "Capacity is not guaranteed", detail: "Of 52 runs, 4 stopped because the provider had no free capacity. A visitor at that moment would have had no answer." },
+        { title: "The daily quota runs out", detail: "Another 3 runs stopped when that day's free quota was used up. This is also why a visitor was limited to 10 questions a day." },
+        { title: "The question goes to another company", detail: "The model runs at a provider, so the text of the question goes there too. That is acceptable for a public portfolio and a poor starting point for a client describing their business." },
+        { title: "The first answer is slow", detail: "The service went to sleep when nobody used it. In one measurement, the first question after a pause took about 17 seconds." },
+        { title: "A model can be wrong even with a source", detail: "A citation shows where a passage came from. It does not prove that the model retold it correctly." },
+      ] },
+      { title: "What we are building instead", flow: ["Approved documents", "Database on our server", "Search", "Passage and a link to the exact line"], paragraphs: [
+        "The studio's assistant searches its own SQLite database. Only documents we approved go into it, and the copy is refreshed every six hours. If GitHub does not respond, the last good version stays.",
+        "For questions about projects it currently uses only the first part of RAG, the search. A model does not retell the text: the visitor gets the original passage and a link to the exact line in the exact version of the document. When it finds no answer, it says so. The studio's site is not public yet.",
+      ] },
+      { title: "Compared on the same job", paragraphs: [
+        "The job is the same: a visitor asks how a project works and wants to check the answer.",
+      ], solutions: [
+        { title: "The answer", detail: "ask-boris writes new text with citations. The studio's assistant shows an existing passage." },
+        { title: "The visitor's question", detail: "With ask-boris it goes to the model's provider. With the studio's assistant it is searched on our server and is not written to a database or the application's log." },
+        { title: "Dependence", detail: "ask-boris needs a free model to be available for every answer. The studio's assistant answers from its local copy even when GitHub is down." },
+        { title: "Where ask-boris is better", detail: "It is better at combining several documents and at understanding a question asked in other words. Word search often misses those." },
+        { title: "What we do not know yet", detail: "We have not run the studio's assistant on the same 55 questions, so we do not claim it is more accurate. We chose it for predictability and control over the data." },
+      ] },
+      { title: "Where private data stays", paragraphs: [
+        "The current database holds only public, approved documents. Private notes and client documents are not in it, so the assistant cannot show them even by mistake.",
+        "The same principle works for a company's internal documents, but in a separate database with sign-in and permissions by role. If a model is needed to write answers there, it can run on the company's own equipment. The data then does not have to leave its network.",
+      ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
+      { title: "When we would choose what", paragraphs: [
+        "The experiment saved us from a wrong decision and left us a set of questions and a checking tool we can use again.",
+      ], solutions: [
+        { title: "Free models", detail: "For learning, prototypes and public data, when an outage does not stop anyone's work." },
+        { title: "Search over your own database", detail: "When seeing the exact source matters more than a nicely written answer." },
+        { title: "A paid API", detail: "When you need good writing or reasoning and the data may go to a provider under agreed terms." },
+        { title: "A local model", detail: "When it has to write answers and the data must stay with you. It takes equipment, maintenance and checks on your own examples." },
+      ], relatedArticle: { slug: "ai-u-svakodnevnom-radu", label: "Related · When we choose an API, local AI or custom software" } },
+    ],
+    sourceLabels: ["ask-boris — all test results", "ask-boris — what was changed after reading results", "Cloudflare Workers AI — free daily quota and prices", "OpenRouter — limits of free models", "SQLite FTS5 — text search in a local database"],
   },
 };
 

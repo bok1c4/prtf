@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 export function sitemapAddresses(): string[] {
   return [
     "/",
-    ...["/", "/blog", "/privacy", "/resume", "/resume/systems", "/resume/backend", "/resume/full-stack", "/resume/web", "/projects", "/system",
+    ...["/", "/blog", "/privacy", "/resume", "/resume/systems", "/resume/backend", "/resume/full-stack", "/resume/web", "/projects",
       ...journal.map(({ slug }) => `/blog/${slug}`),
       ...localizedProjects.map(([slug]) => `/projects/${slug}`),
     ].map((path) => localizedPath("sr", path)),

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OUT, page } from "../support/built-page";
 
-const SAMPLE = ["/", "/resume", "/projects", "/projects/evals", "/projects/ask-boris/docs/brief", "/projects/portfolio-workspace", "/system", "/system/docs/decisions", "/nothing-here"];
+const SAMPLE = ["/", "/resume", "/projects", "/projects/evals", "/projects/ask-boris/docs/brief", "/projects/portfolio-workspace", "/system/docs/decisions", "/nothing-here"];
 
 describe("navigation (R-016 as S-20 changes it)", () => {
   it.each(SAMPLE)("r016_top_bar_links_the_blog_and_the_cv %s", async (address) => {
@@ -16,10 +16,10 @@ describe("navigation (R-016 as S-20 changes it)", () => {
     expect(nav).not.toContain('href="/ask"');
   });
 
-  it.each([...SAMPLE, "/blog", "/sr", "/sr/blog", "/sr/resume"])("r016_every_footer_links_projects_system_and_privacy %s", async (address) => {
+  it.each([...SAMPLE, "/blog", "/sr", "/sr/blog", "/sr/resume"])("r016_every_footer_links_projects_and_privacy %s", async (address) => {
     const footer = (await page(address)).html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
     const prefix = address.startsWith("/sr") ? "/sr" : "";
-    for (const target of ["/projects", "/system", "/privacy"]) expect(footer).toContain(`href="${prefix}${target}"`);
+    for (const target of ["/projects", "/privacy"]) expect(footer).toContain(`href="${prefix}${target}"`);
   });
 });
 
@@ -43,10 +43,10 @@ describe("sitemap", () => {
   const addresses = [...sitemap.matchAll(/<loc>https:\/\/bok1c4\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 
   it("r018_sitemap_lists_the_new_pages", () => {
-    for (const address of ["/", "/resume", "/projects", "/projects/incident-agent", "/system/docs/readme", "/projects/platform/evals", "/projects/ask-boris", "/projects/ask-boris/evals", "/blog", "/sr", "/sr/blog", "/sr/projects", "/sr/system"]) {
+    for (const address of ["/", "/resume", "/projects", "/projects/incident-agent", "/system/docs/readme", "/projects/platform/evals", "/projects/ask-boris", "/projects/ask-boris/evals", "/blog", "/sr", "/sr/blog", "/sr/projects", "/system/docs/architecture", "/blog/kako-projekti-rade-zajedno"]) {
       expect(addresses).toContain(address);
     }
-    for (const address of ["/ask", "/projects/portfolio-workspace", "/blog/knowledge.json"]) expect(addresses).not.toContain(address);
+    for (const address of ["/ask", "/system", "/sr/system", "/projects/portfolio-workspace", "/blog/knowledge.json"]) expect(addresses).not.toContain(address);
   });
 
   it("r018_every_sitemap_address_answers", async () => {

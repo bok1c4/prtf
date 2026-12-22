@@ -1,13 +1,13 @@
-import SmartLink from "@/components/ui/SmartLink";
-import { pageAlternates } from "@/data/locale";
+import type { Metadata } from "next";
+import Forward from "@/components/Forward";
+import { systemArticle } from "@/data/journal";
+import { localizedPath } from "@/data/locale";
 
-export const metadata = { title: "Sistem i dokumentacija", alternates: pageAlternates("/system", "sr") };
+const article = localizedPath("sr", `/blog/${systemArticle}`);
 
+export const metadata: Metadata = { title: "Kako moji projekti rade zajedno", alternates: { canonical: article }, robots: { index: false, follow: true } };
+
+/** R-015 (S-21, proposed): the old address of the system page leads to the article that explains it. */
 export default function SystemPage() {
-  return (
-    <div className="journal-shell">
-      <header className="journal-intro"><h1>Sistem i dokumentacija</h1><p>Kako se projekti portfolija uklapaju, sa odlukama i ugovorima između servisa.</p></header>
-      <SmartLink className="editorial-secondary" href="/system" hrefLang="en">Otvori arhitekturu (na engleskom)</SmartLink>
-    </div>
-  );
+  return <Forward to={article} title="Kako moji projekti rade zajedno" label="Pročitajte članak" />;
 }

@@ -4,6 +4,7 @@ import SmartLink from "@/components/ui/SmartLink";
 import WorkList from "@/components/WorkList";
 import RetiredProject from "@/components/RetiredProject";
 import { pageAlternates } from "@/data/locale";
+import { systemArticle } from "@/data/journal";
 import { kibnetUrl } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function ProjectsPage() {
         <p className="max-w-[65ch] text-ink-2">
           Notes on what I built, the problems behind each project and what it produced.
         </p>
+        <SmartLink className="link-inline" href={`/blog/${systemArticle}`}>How several of them work together, on one invoice</SmartLink>
       </header>
       <WorkList headingLevel={2} />
       <RetiredProject language="en" />

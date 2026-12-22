@@ -40,11 +40,6 @@ export default function Footer() {
             </SmartLink>
           </li>
           <li>
-            <SmartLink href={localizedPath(sr ? "sr" : "en", "/system")} className="link-inline">
-              {sr ? "arhitektura" : "architecture"}
-            </SmartLink>
-          </li>
-          <li>
             <SmartLink href={localizedPath(sr ? "sr" : "en", "/privacy")} className="link-inline">
               {sr ? "privatnost" : "privacy"}
             </SmartLink>

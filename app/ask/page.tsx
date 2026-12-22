@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SmartLink from "@/components/ui/SmartLink";
+import Forward from "@/components/Forward";
 import { studioHome } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -9,11 +9,5 @@ export const metadata: Metadata = {
 
 export default function RetiredAskPage() {
   const destination = studioHome("en") ?? "/";
-  return (
-    <div className="journal-shell">
-      <meta httpEquiv="refresh" content={`0;url=${destination}`} />
-      <h1>Studio assistant</h1>
-      <SmartLink className="editorial-secondary" href={destination}>{destination === "/" ? "Back to the portfolio" : "Visit the studio site"}</SmartLink>
-    </div>
-  );
+  return <Forward to={destination} title="Studio assistant" label={destination === "/" ? "Back to the portfolio" : "Visit the studio site"} />;
 }
