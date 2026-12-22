@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- CVs in both languages: added the micro1 role, AI Trainer, Software Engineering (contract), from December 2026, after Kibnet and Fairphone. At the owner's request it describes the work only as far as the agreement allows, so it repeats what Scout's public README and the blog already say and names no task, source project or internal rule. PDFs printed again.
 - `/system` is replaced by a blog article in both languages, "how my projects work together", which starts by saying what the projects are and follows one invoice through them. The owner asked for it: a page headed "System" explained nothing. `/system` leads to the article, the projects lists link it, and the shared documents keep their addresses. Follows S-21 in the workspace, approved by the owner the same day.
 - Blog: an article in both languages on why ask-boris was retired: an experiment in what free AI models can do, what the 52 recorded runs showed, and why the studio's assistant searches its own database instead. It names what the new assistant does worse and what has not been measured. The section on the runs now also says that the same questions were used for tuning and that some rules were loosened. The line on the retired project links the article.
 - Blog: what was designed and built is also shown inside the articles on its topic: Doc Intake (automation), Odoo Copilot (AI in daily work), the evals of ask-boris (checks before going live), the platform and the Incident Agent idea (architecture). Each says whether it is finished, being built or only an idea.

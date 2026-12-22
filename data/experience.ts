@@ -20,8 +20,27 @@ export const fairphoneOverview = [
   "Work includes material traceability and greenhouse-gas reporting from finance and purchasing data.",
 ];
 
+/**
+ * The owner's work for micro1 (requests of 2026-12-19 and 2026-12-22). It says
+ * no more than Scout's public README and the blog article on it: no task,
+ * source project, result or internal rule (CONTENT_REVIEW.md, Scout).
+ */
+export const micro1Work = [
+  "Write software engineering tasks for training and evaluating AI coding models, each based on a real bug fix from an open-source project.",
+  "For each task, prepare a reproducible Docker environment, a reference solution, and tests that accept any correct fix and reject a wrong one. When a model fails, check whether the task is hard or the test is unfair.",
+  "Built Scout, a local tool that reviews candidate pull requests and shows the reason for every verdict (github.com/bok1c4/scout).",
+];
+
 /** Newest first, wording as on the CV. */
 export const roles: Role[] = [
+  {
+    title: "AI Trainer, Software Engineering (contract)",
+    company: "micro1",
+    period: "Dec 2026 – Present",
+    meta: "Remote",
+    highlights: micro1Work,
+    note: "Contract work; details limited by agreement.",
+  },
   {
     title: "Software Developer (B2B contract)",
     company: "Fairphone",

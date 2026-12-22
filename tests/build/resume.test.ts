@@ -136,3 +136,22 @@ describe("the five CVs (S-17)", () => {
     for (const cv of cvs) expect((await page(cv.path)).text, cv.path).not.toMatch(/crypto[- ]?(store|payments)|rust-store/i);
   });
 });
+
+// S-20 (Kibnet and Fairphone lead); the owner's requests of 2026-12-19 and
+// 2026-12-22: the role is on every CV and says only what is already public.
+describe("the micro1 role (R-079)", () => {
+  it("r079_micro1_is_on_all_ten_cvs_after_kibnet_and_fairphone", async () => {
+    for (const cv of [...cvs, ...serbianCvs]) {
+      const { html } = await page(cv.path);
+      const roles = [...html.matchAll(/data-cv-role="([^"]+)"/g)].map((match) => decode(match[1]));
+      expect(roles[2], cv.path).toBe(cv.path.startsWith("/sr/") ? "AI trener za softversko inženjerstvo (ugovor) · micro1" : "AI Trainer, Software Engineering (contract) · micro1");
+    }
+  });
+
+  it("r079_micro1_names_no_task_source_project_or_internal_rule", () => {
+    for (const cv of [...cvs, ...serbianCvs]) {
+      const role = cv.experience.find((entry) => entry.heading.endsWith("· micro1"));
+      expect(role?.bullets.join(" "), cv.path).not.toMatch(/Helix|Scalar|Lexical|Jupyter|Cytoscape|Storyblok|Jodit|pdf\.js|Superset|Airflow|jsonschema|frontier|cheap|jeftin|accepted|prihvaćen|#\d+|\d+ (tasks|zadat)/i);
+    }
+  });
+});

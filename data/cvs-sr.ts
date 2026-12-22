@@ -19,6 +19,15 @@ const founder: CvRole = {
   period: "Trenutno",
   bullets: ["Vodim konsultacije sa klijentima, definišem obim projekta i sa timom dogovaram proveru i uvođenje poslovnih aplikacija, integracija i privatnog AI-ja."],
 };
+const micro1: CvRole = {
+  heading: "AI trener za softversko inženjerstvo (ugovor) · micro1", period: "Dec 2026 – danas",
+  meta: "Rad na daljinu · detalji ograničeni ugovorom",
+  bullets: [
+    "Pišem zadatke iz softverskog inženjerstva za obuku i proveru AI modela za programiranje. Svaki polazi od stvarne ispravke greške u projektu otvorenog koda.",
+    "Za svaki zadatak pripremam ponovljivo Docker okruženje, referentno rešenje i testove koji prihvataju svaku ispravnu popravku i odbijaju pogrešnu. Kad model ne uspe, proveravam da li je zadatak težak ili test nije fer.",
+    "Napravio Scout, lokalni alat koji proverava pull request-ove kandidate i prikazuje razlog za svaku ocenu (github.com/bok1c4/scout).",
+  ],
+};
 const frontend: CvRole = {
   heading: "Frontend programer (nepuno radno vreme) · Partnerska firma škole, Zaječar", period: "2023",
   bullets: ["Razvijao React komponente i stilove prema specifikaciji u produkcijskom kodu. Pripremao API zahteve i obrađivao odgovore i stanje aplikacije."],
@@ -63,7 +72,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Korisnički interfejs", "React, Next.js, Tailwind CSS, Odoo OWL"],
       ["Cloud i DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon, Supabase, AWS, Railway, Cloudflare Workers i D1, Firebase, Grafana, Azure (studije), OpenTelemetry, Linux"],
     ],
-    experience: [founder, fairphone(ownership, materials, carbon, volume), freelance(admin, events)],
+    experience: [founder, fairphone(ownership, materials, carbon, volume), micro1, freelance(admin, events)],
     earlier,
     projects: [studioAssistant, {
       ...platform,
@@ -85,7 +94,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, libpqxx, Redis, RabbitMQ, CDC"],
       ["Izgradnja i rad", "Make, CMake, sanitizatori, Docker, GitHub Actions, GitLab CI, Railway, Neon, AWS, Cloudflare Workers, Azure (studije), Prometheus, Grafana i OpenTelemetry"],
     ],
-    experience: [fairphone(rebuild, cdc, materials, volume, ownership), founder, freelance(events)],
+    experience: [fairphone(rebuild, cdc, materials, volume, ownership), founder, micro1, freelance(events)],
     earlier,
     projects: [
       project("HTTP-Proxy: višeslojni šifrovani proksi", "· C++17, OpenSSL, niti · github.com/bok1c4/HTTP-Proxy", "HTTP putuje kroz 1–5 proksi čvorova uz AES-256-GCM po slojevima. CI pokriva jedinice mrežnog koda i end-to-end testove sa 1, 2 i 5 čvorova."),
@@ -105,7 +114,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["DevOps", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Heroku, Neon, Supabase, AWS, Railway, Cloudflare, Firebase, Azure (studije), OpenTelemetry, Prometheus, Grafana, Linux"],
       ["AI", "OpenAI API, RAG, evaluacije LLM-a, Claude Code, Codex"],
     ],
-    experience: [fairphone(materials, carbon, rebuild, volume, cdc, ownership), founder, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
+    experience: [fairphone(materials, carbon, rebuild, volume, cdc, ownership), founder, micro1, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
     earlier,
     projects: [
       studioAssistant,
@@ -125,7 +134,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, materijalizovani prikazi, Redis, RabbitMQ, Prisma, GORM"],
       ["DevOps i AI", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Heroku, AWS, Railway, Cloudflare, Firebase, Azure (studije), Linux, MCP, RAG, OpenAI API"],
     ],
-    experience: [fairphone(ownership, materials, carbon, volume, rebuild), founder, freelance(admin, events), frontend],
+    experience: [fairphone(ownership, materials, carbon, volume, rebuild), founder, micro1, freelance(admin, events), frontend],
     earlier: "Praksa u veb razvoju, školski program, Zaječar, 2022.",
     projects: [studioAssistant, copilot, insight],
     also: "MindLockr · Go, Wails, React, TypeScript, Zustand · desktop trezor za lokalno OpenPGP šifrovanje.",
@@ -141,7 +150,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, Redis, Prisma"],
       ["Platforme", "Vercel, Heroku, Supabase, AWS, Cloudflare, Firebase, GitHub Pages, Railway, Azure (studije), Docker, Nginx, Linux"],
     ],
-    experience: [fairphone(materials, carbon, volume, ownership), founder, freelance(admin, events), frontend, intern],
+    experience: [fairphone(materials, carbon, volume, ownership), founder, micro1, freelance(admin, events), frontend, intern],
     projects: [
       project("bok1c4.com: lični portfolio", "· Next.js 15, React 19, TypeScript, Tailwind CSS · github.com/bok1c4/prtf",
         "Statički sajt iz fiksiranih verzija repozitorijuma prikazuje dokumentaciju i rezultate evaluacija. Browser testovi proveravaju privatnost, a build priprema verzije CV-ja za štampu na jednoj strani."),

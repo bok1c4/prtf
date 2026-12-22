@@ -1,5 +1,5 @@
 import { portfolioRole } from "./site";
-import { fairphoneScope, fairphoneVolume } from "./experience";
+import { fairphoneScope, fairphoneVolume, micro1Work } from "./experience";
 
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
@@ -43,6 +43,20 @@ const founder: CvRole = {
   ],
 };
 
+// After Kibnet and Fairphone, which lead since S-20.
+const micro1: CvRole = {
+  heading: "AI Trainer, Software Engineering (contract) · micro1",
+  period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+  bullets: micro1Work,
+};
+// The same facts in less room, for the two fullest CVs (one A4 page, R-079).
+const micro1Short: CvRole = {
+  ...micro1,
+  bullets: [
+    "Write software engineering tasks for training and evaluating AI coding models from real open-source bug fixes: a reproducible Docker environment, a reference solution, and tests that accept any correct fix. Built Scout, a local tool that reviews candidate pull requests (github.com/bok1c4/scout).",
+  ],
+};
+
 const studioAssistant: CvProject = {
   title: "Project intake assistant",
   rest: "· Studio website · Astro, TypeScript",
@@ -78,6 +92,7 @@ export const cvs: Cv[] = [
           fairphoneVolume,
         ],
       },
+      micro1Short,
       {
         heading: "Freelance Full-Stack Developer",
         period: "2024",
@@ -141,6 +156,7 @@ export const cvs: Cv[] = [
         ],
       },
       founder,
+      micro1,
       {
         heading: "Freelance Full-Stack Developer",
         period: "2024",
@@ -218,6 +234,7 @@ export const cvs: Cv[] = [
         ],
       },
       founder,
+      micro1Short,
       {
         heading: "Freelance Full-Stack Developer",
         period: "2024",
@@ -283,6 +300,7 @@ export const cvs: Cv[] = [
         ],
       },
       founder,
+      micro1,
       {
         heading: "Freelance Full-Stack Developer",
         period: "2024",
@@ -344,6 +362,7 @@ export const cvs: Cv[] = [
         ],
       },
       founder,
+      micro1,
       {
         heading: "Freelance Full-Stack Developer",
         period: "2024",
