@@ -8,6 +8,8 @@ import SmartLink from "@/components/ui/SmartLink";
 import RepositoryPage from "@/components/repositories/RepositoryPage";
 import PageScores from "@/components/workspace/PageScores";
 import ProjectOverview from "@/components/workspace/ProjectOverview";
+import { pageAlternates } from "@/data/locale";
+import { localizedProjects } from "@/data/projects-sr";
 import { workspaceProjectContext } from "@/data/work";
 import { projectEvidence } from "@/data/project-evidence";
 import { readMeasurements } from "@/lib/metrics";
@@ -26,7 +28,7 @@ type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
-  return { title: repositoryBySlug(project)?.name ?? project, alternates: { canonical: `/projects/${project}` } };
+  return { title: repositoryBySlug(project)?.name ?? project, alternates: localizedProjects.some(([slug]) => slug === project) ? pageAlternates(`/projects/${project}`, "en") : { canonical: `/projects/${project}` } };
 }
 
 /** R-004 to R-008: a project's purpose, true status and documents. */

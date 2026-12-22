@@ -2,6 +2,13 @@
 
 ## 2026-12-22
 
+- Follows amendment S-20 of the workspace's spec, approved by the owner today:
+  - Every page's footer links the projects, the architecture and the privacy note.
+  - `/system` shows the architecture and the shared documents again, not the projects list.
+  - Serbian pages declare `sr-Latn` in the file itself (`scripts/serbian-lang.mjs`, after every build), and every page that exists in both languages names the other.
+  - Below the projects, one line names ask-boris as retired and links its page. Its page and eval results are back in the sitemap.
+  - Removed the code nothing shows any more: the shell, the old home sections, the status line and the Ask client, with their tests and the fake service. `/ask` still forwards.
+  - Tests name the requirement they prove.
 - CVs in both languages: the GHG entry says the module was built, and Odoo is named without versions. PDFs printed again.
 - CVs in both languages: removed the dashboard load time at the owner's request and added the volume both Fairphone modules process: roughly 12–15 million records in total, including 5+ million posted journal lines for 2025 (corrected the same day from "5+ million records per reporting period").
 - Home: the studio link is shown as "Coming soon" and the sentence about the studio's assistant is hidden until the studio site is hosted. Setting `NEXT_PUBLIC_KIBNET_URL` at build time turns both on.

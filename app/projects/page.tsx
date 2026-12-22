@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import SmartLink from "@/components/ui/SmartLink";
 import WorkList from "@/components/WorkList";
+import RetiredProject from "@/components/RetiredProject";
+import { pageAlternates } from "@/data/locale";
 import { kibnetUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
     "Explore projects by the problems they solve, from document intake and reliable AI to privacy and digital products.",
-  alternates: { canonical: "/projects" },
+  alternates: pageAlternates("/projects", "en"),
 };
 
 /** R-003: every project, its purpose in one sentence and its phase. */
@@ -22,6 +24,7 @@ export default function ProjectsPage() {
         </p>
       </header>
       <WorkList headingLevel={2} />
+      <RetiredProject language="en" />
       {kibnetUrl && (
         <div className="editorial-actions border-t border-line pt-5">
           <SmartLink className="editorial-secondary" href={kibnetUrl}>Visit Kibnet for new projects</SmartLink>

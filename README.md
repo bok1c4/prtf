@@ -23,7 +23,7 @@ Project documents and eval results come from the public repository [`bok1c4/port
 
 ```bash
 npm ci
-npm run build        # fetches the workspace, then writes the site to out/
+npm run build        # fetches the workspace, writes the site to out/, declares the Serbian pages' language
 npm run lint
 npm run typecheck
 npm test             # unit and build tests, on out/

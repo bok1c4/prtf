@@ -32,7 +32,6 @@ function cardOf(entry: WorkEntry): Card {
       purpose: purposes[p] ?? "Purpose could not be read.",
       meta: statuses[p]?.phase ? `phase: ${statuses[p].phase}` : undefined,
       page: `/projects/${entry.project}`,
-      demo: entry.demo,
     };
   }
   if (entry.kind === "project") {
@@ -205,25 +204,15 @@ export default function WorkList({
                             repository
                           </SmartLink>
                         )}
-                        {c.demo &&
-                          (c.demo.startsWith("/") ? (
-                            // A demo on the site itself, today only ask-boris's "Ask" page (S-15).
-                            <SmartLink
-                              href={c.demo}
-                              className="link-inline inline-block py-1 text-[13px]"
-                              data-demo={c.demo}
-                            >
-                              ask a question
-                            </SmartLink>
-                          ) : (
-                            <SmartLink
-                              href={c.demo}
-                              external
-                              className="link-inline inline-block py-1 text-[13px]"
-                            >
-                              live demo
-                            </SmartLink>
-                          ))}
+                        {c.demo && (
+                          <SmartLink
+                            href={c.demo}
+                            external
+                            className="link-inline inline-block py-1 text-[13px]"
+                          >
+                            live demo
+                          </SmartLink>
+                        )}
                         {c.parts?.map((part) => (
                           <SmartLink
                             key={part.page}

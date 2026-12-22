@@ -1,6 +1,5 @@
 // R-062: every function of the new pages is usable with the keyboard alone,
-// and the existing shortcuts keep working. The "Ask" page joins this test
-// with slice 3.
+// and the shortcuts of S-20 work in the visitor's language.
 import { expect, test, type Page } from "@playwright/test";
 
 /** Shortcuts work once the page's scripts have loaded, as for a visitor. */
@@ -38,7 +37,13 @@ test("r062_new_shortcuts_open_the_new_pages", async ({ page }) => {
   await page.keyboard.press("g");
   await page.keyboard.press("p");
   await expect(page).toHaveURL(/\/projects$/);
+});
 
+test("r062_shortcuts_keep_the_visitors_language", async ({ page }) => {
+  await ready(page, "/sr");
+  await page.keyboard.press("g");
+  await page.keyboard.press("b");
+  await expect(page).toHaveURL(/\/sr\/blog$/);
 });
 
 test("r062_existing_shortcuts_still_work", async ({ page }) => {
@@ -51,14 +56,14 @@ test("r062_existing_shortcuts_still_work", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
-test("primary_navigation_reaches_the_blog", async ({ page }) => {
+test("r062_the_top_bar_reaches_the_blog", async ({ page }) => {
   await page.goto("/");
   await tabTo(page, /^Blog$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/blog$/);
 });
 
-test("the homepage language switch works with the keyboard", async ({ page }) => {
+test("r083_the_language_switch_works_with_the_keyboard", async ({ page }) => {
   await ready(page, "/");
   await tabTo(page, /^Srpski$/);
   await page.keyboard.press("Enter");
@@ -66,7 +71,7 @@ test("the homepage language switch works with the keyboard", async ({ page }) =>
   await expect(page.getByText("Osnivač studija i konsultant za razvoj softvera", { exact: true })).toBeVisible();
 });
 
-test("the language switch keeps the article and CV variant", async ({ page }) => {
+test("r083_the_language_switch_keeps_the_article_and_cv", async ({ page }) => {
   await page.goto("/sr");
   await page.getByRole("link", { name: "Čitajte blog" }).click();
   await page.getByRole("link", { name: /Gde AI stvarno štedi vreme/ }).click();

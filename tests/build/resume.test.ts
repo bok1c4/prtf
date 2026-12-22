@@ -15,14 +15,14 @@ const textOf = (html: string, attr: string) => decode(html.match(new RegExp(`<p[
 const SECTIONS = ["Summary", "Experience", "Projects", "Skills", "Education", "Languages"];
 
 describe("the five CVs (S-17)", () => {
-  it("the default resumes lead with consulting and preserve section order", async () => {
+  it("r079_resume_is_the_consulting_cv_sections_in_order", async () => {
     const { html } = await page("/resume");
     expect(textOf(html, "data-headline")).toBe("Founder & Software Engineering Consultant");
     expect(headings(html)).toEqual(SECTIONS);
     expect(textOf((await page("/sr/resume")).html, "data-headline")).toBe("Osnivač studija i konsultant za razvoj softvera");
   });
 
-  it("all ten CVs show separate Kibnet founder and Fairphone B2B roles", async () => {
+  it("r079_all_ten_cvs_show_kibnet_and_fairphone_as_separate_roles", async () => {
     for (const cv of [...cvs, ...serbianCvs]) {
       const { html, text } = await page(cv.path);
       const roles = [...html.matchAll(/data-cv-role="([^"]+)"/g)].map((match) => decode(match[1]));

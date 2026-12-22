@@ -48,7 +48,7 @@ describe("the built site", () => {
     expect(found).toEqual({ file: join(OUT, file), status: 200 });
   });
 
-  it("keeps the founder and portfolio contact on the home page", () => {
+  it("r001_r002_home_has_its_parts_and_not_the_removed_sections", () => {
     const home = readFileSync(join(OUT, "index.html"), "utf8");
     for (const id of ["home-title", "contact"]) {
       expect(home, `section #${id}`).toContain(`id="${id}"`);

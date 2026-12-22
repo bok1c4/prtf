@@ -6,8 +6,8 @@ export const metadata = { title: "Sistem i dokumentacija", alternates: pageAlter
 export default function SystemPage() {
   return (
     <div className="journal-shell">
-      <header className="journal-intro"><h1>Sistem i dokumentacija</h1><p>Tehnička arhiva portfolija obuhvata arhitekturu, odluke i ugovore između servisa.</p></header>
-      <SmartLink className="editorial-secondary" href="/system" hrefLang="en">Otvori tehničku arhivu (engleski)</SmartLink>
+      <header className="journal-intro"><h1>Sistem i dokumentacija</h1><p>Kako se projekti portfolija uklapaju, sa odlukama i ugovorima između servisa.</p></header>
+      <SmartLink className="editorial-secondary" href="/system" hrefLang="en">Otvori arhitekturu (na engleskom)</SmartLink>
     </div>
   );
 }

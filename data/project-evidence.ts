@@ -29,13 +29,6 @@ export const projectEvidence: Readonly<Record<string, Evidence>> = {
     outcome:
       "The portfolio publishes source documents, project status and available evaluation histories. Its site project also carries measured page scores.",
   },
-  "ask-boris": {
-    title: "Find answers across scattered documents",
-    approach:
-      "Retrieve passages from the portfolio's public sources, then produce an answer with citations the reader can follow.",
-    outcome:
-      "Published evaluations let readers inspect answers on the cases that were run and see where the assistant passed or fell short.",
-  },
   evals: {
     title: "Catch changes in assistant behavior",
     approach:

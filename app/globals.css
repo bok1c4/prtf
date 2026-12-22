@@ -183,88 +183,6 @@
     text-overflow: ellipsis;
   }
 
-  /* Shell prompt line: user@host:path$ command */
-  .prompt {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--ink-2);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  /* Editor buffer with a line-number gutter and a status line. */
-  .buffer {
-    display: grid;
-    gap: 0;
-  }
-  .buffer-row {
-    display: grid;
-    grid-template-columns: 2.6ch minmax(0, 1fr);
-    gap: 1ch;
-    padding: 0.05rem 0;
-  }
-  .gutter {
-    /* --muted, not bg4: line numbers must meet 4.5:1 (R-025). */
-    color: var(--muted);
-    text-align: right;
-    user-select: none;
-    font-size: 0.8rem;
-    line-height: inherit;
-    padding-top: 0.08em;
-  }
-
-  .statusline {
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    background: var(--gb-bg1);
-    color: var(--ink-2);
-    font-size: 0.75rem;
-    line-height: 1.75rem;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .statusline > * {
-    padding: 0 0.7rem;
-  }
-  .statusline .seg-mode {
-    background: var(--gb-green);
-    color: var(--gb-bg0h);
-    font-weight: 700;
-  }
-  .statusline .seg-strong {
-    background: var(--gb-bg2);
-    color: var(--ink);
-  }
-  .statusline .seg-accent {
-    background: var(--gb-yellow);
-    color: var(--gb-bg0h);
-    font-weight: 700;
-  }
-
-  .cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 1.05em;
-    margin-left: 0.1em;
-    background: var(--ink);
-    vertical-align: text-bottom;
-    animation: cursor-blink 1.1s steps(2, start) infinite;
-  }
-  @keyframes cursor-blink {
-    to {
-      visibility: hidden;
-    }
-  }
-
-  /* Terminal output */
-  .term-out {
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-size: 0.85rem;
-    line-height: 1.55;
-  }
-
   /* Responsive flow diagram: one column on small screens, one column per
      stage from md up. Connector glyphs are decorative. */
   .flow {
@@ -464,9 +382,6 @@
 .doc .diagram svg { max-width: 100%; height: auto; }
 .doc .diagram summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 
-/* On the status line's lighter background --muted is under 4.5:1 (R-025). */
-.statusline .text-muted { color: var(--gb-fg3); }
-
 /* Mermaid's dark theme sets edge labels on a dark grey that fails 4.5:1;
    they use the page's own colours instead (R-025). */
 .doc .diagram .edgeLabel, .doc .diagram .edgeLabel p, .doc .diagram .labelBkg { background-color: var(--canvas) !important; color: var(--ink) !important; }
@@ -592,7 +507,7 @@
 .journal-cta { padding: 1.5rem; border-radius: .75rem; background: var(--surface-2); }
 .journal-cta a { margin: .8rem 1rem 0 0; }
 .pane { border-radius: .75rem; background: var(--surface); }
-.prompt, .pane-title { display: none; }
+.pane-title { display: none; }
 
 @media (max-width: 700px) {
   .editorial-hero, .editorial-contact { grid-template-columns: 1fr; }

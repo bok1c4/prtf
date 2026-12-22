@@ -71,7 +71,8 @@ export default function RootLayout({
     slug === "tokos-admin-panel" || (PROJECTS as readonly string[]).includes(slug) || repositoryBySlug(slug),
   );
   return (
-    <html lang="en" className={mono.variable}>
+    // The build declares the Serbian pages' own language (scripts/serbian-lang.mjs).
+    <html lang="en" suppressHydrationWarning className={mono.variable}>
       <body className="flex min-h-dvh flex-col antialiased print:min-h-0">
         <TopBar projectAlternates={projectAlternates} />
         <main id="main" className="flex-1">

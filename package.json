@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prebuild": "node scripts/fetch-workspace.mjs",
+    "postbuild": "node scripts/serbian-lang.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

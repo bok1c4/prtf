@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RetiredProject from "@/components/RetiredProject";
 import SmartLink from "@/components/ui/SmartLink";
 import { pageAlternates } from "@/data/locale";
 import { projectGroups } from "@/data/projects-sr";
@@ -21,6 +22,7 @@ export default function ProjectsPage() {
           </div>
         </section>
       ))}
+      <RetiredProject language="sr" />
     </div>
   );
 }

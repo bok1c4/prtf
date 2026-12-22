@@ -39,7 +39,7 @@ export function sitemapAddresses(): string[] {
       const runs = found?.state === "ok" ? found.rows.filter((row) => row.hasPage).map((row) => `/projects/${project}/evals/${row.id}`) : [];
       return [`/projects/${project}/evals`, ...runs];
     }),
-  ].filter((address) => address !== "/projects/ask-boris" && !address.startsWith("/projects/ask-boris/"));
+  ];
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

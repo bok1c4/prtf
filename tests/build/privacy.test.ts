@@ -1,7 +1,6 @@
-// R-022 (changed by S-16): a privacy note names the page-view counts and who
-// collects them, says a conversation lives only in the browser and what the
-// service keeps of a question, and every page's footer links to it; no page
-// says questions or answers are not kept.
+// R-022 as S-20 changes it: the note names the page-view counts and who
+// collects them, and says how long past questions were kept and how to have
+// one deleted; every footer links to it; no page says they were not kept.
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";

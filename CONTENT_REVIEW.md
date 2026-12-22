@@ -1,5 +1,6 @@
 # Content Review
 
+- 2026-12-22 · ask-boris is named as retired on `/projects` and `/sr/projects`, with a link to its page and results: amendment S-20 in the workspace, approved by the owner in chat ("Odobravam S-20"). Notes below about the hero, the home page's Work, About and Contact sections, the shell and the Ask page describe earlier versions of the site.
 - 2026-12-21 · The owner asked to organize the portfolio by problem and state why each project was made, what approach was chosen and what it showed. Workspace summaries in `data/project-evidence.ts` draw on each project's brief, published status and evaluation history. Other summaries draw on the sources already recorded below, the project READMEs, and `data/projects.ts`. `/system` retains its shared documents and points to the Portfolio Workspace project as its canonical page.
 
 Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`public/Boris_Nikolic_CV.pdf`, one A4 page) are generated. Everything in it traces to the owner's statements recorded here (the CV wording of 2026-09-23 and the verified facts of 2026-11-07), to a public GitHub repository, or to an earlier explicit statement by the owner that those do not contradict.

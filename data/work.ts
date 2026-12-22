@@ -4,7 +4,6 @@ import { tokos } from "./tokos";
 export type WorkspaceEntry = {
   kind: "workspace";
   project: string;
-  demo?: string;
 };
 export type OtherEntry = {
   kind: "other";

@@ -3,6 +3,7 @@ import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { pageAlternates } from "@/data/locale";
 import SmartLink from "@/components/ui/SmartLink";
 import Diagrams from "@/components/workspace/Diagrams";
 import { tokos } from "@/data/tokos";
@@ -11,7 +12,7 @@ import { renderMarkdown } from "@/lib/workspace/markdown";
 export const metadata: Metadata = {
   title: tokos.name,
   description: tokos.purpose,
-  alternates: { canonical: `/projects/${tokos.slug}` },
+  alternates: pageAlternates(`/projects/${tokos.slug}`, "en"),
 };
 
 const render = (text: string) =>

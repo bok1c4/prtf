@@ -15,7 +15,7 @@ describe("projects list", () => {
       expect(html).toContain(`href="/projects/${p}"`);
       expect(html).toContain(`data-card="${p}"`);
     }
-    expect(html).not.toContain('href="/projects/ask-boris"');
+    expect(html).toContain('href="/projects/ask-boris"');
   });
 
   it("r003_each_entry_has_its_phase_and_purpose", async () => {
@@ -106,13 +106,20 @@ describe("documents as pages", () => {
     expect(html).toContain('href="https://github.com/bok1c4/portfolio-workspace/blob/fixture/ask-boris/BRIEF.md"');
   });
 
-  it("keeps shared documents available after consolidating the project archive", async () => {
-    for (const address of ["/system", "/projects/portfolio-workspace"]) {
-      const { html, status } = await page(address);
-      expect(status).toBe(200);
-      expect(html).toContain('href="https://bok1c4.com/projects"');
+  it("r015_system_page_shows_the_architecture_and_links_shared_documents", async () => {
+    const { status, html, text } = await page("/system");
+    expect(status).toBe(200);
+    expect(text).toContain("Architecture");
+    for (const name of ["decisions", "contracts", "conventions", "open_questions", "readme"]) {
+      expect(html).toContain(`href="/system/docs/${name}"`);
     }
     expect((await page("/system/docs/decisions")).status).toBe(200);
+  });
+
+  it("r017_the_old_grouped_view_shows_the_projects_list", async () => {
+    const { html, status } = await page("/projects/portfolio-workspace");
+    expect(status).toBe(200);
+    expect(html).toContain('rel="canonical" href="https://bok1c4.com/projects"');
   });
 
   it("r019_document_text_is_in_the_html_without_scripts", async () => {
