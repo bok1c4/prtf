@@ -161,61 +161,176 @@ export const journal: Article[] = [
     ],
   },
   {
-    slug: "digitalna-privatnost",
+    slug: "od-koda-do-produkcije",
     category: "Privatnost i infrastruktura",
-    title: "Virtuelne mašine, privatna komunikacija i Monero čvor",
-    description: "Šta možemo da podesimo na vašoj opremi: odvojene Linux i Windows mašine, pristup kroz VPN i Tor, privatnu komunikaciju i Monero čvor.",
+    title: "Kako servis bezbedno stiže u produkciju?",
+    description: "Put od izmene koda do korisnika: frontend, backend i baza, monolit i mikroservisi, provere, postepena objava i povratak na staru verziju.",
     sections: [
-      { title: "Radni telefon i poverljivi razgovori", grapheneProfiles: true, messagingComparison: true, paragraphs: [
-        "Novinaru može biti važno da zaštiti razgovor sa izvorom. Političaru ili njegovom timu može biti važno da odvoji javne naloge i društvene mreže od interne komunikacije. Za radni telefon razmatramo GrapheneOS na podržanom uređaju, uz praktičnu proveru aplikacija, ažuriranja, rezervnih kopija i oporavka naloga ako se telefon izgubi.",
-        "SimpleX Chat za povezivanje sagovornika koristi pozivnicu i može da radi bez broja telefona ili javnog korisničkog imena. XMPP je federisan i omogućava izbor servera. Kada kompatibilni klijenti imaju uključen OMEMO, sadržaj razgovora je šifrovan od uređaja do uređaja. Čak i tada je važno ko vidi metapodatke, kako su podešena obaveštenja i šta se čuva u rezervnim kopijama.",
-      ] },
-      { title: "Šta sve može da radi u virtuelnoj mašini", paragraphs: [
-        "Virtuelna mašina je poseban računar unutar vašeg računara ili servera. Može da ima svoj sistem, svoju mrežu i svoja pravila pristupa. Mašine postavljamo na opremi ili serveru koji vi izaberete, a pristup i ključevi ostaju kod vas.",
-        "Na Linuxu to može da bude interni servis, baza ili Monero čvor. Windows mašina ima smisla kad program za knjigovodstvo ili stari alat radi samo na Windowsu, pa ga držimo odvojeno od ostatka mreže. Za osetljivo pregledanje može da postoji zasebna mašina čiji saobraćaj ide samo kroz Tor.",
-        "Ponovljive korake pišemo kao skripte u Bash-u, PowerShell-u ili Python-u: pravljenje mašine iz istog šablona, firewall pravila, ažuriranja i rezervne kopije. Snimak stanja (snapshot) pomaže pre rizične izmene, ali ne menja rezervnu kopiju na drugom uređaju. Zato probamo i vraćanje podataka.",
-      ] },
-      { title: "Virtuelne mašine bez javne IP adrese", architecture: "privacy", paragraphs: [
-        "Ako servis ne treba da bude dostupan sa interneta, mašini dajemo samo privatnu adresu. Administrativni pristup ide kroz VPN, a pravila firewall-a određuju koji uređaji i segmenti smeju da dođu do kog servisa. Proveravamo i pokušaje pristupa iz segmenta koji nema dozvolu, kao i ponašanje veze kad VPN tunel padne.",
-        "Whonix odvaja aplikacije u Workstation-u od Gateway-a koji njihov saobraćaj prosleđuje kroz Tor. Kod toka koji ide prvo kroz VPN, pa kroz Tor, internet provajder vidi vezu sa VPN serverom. Za sajt na javnom vebu poslednja tačka tog toka je Tor izlazni čvor. Svaki deo puta ima drugačiji uvid u vezu. Dodatni hopovi menjaju kome poveravate koji deo saobraćaja, a dobit od kombinovanja VPN-a i Tor-a zavisi od podešavanja i toga od koga štitite podatke.",
-      ] },
-      { title: "Primer · Monero čvor, pregled i potpisivanje", moneroWorkflow: true, paragraphs: [
-        "Ako želite da primate Monero bez oslanjanja na tuđ čvor, možemo da vam postavimo pun čvor sa sopstvenom kopijom lanca. Takav raspored smo već postavljali na Unix gateway-u. Čvor sinhronizuje i proverava lanac, view-only novčanik koristi privatni view key za pregled uplata, a odvojena mašina bez mrežne veze čuva privatni spend key i služi za potpisivanje transakcija.",
-        "Zanimljiv detalj je da view-only novčanik sam prepoznaje primljene uplate. Za precizan prikaz potrošenih izlaza trebaju mu dodatni podaci iz novčanika koji ima ključ za potpisivanje. U edukativnoj prodavnici ovakav raspored omogućava da sistem proveri da li je narudžbina plaćena, dok mogućnost trošenja ostaje na odvojenom uređaju.",
-      ] },
-      { title: "Šta proba potpisivanja nauči", paragraphs: [
-        "Ceo krug prvo prolazimo sa malim iznosom. Tada se vidi da li se fajlovi prenose pravim redom i da li osoba koja će to raditi zna šta proverava na ekranu.",
+      { title: "Šta sve objavljujemo?", paragraphs: [
+        "Uzmimo portal za servis računara: kupac prati popravku, a serviser vodi naloge. Za korisnika je to jedna aplikacija, a mi objavljujemo nekoliko delova koji se različito ponašaju.",
       ], solutions: [
-        { title: "Prvo stanje, pa transakcija", detail: "View-only novčanik najpre dobije podatke o potrošenim izlazima. Transakciju pripremljenu pre toga brišemo i pravimo ponovo." },
-        { title: "Adresa i iznos se čitaju pre potpisa", detail: "Mašina bez mreže prikazuje oba podatka. To je poslednje mesto na kom pogrešna adresa može da se uhvati." },
-        { title: "Potpuno gašenje", detail: "Mašinu sa ključem gasimo do kraja. Snimak njene memorije mogao bi da sadrži otključan ključ." },
-        { title: "Manje prostora na disku", detail: "Orezan (pruned) čvor štedi oko dve trećine prostora. Orezivanje postojeće baze ne smanjuje sam fajl, pa se za to pravi nova kopija." },
+        { title: "Frontend", detail: "ekrani koje korisnik vidi. Često su to gotovi fajlovi na mreži servera blizu korisnika, pa se stara verzija vraća brzo." },
+        { title: "Backend", detail: "pravila, prijava i API. Radi kao proces ili kontejner i mora da dobije ključeve iz okruženja, nikad iz koda." },
+        { title: "Baza", detail: "podaci kupaca. Kod možemo da vratimo na staru verziju, a obrisanu kolonu ne možemo bez rezervne kopije." },
+        { title: "Pozadinski poslovi", detail: "slanje mejlova, izveštaji i uvoz. Ako prekinemo posao usred objave, mora da nastavi bez duplog slanja." },
       ] },
-      { title: "Kako biramo šta treba razdvojiti", paragraphs: [
-        "Isti princip koristimo u razvoju softvera. Odvajamo deo koji prikazuje podatke od dela koji sme da izvrši osetljivu radnju. Kad je cilj manja zavisnost od jednog provajdera, upoređujemo sopstveno hostovanje i federisane opcije prema tome ko održava servis, ko ima pristup i kako se podaci prenose ili vraćaju ako jedan sistem otkaže.",
+      { title: "Jedan put za svaku izmenu", flow: ["Izmena i pregled koda", "Testovi i bezbednosne provere", "Jedan paket", "Proba na okruženju nalik produkciji", "Postepena objava", "Provera posle objave"], paragraphs: [
+        "Niko ne kopira fajlove na server ručno. Svaka izmena ide istim putem, pa se zna ko je šta promenio, šta je provereno i koja verzija radi.",
+        "Paket napravimo jednom i isti taj paket ide na probu i u produkciju. Ako ga pravimo ponovo za produkciju, objavili bismo nešto što nismo testirali.",
+      ] },
+      { title: "Monolit i mikroservisi se objavljuju drugačije", paragraphs: [
+        "Monolit je jedna aplikacija i jedna objava. Mikroservisi su više malih aplikacija koje se objavljuju odvojeno. Za većinu manjih firmi krećemo od monolita, jer je lakše objaviti i nadzirati jednu stvar.",
+      ], solutions: [
+        { title: "Objava monolita", detail: "jedan paket i jedan redosled. Greška u izveštajima može da obori i naloge, pa pokrećemo bar dve kopije i menjamo ih jednu po jednu." },
+        { title: "Objava mikroservisa", detail: "svaki servis ima svoj paket i svoj ritam. Zato stara i nova verzija moraju neko vreme da se razumeju, a to proveravaju testovi ugovora između servisa." },
+        { title: "Šta mikroservisi traže dodatno", detail: "praćenje zahteva kroz sve servise, rok za svaki poziv i jasno ponašanje kad drugi servis ne odgovori." },
+        { title: "Kada razdvajamo", detail: "kad jedan deo ima bitno veće opterećenje, poseban tim ili strože bezbednosne zahteve." },
+      ], relatedArticle: { slug: "monolit-ili-mikroservisi", label: "Simulacija · Šta se desi kad deo sistema padne" } },
+      { title: "Kako menjamo bazu dok ljudi rade?", paragraphs: [
+        "Promenu baze delimo na male korake. Prvo dodamo novu kolonu, pa objavimo kod koji upisuje i u staru i u novu, prenesemo postojeće podatke i proverimo ih. Staru kolonu brišemo tek kad je ništa više ne čita.",
+        "Tako u svakom trenutku možemo da vratimo prethodnu verziju aplikacije. Pre veće promene napravimo rezervnu kopiju i probamo da je vratimo.",
+      ] },
+      { title: "Kako objavljujemo bez velikog rizika?", paragraphs: [
+        "Novu verziju prvo dobija mali deo saobraćaja. Poredimo greške i brzinu sa starom verzijom, pa povećavamo udeo. Ako brojke postanu lošije, saobraćaj se vraća na staru verziju.",
+        "Za mali sajt to može da bude jednostavnije: dve verzije jedna pored druge i prebacivanje kad nova prođe proveru.",
+      ], solutions: [
+        { title: "Granica je dogovorena unapred", detail: "na primer: vraćamo staru verziju ako se udeo grešaka udvostruči u prvih deset minuta." },
+        { title: "Povratak je uvežban", detail: "komandu probamo pre objave, a ne prvi put u toku kvara." },
+        { title: "Nova funkcija može da se isključi", detail: "prekidač u podešavanjima gasi je bez nove objave." },
+      ] },
+      { title: "Kada je spremno za produkciju?", paragraphs: [
+        "Sto posto siguran sistem ne postoji. Zato pre objave tražimo dokaz za svaku stavku, a ne osećaj da će biti u redu.",
+      ], solutions: [
+        { title: "Radi posao", detail: "ljudi koji će ga koristiti prošli su svoje stvarne zadatke." },
+        { title: "Izdržava opterećenje", detail: "probali smo više korisnika nego što očekujemo i ostavili ga da radi nekoliko dana." },
+        { title: "Zatvoren je", detail: "proverene su dozvole, ključevi i poznate ranjivosti u bibliotekama." },
+        { title: "Može da se vrati", detail: "probali smo prethodnu verziju i vraćanje baze iz kopije." },
+        { title: "Neko zna kad stane", detail: "upozorenje stiže osobi koja zna šta da uradi." },
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
+      { title: "Primer · Objava ovog sajta", paragraphs: [
+        "Ovaj portfolio ide istim putem. Izmena prvo prolazi testove, zatim se sajt pravi iz stvarnih podataka i proverava u pregledaču. Tek onda poseban korak šalje gotove fajlove.",
+        "Samo taj korak ima ključ za objavu i ne pokreće kod sajta. Kad bi neka biblioteka bila zlonamerna, u koracima gde se izvršava ne bi našla ključ za produkciju.",
       ] },
     ],
     sources: [
-      { label: "GrapheneOS — podržani uređaji i bezbednost", url: "https://grapheneos.org/faq" },
-      { label: "SimpleX — korisnički vodič", url: "https://simplex.chat/docs/guide/readme.html" },
-      { label: "XMPP Standards Foundation — OMEMO", url: "https://xmpp.org/extensions/xep-0384.html" },
-      { label: "Whonix — Gateway i Workstation", url: "https://www.whonix.org/wiki/About" },
-      { label: "Tor Project — kombinovanje Tor-a i VPN-a", url: "https://support.torproject.org/tor-browser/general/vpn-with-tor/" },
-      { label: "Monero — potpisivanje van mreže i view-only novčanik", url: "https://docs.getmonero.org/cold-storage/offline-transaction-signing/" },
-      { label: "Monero — udaljeni čvorovi", url: "https://docs.getmonero.org/interacting/remote-nodes/" },
-      { label: "Tor Project — vidljivost saobraćaja uz Tor i HTTPS", url: "https://support.torproject.org/about-tor/security/https-encryption-and-tor/" },
-      { label: "Mullvad — primer ponašanja tokom prekida veze", url: "https://mullvad.net/en/help/using-mullvad-vpn-app" },
-      { label: "Monero — uloga punog čvora", url: "https://docs.getmonero.org/interacting/monerod-reference/" },
-      { label: "Monero — šta vidi view-only novčanik", url: "https://web.getmonero.org/resources/user-guides/view_only.html" },
-      { label: "SimpleX — privatno rutiranje poruka", url: "https://simplex.chat/faq/#does-simplex-protect-my-ip-address" },
-      { label: "SimpleX — preseljenje podataka na novi uređaj", url: "https://simplex.chat/docs/guide/managing-data.html#migrate-to-another-device" },
-      { label: "XMPP Standards Foundation — arhiva poruka (MAM)", url: "https://xmpp.org/extensions/xep-0313.html" },
-      { label: "GrapheneOS — odvojeni korisnički profili", url: "https://grapheneos.org/features#improved-user-profiles" },
-      { label: "GrapheneOS — pristup fajlovima i kontaktima", url: "https://grapheneos.org/usage#storage-access" },
-      { label: "Whonix — rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
-      { label: "cloud-init — podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
-      { label: "Microsoft — PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
-      { label: "Monero — orezivanje (pruning) čvora", url: "https://www.getmonero.org/resources/moneropedia/pruning.html" },
+      { label: "Google SRE — postepena objava (canary)", url: "https://sre.google/workbook/canarying-releases/" },
+      { label: "Martin Fowler — promena u paralelnim koracima", url: "https://martinfowler.com/bliki/ParallelChange.html" },
+      { label: "Kubernetes — zamena kopija jednu po jednu", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/" },
+      { label: "GitHub — bezbedno korišćenje Actions-a", url: "https://docs.github.com/en/actions/reference/security/secure-use" },
+    ],
+  },
+  {
+    slug: "nadzor-i-oporavak-servisa",
+    category: "Privatnost i infrastruktura",
+    title: "Kako znamo da servis radi i posle pet dana?",
+    description: "Praćenje rada, logovi, provere zdravlja i automatski oporavak, uz kvarove koji se pojave tek kad sistem radi danima.",
+    sections: [
+      { title: "Šta pukne tek posle nekoliko dana?", paragraphs: [
+        "Aplikacija koja radi na dan objave može da stane kasnije, bez ijedne izmene koda. Obično se nešto polako troši ili ističe.",
+      ], solutions: [
+        { title: "Disk se napuni", detail: "logovi i privremeni fajlovi rastu. Ograničavamo im veličinu i trajanje i šaljemo upozorenje pre nego što ponestane mesta." },
+        { title: "Memorija raste", detail: "proces je ne oslobađa. Vidi se na višednevnoj probi, a ne na testu od pet minuta." },
+        { title: "Ponestane konekcija ka bazi", detail: "zahtevi ih otvaraju i ne vraćaju. Pratimo koliko ih je zauzeto i koliko se čeka." },
+        { title: "Istekne sertifikat ili pristup", detail: "obnavljanje je automatsko, a upozorenje stiže nedeljama ranije." },
+        { title: "Red poslova raste", detail: "novi poslovi stižu brže nego što se obrađuju. Pratimo starost najstarijeg posla." },
+      ] },
+      { title: "Šta merimo?", paragraphs: [
+        "Krećemo od četiri stvari koje korisnik oseti: koliko se čeka, koliko ima zahteva, koliko njih ne uspe i koliko je sistem blizu granice.",
+        "Na to dodajemo brojku važnu za posao. Ako prodavnica obično ima porudžbinu svakih deset minuta, a dva sata nema nijedne, nešto nije u redu i kad svi serveri izgledaju zdravo.",
+      ], solutions: [
+        { title: "Metrike", detail: "brojevi kroz vreme. Kažu da nešto nije u redu i od kada." },
+        { title: "Logovi", detail: "zapisi o događajima. Kažu šta se desilo u jednom zahtevu." },
+        { title: "Tragovi", detail: "put zahteva kroz frontend, backend, bazu i spoljne servise. Kažu gde se čekalo." },
+      ] },
+      { title: "Kakav log zaista pomaže?", paragraphs: [
+        "Svaki zahtev dobije broj koji se vidi u svim delovima sistema. Kad kupac prijavi grešku, po tom broju nalazimo ceo tok, umesto da pogađamo po vremenu.",
+        "U log ne upisujemo lozinke, ključeve, podatke o kartici ni ceo sadržaj poruka. Logove držimo odvojeno od servera, sa rokom čuvanja, da ostanu dostupni i ako server padne ili ga neko preuzme.",
+      ] },
+      { title: "Kako se sistem sam oporavlja?", flow: ["Provera ne prolazi", "Kopija ne dobija saobraćaj", "Ponovno pokretanje", "Provera prolazi", "Saobraćaj se vraća"], paragraphs: [
+        "Automatski oporavak rešava poznate i kratke kvarove. Servis sam sebe proverava, a okruženje reaguje na odgovor.",
+      ], solutions: [
+        { title: "Da li je živ?", detail: "ako se proces zaglavi i ne prođe nekoliko provera, pokreće se ponovo." },
+        { title: "Da li je spreman?", detail: "ako nema vezu sa bazom, ne dobija nove zahteve dok se veza ne vrati, ali se ne gasi." },
+        { title: "Ponovni pokušaj", detail: "uz sve dužu pauzu i ograničen broj, da ne dotučemo servis koji se oporavlja." },
+        { title: "Prekid poziva", detail: "kad spoljni servis stalno greši, neko vreme ga ne zovemo i korisniku prikazujemo ono što još radi." },
+        { title: "Nastavak posla", detail: "posao iz reda se ponavlja sa istim ključem, pa se mejl ili uplata ne obrade dvaput." },
+      ] },
+      { title: "Gde automatika mora da stane?", paragraphs: [
+        "Ponovno pokretanje može i da sakrije kvar. Ako se servis podigne deset puta za sat, korisnici ga i dalje osećaju, a uzrok ostaje. Zato brojimo ponovna pokretanja i posle dogovorene granice zovemo osobu.",
+        "Bazu ne vraćamo automatski iz kopije, jer bismo mogli da obrišemo ispravne nove podatke. Tu odluku donosi čovek, uz uputstvo napisano pre kvara.",
+      ] },
+      { title: "Kada zvoni telefon?", paragraphs: [
+        "Upozorenje šaljemo kad korisnik ima problem ili će ga uskoro imati, i kad neko može nešto da uradi. Ostalo čeka jutarnji pregled. Ako telefon zvoni zbog svake sitnice, ljudi prestanu da ga gledaju.",
+        "Bar jedna provera dolazi spolja, sa druge mreže. Kad padne ceo server, on ne može sam da javi da je pao.",
+      ] },
+      { title: "Provera koju ponavljamo", paragraphs: [
+        "Jednom mesečno vratimo bazu iz rezervne kopije na odvojeno mesto i izmerimo koliko traje. Povremeno namerno ugasimo jednu kopiju servisa i gledamo da li korisnik nešto primeti.",
+        "Posle svakog ozbiljnog kvara zapišemo šta se desilo i dodamo test ili upozorenje koje bi ga sledeći put uhvatilo ranije.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Simulacija usporene baze i oporavka" } },
+    ],
+    sources: [
+      { label: "Google SRE — četiri osnovna signala", url: "https://sre.google/sre-book/monitoring-distributed-systems/" },
+      { label: "Kubernetes — provere zdravlja servisa", url: "https://kubernetes.io/docs/concepts/workloads/pods/probes/" },
+      { label: "OpenTelemetry — metrike, logovi i tragovi", url: "https://opentelemetry.io/docs/concepts/signals/" },
+      { label: "OWASP — šta upisati u log", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" },
+      { label: "PostgreSQL — rezervne kopije i vraćanje", url: "https://www.postgresql.org/docs/current/backup.html" },
+    ],
+  },
+  {
+    slug: "kako-prepoznati-napad",
+    category: "Privatnost i infrastruktura",
+    title: "Kako prepoznajemo i zaustavljamo napad?",
+    description: "DDoS, pogađanje lozinki, zloupotreba API-ja i ukraden ključ: kako se vide, šta reaguje automatski i gde pomažu modeli za detekciju.",
+    sections: [
+      { title: "Prvo smanjujemo ono što može da se napadne", paragraphs: [
+        "Najlakše je odbraniti ono što nije javno. Na internetu su samo sajt i API, a baza, administracija i nadzor ostaju u privatnoj mreži.",
+        "Svaki servis dobija samo dozvole koje mu trebaju. Ako neko preuzme servis za slanje mejlova, ne sme time da dobije i bazu kupaca.",
+      ] },
+      { title: "DDoS: kad saobraćaj zatrpa servis", paragraphs: [
+        "Kod DDoS napada mnogo računara istovremeno šalje zahteve da pravi korisnici ne bi mogli da uđu. Veliki napad zauzme vezu pre nego što stigne do vaše aplikacije, pa kod sam ne može da ga zaustavi.",
+      ], solutions: [
+        { title: "Zaštita ispred servera", detail: "saobraćaj prvo prolazi kroz mrežu koja filtrira napade. Cloudflare takvu zaštitu daje na svim planovima, i na besplatnom." },
+        { title: "Skrivena adresa servera", detail: "server prima saobraćaj samo iz te mreže. U suprotnom napadač može da je zaobiđe." },
+        { title: "Ograničenje broja zahteva", detail: "po korisniku, ključu i adresi. Pretraga i izveštaji imaju strože granice, jer jedan zahtev troši mnogo više." },
+        { title: "Keš i lakši režim", detail: "javne stranice se služe iz keša, a skupe funkcije privremeno isključujemo da naručivanje ostane dostupno." },
+        { title: "Granica troška", detail: "automatsko dodavanje servera ima maksimum, da napad ne postane račun." },
+      ] },
+      { title: "Napadi koji liče na običan saobraćaj", paragraphs: [
+        "Oni ne obaraju sajt, pa se bez dobrih logova lako propuste.",
+      ], solutions: [
+        { title: "Pogađanje lozinki", detail: "mnogo neuspelih prijava sa raznih adresa na više naloga. Pomažu dvostepena prijava, usporavanje i provera procurelih lozinki." },
+        { title: "Tuđi podaci", detail: "jedan nalog redom otvara porudžbine 1001, 1002, 1003. Server mora kod svakog zahteva da proveri kome podatak pripada." },
+        { title: "Ubacivanje komandi", detail: "neobičan tekst u poljima i nagli rast grešaka baze. Osnovna odbrana su upiti sa parametrima, a filter ispred je dodatak." },
+        { title: "Ukraden ključ", detail: "poznat ključ radi sa nove lokacije ili u neobično vreme. Zato ključevi imaju male dozvole, rok i mogu odmah da se povuku." },
+        { title: "Zlonamerna biblioteka", detail: "kod koji nismo pisali šalje podatke napolje. Zaključavamo verzije, proveravamo ih i ograničavamo gde servis sme da se poveže." },
+      ] },
+      { title: "Pravila ili model za detekciju?", flow: ["Logovi i metrike", "Pravila za poznate napade", "Model za odstupanja", "Ocena rizika", "Blokada ili pregled osobe"], paragraphs: [
+        "Krećemo od pravila, jer se lako objasne i provere. Primer: 20 neuspelih prijava na jedan nalog za pet minuta usporava prijavu i šalje upozorenje.",
+        "Model ima smisla kad znamo kako izgleda običan dan i imamo dovoljno podataka. Tada može da primeti odstupanje koje nismo predvideli, na primer nalog koji inače preuzme deset dokumenata dnevno, a danas dve hiljade. Čudno ne znači uvek napad: možda je kraj meseca u računovodstvu.",
+        "Zato model prvo radi u senci. Beležimo šta bi prijavio i poredimo sa stvarnim događajima, pa merimo koliko napada propušta i koliko puta uzbuni bez razloga. Mamac je često jednostavniji: lažan ključ koji niko ne koristi, pa je svaki pokušaj sumnjiv.",
+      ] },
+      { title: "Šta sistem sme sam da uradi?", paragraphs: [
+        "Automatski radimo ono što se lako vraća i malo košta ako pogrešimo. Teže odluke donosi osoba koja vidi razlog upozorenja.",
+      ], solutions: [
+        { title: "Automatski", detail: "usporavanje, dodatna provera pri prijavi, privremena blokada adrese i odjava sumnjive sesije." },
+        { title: "Uz odobrenje", detail: "gašenje naloga kupca, blokada cele države ili isključivanje servisa." },
+        { title: "Uvek zapisano", detail: "šta je pokrenulo reakciju, koliko traje i kako se poništava." },
+      ] },
+      { title: "Šta radimo kad napad uspe?", flow: ["Izoluj pogođeni deo", "Sačuvaj logove", "Zameni ključeve", "Vrati iz proverene kopije", "Obavesti koga treba", "Zatvori uzrok"], paragraphs: [
+        "Plan pišemo pre napada, sa imenima i brojevima telefona. Prvo zaustavljamo štetu, a dokaze čuvamo pre čišćenja.",
+        "Ako su ugroženi lični podaci, odmah uključujemo pravnika. GDPR za prijavu nadležnom organu po pravilu daje najviše 72 sata od saznanja, osim kad rizik za ljude nije verovatan.",
+      ] },
+      { title: "Kako proveravamo odbranu?", paragraphs: [
+        "U dogovorenom terminu i na probnom okruženju ponavljamo poznate napade: pogađanje lozinki, tuđu porudžbinu, previše zahteva. Gledamo da li je blokada proradila i da li je upozorenje stiglo pravoj osobi.",
+        "Napadi se menjaju, pa ovo ne daje potpunu sigurnost. Cilj je da napad bude teži, da ga ranije vidimo i da šteta ostane mala.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
+    ],
+    sources: [
+      { label: "Cloudflare — zaštita od DDoS napada", url: "https://developers.cloudflare.com/ddos-protection/" },
+      { label: "OWASP — zaštita od tuđih procurelih lozinki", url: "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html" },
+      { label: "OWASP API Security — pristup tuđim podacima", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" },
+      { label: "OWASP Top 10 — beleženje i upozorenja", url: "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" },
+      { label: "GDPR, član 33 — prijava povrede podataka", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
     ],
   },
   {
@@ -266,12 +381,12 @@ export const journal: Article[] = [
       ] },
       { title: "Lekcija iz projekata", paragraphs: ["Kod asistenta primeri lepih odgovora pokrivaju samo deo posla. Vredi isprobati pitanja bez izvora, dvosmislene upite i nedostupan servis, pa pogledati i neuspele rezultate. Sličan princip važi za poslovne aplikacije: testiramo ponovljenu fakturu, prekid veze i korisnika bez dozvole, pre nego što stvarni posao zavisi od tog toka."] },
       { title: "Iz mog rada · 52 provere jednog asistenta", flow: ["Pitanja sa poznatim očekivanjima", "Ocena odgovora", "Prolaz ili zabrana objave"], paragraphs: [
-        "Za ask-boris, raniji asistent na ovom sajtu, napravio sam zajednički alat za evaluacije. Od 7. do 18. decembra 2026. zabeležene su 52 provere: 31 je prošla, 11 je palo, a 10 nije završeno. Sve su objavljene, i one loše.",
+        "Za raniji asistent na ovom sajtu napravio sam zajednički alat za evaluacije. Od 7. do 18. decembra 2026. zabeležene su 52 provere: 31 je prošla, 11 je palo, a 10 nije završeno. Sve su objavljene, i one loše.",
         "Prolaz ne znači da je svaki odgovor bio tačan. U proveri od 18. decembra 49 od 55 primera je prošlo, a granice su bile ispunjene. Ista pitanja smo koristili i dok smo ga popravljali, a neka pravila smo usput ublažili, pa bi na novim pitanjima mogao da prođe slabije. Zato uz ocenu objavljujemo pojedinačne primere i spisak tih izmena.",
         "Nezavršenu proveru ne računamo kao prolaz. Ako model ne odgovori ili se potroši dnevni limit, ne znamo koliko je nova verzija dobra.",
       ], solutions: [
-        { title: "Rezultati ask-boris", href: "/projects/ask-boris/evals", detail: "Sve provere i pojedinačni primeri, na engleskom." },
-        { title: "Zašto smo ga povukli", href: "/sr/blog/ask-boris-eksperiment", detail: "Šta je pokazao eksperiment sa besplatnim modelima." },
+        { title: "Rezultati asistenta", href: "/projects/ask-boris/evals", detail: "Sve provere i pojedinačni primeri, na engleskom." },
+        { title: "Zašto smo ga povukli", href: "/sr/blog/besplatan-ai-pretplata-ili-api", detail: "Šta je pokazala proba sa besplatnim modelima." },
         { title: "Evaluacije", href: "/sr/projects/evals", detail: "Kako radi zajednički alat." },
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
@@ -296,17 +411,59 @@ export const journal: Article[] = [
     slug: "budzet-za-softver",
     category: "Planiranje i budžet",
     title: "Kako proceniti budžet za softver i AI?",
-    description: "Orijentiri za mali sajt, internu aplikaciju, mobilni proizvod i složenu integraciju.",
+    description: "Koliko koštaju sajt, aplikacija i AI kad ih naručujete u Srbiji, zašto se ponude razlikuju i šta plaćate posle objave.",
     sections: [
-      { title: "Sajt i mali prvi korak", paragraphs: ["Sajt sa gotovim sadržajem, forma koja puni tabelu i postojeći sajt pretvoren u PWA imaju uži obim. Na procenu utiču broj strana i jezika, sadržaj, zaštićeni nalozi i održavanje. U Clutch uzorku većina projekata veb dizajna je ispod 10.000 USD. Ako proces danas živi u tabeli, konsultacije mogu da završe mapom toka i procenom pre razvoja."] },
-      { title: "Softver po meri, mobilne aplikacije i AI", paragraphs: ["Clutch za projekte softvera po meri navodi čest red veličine od 10.000 do 49.000 USD u svom međunarodnom uzorku. Njihovi vodiči za mobilni razvoj i AI daju tipičan raspon od 10.000 do 49.999 USD za svaku kategoriju. U istom uzorku prosečan AI projekat je oko 120.600 USD, što daje dodatni kontekst za velike implementacije. Portal sa prijavom i jednim procesom, aplikacija sa offline radom i AI koji radi sa više izvora i dozvola imaju različite troškove izrade i održavanja."] },
-      { title: "Kako čitamo procenu", budgetComparison: true, paragraphs: ["Na početku ugovaramo prvi obim i kriterijume prihvatanja. Posebno računamo čišćenje podataka, integracije, bezbednost, licence, hosting, GPU i podršku. Tržišni podaci služe planiranju budžeta. Kibnet formira ponudu nakon razgovora o obimu i sistemima."] },
+      { title: "Sajt: od 1.200 EUR", paragraphs: [
+        "Ovo su polazne cene studija Kibnet iz Srbije, u neto iznosu i u evrima. Tačna cena zavisi od broja stranica i jezika, od toga ko priprema tekstove i fotografije i od toga da li sajt treba nešto da radi, na primer da prima rezervacije.",
+      ], solutions: [
+        { title: "Sajt od jedne stranice, od 1.200 EUR", detail: "dizajn za vas, kontakt forma, prikaz na telefonu i vaš domen." },
+        { title: "Poslovni sajt, od 2.000 EUR", detail: "do 10 stranica na dva jezika, sadržaj koji sami menjate, blog ili zakazivanje." },
+        { title: "Prodavnica ili posebne funkcije, od 3.500 EUR", detail: "proizvodi, naplata i dostava, ili kod za ono što običan sajt ne može." },
+      ] },
+      { title: "Aplikacija: od 1.500 EUR", paragraphs: [
+        "Najviše košta ono što se na prvi pogled ne vidi: ko šta sme da vidi, šta se dešava kad uplata ne prođe i kako se aplikacija povezuje sa programima koje već koristite. Zato krećemo od jednog procesa, a ostalo dodajemo kad prva verzija bude u upotrebi.",
+      ], solutions: [
+        { title: "Interni alat, od 1.500 EUR", detail: "prijava, baza podataka i 3–5 ekrana za jedan proces, na primer za radne naloge." },
+        { title: "Aplikacija koja se instalira iz pregledača, od 2.500 EUR", detail: "nalozi, kalendar i zakazivanje, bez prodavnica aplikacija." },
+        { title: "Portal za klijente, od 3.500 EUR", detail: "nalozi za kupce, praćenje statusa, fajlovi i poruke." },
+        { title: "Aplikacija za iPhone i Android, od 4.500 EUR", detail: "prva verzija sa nalozima, zakazivanjem i obaveštenjima. Sa naplatom i administracijom od 8.000 EUR." },
+        { title: "Veći sistem, od 7.000 EUR", detail: "više vrsta korisnika, veza sa postojećim sistemima i izveštaji." },
+      ] },
+      { title: "AI i automatizacija: od 350 EUR", paragraphs: [
+        "Ako se posao može opisati jednim pravilom, dovoljna je obična automatizacija i AI vam ne treba. AI ima smisla kad neko mora da pročita tekst, na primer mejl ili fakturu. Tada u cenu ulaze i provere na vašim primerima i korak u kom osoba odobrava rezultat.",
+      ], solutions: [
+        { title: "Jednostavna automatizacija, od 350 EUR", detail: "dva povezana alata, na primer forma koja upisuje u tabelu i šalje mejl." },
+        { title: "Čet asistent na sajtu, od 900 EUR", detail: "odgovara iz vaših čestih pitanja i cenovnika i prebacuje razgovor na osobu." },
+        { title: "Proces sa AI korakom, od 1.200 EUR", detail: "AI čita, razvrstava ili piše nacrt, a osoba odobrava." },
+        { title: "Asistent povezan sa vašim sistemima, od 2.000 EUR", detail: "zakazuje, proverava porudžbine ili upisuje u CRM. Telefonski asistent od 2.500 EUR." },
+        { title: "Povezani procesi, od 3.000 EUR", detail: "jedan proces kroz više sistema, sa praćenjem rada." },
+        { title: "Privatni AI i obrada dokumenata, po upitu", detail: "cena zavisi od dokumenata, opreme i toga gde podaci smeju da budu." },
+      ] },
+      { title: "Zašto se ponude toliko razlikuju?", paragraphs: [
+        "U Srbiji sajt možete naći i mnogo jeftinije. Jedan pregled osam javnih paketa četiri domaće agencije, iz marta 2026, daje raspon od 50 do preko 750 EUR, sa sredinom oko 280 EUR. Za mobilne aplikacije Biznis.rs je početkom 2023. naveo prosečan raspon od 4.000 do 30.000 EUR.",
+        "Jeftin paket je često gotova tema u koju se unesu vaši podaci. Ako vam treba samo da vas ljudi nađu i pozovu, to može biti dobar izbor. Naša cena počinje više jer dizajn i kod pravimo za vaš posao i proveravamo ih pre objave.",
+        "Za firme iz EU važi druga računica. IT frilenseri u Nemačkoj, Austriji i Švajcarskoj u 2026. u proseku traže 103 EUR po satu, prema istraživanju platforme freelancermap. Kad poredite ponude, tražite da u svakoj piše isti obim: broj stranica ili ekrana, jezici, povezivanja, provere i ko održava rešenje.",
+      ] },
+      { title: "Šta plaćate i posle objave?", paragraphs: [
+        "Cena izrade nije ceo budžet. Pre početka tražite spisak mesečnih i godišnjih troškova i proverite da se domen i nalozi vode na vaše ime.",
+      ], solutions: [
+        { title: "Domen i hosting", detail: "plaćaju se godišnje ili mesečno, i kad se na sajtu ništa ne menja." },
+        { title: "Provizije", detail: "banka ili pružalac naplate uzima deo svake kartične uplate." },
+        { title: "Korišćenje AI-ja", detail: "kod API-ja raste sa brojem poruka i dokumenata. Unapred odredite mesečni limit." },
+        { title: "Prodavnice aplikacija", detail: "Apple naplaćuje godišnju članarinu za programere, a Google jednokratnu registraciju." },
+        { title: "Održavanje", detail: "ispravke, bezbednosna ažuriranja i manje izmene. Dogovara se posebno." },
+      ] },
+      { title: "Kako čitamo procenu", budgetComparison: true, paragraphs: [
+        "Prvo zapisujemo šta ulazi u prvu verziju i kako ćemo proveriti da radi. Čišćenje podataka, licence i podršku navodimo odvojeno, da vidite šta može da sačeka. Primer ispod pokazuje šta se dešava kad se usred posla doda nova funkcija.",
+        "Ako još ne znate šta vam treba, prvi razgovor do sat vremena je besplatan. Posle njega dobijate obim i cenu u pisanoj ponudi.",
+      ] },
     ],
     sources: [
-      { label: "Clutch — veb dizajn", url: "https://clutch.co/web-designers/pricing" },
-      { label: "Clutch — softver po meri", url: "https://clutch.co/developers/pricing" },
-      { label: "Clutch — mobilne aplikacije", url: "https://clutch.co/directory/mobile-application-developers/pricing" },
-      { label: "Clutch — AI razvoj", url: "https://clutch.co/developers/artificial-intelligence/pricing" },
+      { label: "Pregled cena sajtova u Srbiji, mart 2026", url: "https://bezsajta.pages.dev/en/blog/koliko-kosta-izrada-sajta-srbija-2026" },
+      { label: "Biznis.rs — cena mobilne aplikacije u Srbiji, 2023", url: "https://biznis.rs/vesti/srbija/koliko-kosta-izrada-mobilne-aplikacije-u-srbiji/" },
+      { label: "freelancermap — satnice IT frilensera, 2026", url: "https://www.freelancermap.com/blog/freelance-market-study-germany/" },
+      { label: "Apple — članarina za programere", url: "https://developer.apple.com/support/compare-memberships/" },
+      { label: "Google Play — registracija programera", url: "https://support.google.com/googleplay/android-developer/answer/6112435" },
     ],
   },
   {
@@ -386,6 +543,64 @@ export const journal: Article[] = [
     sources: [
       { label: "Scout — dokumentacija i izvorni kod", url: "https://github.com/bok1c4/scout" },
       { label: "GitHub — o pull request-ovima", url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" },
+    ],
+  },
+  {
+    slug: "digitalna-privatnost",
+    category: "Privatnost i infrastruktura",
+    title: "Virtuelne mašine, privatna komunikacija i Monero čvor",
+    description: "Šta možemo da podesimo na vašoj opremi: odvojene Linux i Windows mašine, pristup kroz VPN i Tor, privatnu komunikaciju i Monero čvor.",
+    sections: [
+      { title: "Radni telefon i poverljivi razgovori", grapheneProfiles: true, messagingComparison: true, paragraphs: [
+        "Novinaru može biti važno da zaštiti razgovor sa izvorom. Političaru ili njegovom timu može biti važno da odvoji javne naloge i društvene mreže od interne komunikacije. Za radni telefon razmatramo GrapheneOS na podržanom uređaju, uz praktičnu proveru aplikacija, ažuriranja, rezervnih kopija i oporavka naloga ako se telefon izgubi.",
+        "SimpleX Chat za povezivanje sagovornika koristi pozivnicu i može da radi bez broja telefona ili javnog korisničkog imena. XMPP je federisan i omogućava izbor servera. Kada kompatibilni klijenti imaju uključen OMEMO, sadržaj razgovora je šifrovan od uređaja do uređaja. Čak i tada je važno ko vidi metapodatke, kako su podešena obaveštenja i šta se čuva u rezervnim kopijama.",
+      ] },
+      { title: "Šta sve može da radi u virtuelnoj mašini", paragraphs: [
+        "Virtuelna mašina je poseban računar unutar vašeg računara ili servera. Može da ima svoj sistem, svoju mrežu i svoja pravila pristupa. Mašine postavljamo na opremi ili serveru koji vi izaberete, a pristup i ključevi ostaju kod vas.",
+        "Na Linuxu to može da bude interni servis, baza ili Monero čvor. Windows mašina ima smisla kad program za knjigovodstvo ili stari alat radi samo na Windowsu, pa ga držimo odvojeno od ostatka mreže. Za osetljivo pregledanje može da postoji zasebna mašina čiji saobraćaj ide samo kroz Tor.",
+        "Ponovljive korake pišemo kao skripte u Bash-u, PowerShell-u ili Python-u: pravljenje mašine iz istog šablona, firewall pravila, ažuriranja i rezervne kopije. Snimak stanja (snapshot) pomaže pre rizične izmene, ali ne menja rezervnu kopiju na drugom uređaju. Zato probamo i vraćanje podataka.",
+      ] },
+      { title: "Virtuelne mašine bez javne IP adrese", architecture: "privacy", paragraphs: [
+        "Ako servis ne treba da bude dostupan sa interneta, mašini dajemo samo privatnu adresu. Administrativni pristup ide kroz VPN, a pravila firewall-a određuju koji uređaji i segmenti smeju da dođu do kog servisa. Proveravamo i pokušaje pristupa iz segmenta koji nema dozvolu, kao i ponašanje veze kad VPN tunel padne.",
+        "Whonix odvaja aplikacije u Workstation-u od Gateway-a koji njihov saobraćaj prosleđuje kroz Tor. Kod toka koji ide prvo kroz VPN, pa kroz Tor, internet provajder vidi vezu sa VPN serverom. Za sajt na javnom vebu poslednja tačka tog toka je Tor izlazni čvor. Svaki deo puta ima drugačiji uvid u vezu. Dodatni hopovi menjaju kome poveravate koji deo saobraćaja, a dobit od kombinovanja VPN-a i Tor-a zavisi od podešavanja i toga od koga štitite podatke.",
+      ] },
+      { title: "Primer · Monero čvor, pregled i potpisivanje", moneroWorkflow: true, paragraphs: [
+        "Ako želite da primate Monero bez oslanjanja na tuđ čvor, možemo da vam postavimo pun čvor sa sopstvenom kopijom lanca. Takav raspored smo već postavljali na Unix gateway-u. Čvor sinhronizuje i proverava lanac, view-only novčanik koristi privatni view key za pregled uplata, a odvojena mašina bez mrežne veze čuva privatni spend key i služi za potpisivanje transakcija.",
+        "Zanimljiv detalj je da view-only novčanik sam prepoznaje primljene uplate. Za precizan prikaz potrošenih izlaza trebaju mu dodatni podaci iz novčanika koji ima ključ za potpisivanje. U edukativnoj prodavnici ovakav raspored omogućava da sistem proveri da li je narudžbina plaćena, dok mogućnost trošenja ostaje na odvojenom uređaju.",
+      ] },
+      { title: "Šta proba potpisivanja nauči", paragraphs: [
+        "Ceo krug prvo prolazimo sa malim iznosom. Tada se vidi da li se fajlovi prenose pravim redom i da li osoba koja će to raditi zna šta proverava na ekranu.",
+      ], solutions: [
+        { title: "Prvo stanje, pa transakcija", detail: "View-only novčanik najpre dobije podatke o potrošenim izlazima. Transakciju pripremljenu pre toga brišemo i pravimo ponovo." },
+        { title: "Adresa i iznos se čitaju pre potpisa", detail: "Mašina bez mreže prikazuje oba podatka. To je poslednje mesto na kom pogrešna adresa može da se uhvati." },
+        { title: "Potpuno gašenje", detail: "Mašinu sa ključem gasimo do kraja. Snimak njene memorije mogao bi da sadrži otključan ključ." },
+        { title: "Manje prostora na disku", detail: "Orezan (pruned) čvor štedi oko dve trećine prostora. Orezivanje postojeće baze ne smanjuje sam fajl, pa se za to pravi nova kopija." },
+      ] },
+      { title: "Kako biramo šta treba razdvojiti", paragraphs: [
+        "Isti princip koristimo u razvoju softvera. Odvajamo deo koji prikazuje podatke od dela koji sme da izvrši osetljivu radnju. Kad je cilj manja zavisnost od jednog provajdera, upoređujemo sopstveno hostovanje i federisane opcije prema tome ko održava servis, ko ima pristup i kako se podaci prenose ili vraćaju ako jedan sistem otkaže.",
+      ] },
+    ],
+    sources: [
+      { label: "GrapheneOS — podržani uređaji i bezbednost", url: "https://grapheneos.org/faq" },
+      { label: "SimpleX — korisnički vodič", url: "https://simplex.chat/docs/guide/readme.html" },
+      { label: "XMPP Standards Foundation — OMEMO", url: "https://xmpp.org/extensions/xep-0384.html" },
+      { label: "Whonix — Gateway i Workstation", url: "https://www.whonix.org/wiki/About" },
+      { label: "Tor Project — kombinovanje Tor-a i VPN-a", url: "https://support.torproject.org/tor-browser/general/vpn-with-tor/" },
+      { label: "Monero — potpisivanje van mreže i view-only novčanik", url: "https://docs.getmonero.org/cold-storage/offline-transaction-signing/" },
+      { label: "Monero — udaljeni čvorovi", url: "https://docs.getmonero.org/interacting/remote-nodes/" },
+      { label: "Tor Project — vidljivost saobraćaja uz Tor i HTTPS", url: "https://support.torproject.org/about-tor/security/https-encryption-and-tor/" },
+      { label: "Mullvad — primer ponašanja tokom prekida veze", url: "https://mullvad.net/en/help/using-mullvad-vpn-app" },
+      { label: "Monero — uloga punog čvora", url: "https://docs.getmonero.org/interacting/monerod-reference/" },
+      { label: "Monero — šta vidi view-only novčanik", url: "https://web.getmonero.org/resources/user-guides/view_only.html" },
+      { label: "SimpleX — privatno rutiranje poruka", url: "https://simplex.chat/faq/#does-simplex-protect-my-ip-address" },
+      { label: "SimpleX — preseljenje podataka na novi uređaj", url: "https://simplex.chat/docs/guide/managing-data.html#migrate-to-another-device" },
+      { label: "XMPP Standards Foundation — arhiva poruka (MAM)", url: "https://xmpp.org/extensions/xep-0313.html" },
+      { label: "GrapheneOS — odvojeni korisnički profili", url: "https://grapheneos.org/features#improved-user-profiles" },
+      { label: "GrapheneOS — pristup fajlovima i kontaktima", url: "https://grapheneos.org/usage#storage-access" },
+      { label: "Whonix — rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
+      { label: "cloud-init — podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
+      { label: "Microsoft — PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
+      { label: "Monero — orezivanje (pruning) čvora", url: "https://www.getmonero.org/resources/moneropedia/pruning.html" },
     ],
   },
   {
@@ -498,11 +713,11 @@ export const journal: Article[] = [
       { title: "Šta je gotovo, a šta nije", paragraphs: [
         "Stanje na dan 22. decembra 2026. Aktuelna faza piše na stranici svakog projekta.",
       ], solutions: [
-        { title: "Radi", detail: "Ovaj sajt, veći deo prve faze platforme i evaluacije kojima je proveravan ask-boris." },
+        { title: "Radi", detail: "Ovaj sajt, veći deo prve faze platforme i evaluacije kojima je proveravan raniji asistent." },
         { title: "U izradi", detail: "Odoo Copilot i Doc Intake." },
         { title: "U planu", detail: "Incident Agent. Za sada postoji samo nacrt ideje." },
-        { title: "Povučeno", href: "/projects/ask-boris", detail: "ask-boris, raniji asistent na ovom sajtu. Njegovi rezultati testiranja ostaju javni, na engleskom." },
-      ], relatedArticle: { slug: "ask-boris-eksperiment", label: "Zašto smo povukli ask-boris" } },
+        { title: "Povučeno", href: "/projects/ask-boris", detail: "Raniji asistent na ovom sajtu. Njegovi rezultati testiranja ostaju javni, na engleskom." },
+      ], relatedArticle: { slug: "besplatan-ai-pretplata-ili-api", label: "Koliko daleko može besplatan AI?" } },
       { title: "Šta od ovoga možete da primenite kod sebe", paragraphs: [
         "Ne treba vam sedam projekata. Za prvi korak dovoljan je jedan posao koji se ponavlja, na primer unos računa, i tri pravila: AI predlaže, čovek odobrava, a svaka izmena ostavlja trag.",
         "Zatim skupite dvadesetak stvarnih primera i proverite rezultat pre nego što alat dobije pristup pravim podacima. Taj mali skup kasnije služi za proveru svake nove verzije.",
@@ -516,66 +731,74 @@ export const journal: Article[] = [
     ],
   },
   {
-    slug: "ask-boris-eksperiment",
+    slug: "besplatan-ai-pretplata-ili-api",
     category: "AI i automatizacija",
-    title: "Koliko daleko može besplatan AI? Šta smo naučili od ask-borisa",
-    description: "Zašto smo povukli asistenta na besplatnim modelima i zašto nam više odgovara pretraga nad sopstvenom bazom.",
+    title: "Koliko daleko može besplatan AI?",
+    description: "Šta možete bez plaćanja, kada se isplati pretplata, zašto aplikaciji treba API i kako se AI ugrađuje u nju.",
     sections: [
-      { title: "Šta smo hteli da proverimo", paragraphs: [
-        "ask-boris je bio eksperiment sa jednim pitanjem: šta mogu da urade besplatni AI modeli, bez ijednog plaćenog poziva? Napravili smo asistenta koji odgovara na pitanja o mom radu iz javnih dokumenata i uz odgovor navodi izvore. To je RAG: sistem prvo pronađe odlomke, a model iz njih napiše odgovor.",
-        "Koristili smo otvorene modele kroz besplatne kvote na Cloudflare-u, a OpenRouter kao rezervu. Asistent je stigao do javne verzije na ovom sajtu, pa smo mogli da vidimo i kako se ponaša u stvarnom radu.",
-      ] },
-      { title: "Šta je bilo dobro", paragraphs: [
-        "Mali besplatni modeli umeju da sastave koristan odgovor kad dobiju prave odlomke. Od 55 test pitanja prva provera je prošla 29, a poslednja 49. Najviše su pomogli bolja pretraga i jasnija pravila.",
-        "Taj skok treba čitati oprezno. Asistenta smo popravljali na istim pitanjima, a neka pravila ocenjivanja smo usput ublažili. Nismo automatski merili ni da li citirani odlomak zaista potvrđuje rečenicu. Sve te izmene su javno zapisane uz rezultate.",
-      ] },
-      { title: "Zašto nije odgovarao našem sistemu", paragraphs: [
-        "Problem nije bio jedan loš odgovor. Previše toga je zavisilo od servisa na koji ne možemo da utičemo.",
+      { title: "Tri načina da koristite AI", paragraphs: [
+        "Isti model možete da koristite na tri načina. Razlikuju se po tome ko ga koristi, ko plaća i šta se dešava kad potrošite limit.",
       ], solutions: [
-        { title: "Kapacitet nije zagarantovan", detail: "Od 52 provere, 4 su stale jer provajder nije imao slobodnog kapaciteta. Posetilac bi u tom trenutku ostao bez odgovora." },
-        { title: "Dnevna kvota se potroši", detail: "Još 3 provere su stale kad je potrošena besplatna kvota za taj dan. Zato je i posetilac imao ograničenje od 10 pitanja dnevno." },
-        { title: "Pitanje odlazi drugoj firmi", detail: "Model radi kod provajdera, pa tamo stiže i tekst pitanja. Za javni portfolio to je prihvatljivo, a za klijenta koji opisuje svoj posao nije dobra polazna tačka." },
-        { title: "Prvi odgovor se čeka", detail: "Servis se gasio kad ga niko ne koristi. U jednom merenju prvo pitanje posle pauze čekalo je oko 17 sekundi." },
-        { title: "Model može da pogreši i uz izvor", detail: "Citat pokazuje odakle je odlomak, ali ne dokazuje da ga je model tačno prepričao." },
+        { title: "Besplatan nalog", detail: "otvorite ChatGPT, Claude ili Gemini i pišete. Kad potrošite limit, čekate." },
+        { title: "Pretplata", detail: "isti razgovor uz veće limite i više mogućnosti, za osobu koja ga koristi svakog dana." },
+        { title: "API", detail: "vaš program šalje zahtev modelu i dobija odgovor. Plaća se prema količini teksta. Tako AI ulazi u aplikaciju." },
       ] },
-      { title: "Šta pravimo umesto toga", flow: ["Odobreni dokumenti", "Baza na našem serveru", "Pretraga", "Odlomak i link do tačnog reda"], paragraphs: [
-        "Asistent studija pretražuje sopstvenu SQLite bazu. U nju ulaze samo dokumenti koje smo odobrili, a kopija se osvežava na šest sati. Ako GitHub ne odgovara, ostaje poslednja dobra verzija.",
-        "Za pitanja o projektima trenutno koristi samo prvi deo RAG-a, pretragu. Umesto da model prepriča tekst, posetilac dobija originalan odlomak i link do tačnog reda u tačnoj verziji dokumenta. Kad ne nađe odgovor, to i kaže. Sajt studija još nije javno objavljen.",
-      ] },
-      { title: "Poređenje na istom poslu", paragraphs: [
-        "Posao je isti: posetilac pita kako radi neki projekat i želi da proveri odgovor.",
+      { title: "Šta možete besplatno?", paragraphs: [
+        "Za učenje i povremene zadatke besplatan nalog je često dovoljan: nacrt mejla, objašnjenje ugovora koji ste našli na internetu, prevod, ideje ili pomoć oko formule u tabeli.",
+        "Besplatno može i kroz kod, dok pravite prvu probu. Cloudflare daje dnevnu količinu obrade za otvorene modele, a OpenRouter 50 zahteva dnevno ka besplatnim modelima, odnosno 1.000 kad jednom kupite kredit od bar 10 dolara. Limiti se menjaju, pa ih proverite pre nego što se oslonite na njih.",
       ], solutions: [
-        { title: "Odgovor", detail: "ask-boris piše nov tekst uz citate. Asistent studija prikazuje postojeći odlomak." },
-        { title: "Pitanje posetioca", detail: "Kod ask-borisa ide provajderu modela. Kod asistenta studija pretražuje se na našem serveru, bez upisa u bazu ili log aplikacije." },
-        { title: "Zavisnost", detail: "ask-borisu za svaki odgovor treba slobodan model. Asistent studija odgovara iz lokalne kopije i kad je GitHub nedostupan." },
-        { title: "Prednost ask-borisa", detail: "Bolje spaja više dokumenata i razume pitanje postavljeno drugim rečima. Pretraga po rečima to često promaši." },
-        { title: "Šta još ne znamo", detail: "Asistenta studija nismo proverili na istih 55 pitanja, pa ne tvrdimo da je tačniji. Biramo ga zbog predvidljivosti i kontrole nad podacima." },
+        { title: "Limit se potroši usred posla", detail: "tada čekate, a u aplikaciji čeka vaš korisnik." },
+        { title: "Podaci", detail: "tekst iz ličnog naloga može da se koristi za obuku modela. U ChatGPT-u to može da se isključi u podešavanjima. Poverljive dokumente ne unosite dok ne proverite uslove." },
+        { title: "Niko vam ne garantuje rad", detail: "besplatan model može da bude zauzet, izmenjen ili ukinut." },
       ] },
-      { title: "Gde stoje privatni podaci", paragraphs: [
-        "Sadašnja baza sadrži samo javne, odobrene dokumente. Privatne beleške i dokumenti klijenata nisu u njoj, pa asistent ne može da ih prikaže ni greškom.",
-        "Isti princip vredi i za interne dokumente firme, ali u odvojenoj bazi, sa prijavom i dozvolama po ulozi. Ako tu zatreba i model koji piše odgovor, može da radi na opremi firme. Tada podaci ne moraju da izađu iz njene mreže.",
+      { title: "Kada se isplati pretplata?", paragraphs: [
+        "Kad AI koristite skoro svakog dana i limit vas prekida. ChatGPT Plus i Claude Pro koštaju oko 20 dolara mesečno po osobi. Ako vam uštede sat ili dva rada mesečno, već su se isplatili.",
+        "Pre kupovine nedelju dana zapisujte šta ste radili uz besplatan nalog i gde ste stali. Za tim uzmite poslovni plan, jer tada firma upravlja nalozima i pravilima o podacima.",
+      ] },
+      { title: "Zašto aplikaciji treba API?", paragraphs: [
+        "Pretplata je za osobu koja piše u prozor. Aplikacija radi i kad vi spavate, za više ljudi odjednom, pa joj treba API sa posebnim nalogom i naplatom. Pretplata na ChatGPT ili Claude po pravilu ne pokriva taj trošak. Neki planovi daju kredite za API, ali se i oni vode odvojeno.",
+        "Google za korisnike iz Evropskog ekonomskog prostora, Švajcarske i Velike Britanije izričito traži plaćenu verziju Gemini API-ja. Zato uslove proverite pre nego što besplatnu kvotu stavite pred kupce iz EU.",
+      ], solutions: [
+        { title: "Trošak", detail: "raste sa dužinom pitanja, priloženih dokumenata i odgovora. Izmerite ga na dvadesetak stvarnih primera, pa pomnožite sa očekivanim brojem mesečno." },
+        { title: "Limit", detail: "postavite mesečni limit i ograničenje po korisniku pre objave." },
+        { title: "Izbor modela", detail: "manji i jeftiniji model je često dovoljan za razvrstavanje i izvlačenje podataka. Veći uzmite kad ga provera na vašim primerima opravda." },
+      ] },
+      { title: "Kako se pravi AI u aplikaciji?", flow: ["Stiže prijava", "Server šalje potreban deo teksta", "Model vraća polja", "Kod proverava", "Osoba potvrđuje"], paragraphs: [
+        "Uzmimo servis koji mejlom dobija prijave kvarova. Aplikacija treba da prepozna uređaj i kvar i da pripremi radni nalog.",
+        "Zahtev uvek ide preko servera, jer bi ključ za API u pregledaču mogao da uzme bilo ko. Server šalje samo ono što je modelu potrebno i traži odgovor u dogovorenom obliku, na primer: uređaj, kvar, telefon. Zatim običan kod proverava da li su polja popunjena, a zaposleni potvrđuje nalog.",
+        "Pre objave napravimo skup stvarnih primera sa poznatim odgovorima i puštamo ga posle svake izmene. Aplikacija mora da radi i kad model ne odgovori: prijava tada ostaje u redu za ručni unos.",
+      ] },
+      { title: "Šta smo naučili iz sopstvene probe", paragraphs: [
+        "Napravili smo asistenta za pitanja o mojim projektima, bez ijednog plaćenog poziva. Otvoreni modeli su radili na Cloudflare-u, preko njegovog AI Gateway-a, a OpenRouter je bio rezerva. Asistent je bio javan na ovom sajtu, a onda smo ga povukli.",
+        "Od 55 test pitanja prva provera je prošla 29, a poslednja 49. Taj skok čitajte oprezno: popravljali smo ga na istim pitanjima i usput ublažili neka pravila ocenjivanja.",
+        "Od ukupno 52 provere, 4 su stale jer provajder nije imao kapaciteta, a 3 jer je potrošena dnevna kvota. Posetilac bi tada ostao bez odgovora. Zato asistent studija za pitanja o projektima sada pretražuje sopstvenu bazu odobrenih dokumenata i prikazuje originalan odlomak sa linkom, bez modela. Nismo ga proverili na istih 55 pitanja, pa ne tvrdimo da je tačniji. Sajt studija još nije javno objavljen.",
+      ] },
+      { title: "Šta da izaberete?", paragraphs: [
+        "Krenite od najjeftinije opcije koja rešava posao, a na sledeću pređite kad znate šta vam nedostaje.",
+      ], solutions: [
+        { title: "Besplatan nalog", detail: "učite, probate i radite sa podacima koji nisu poverljivi." },
+        { title: "Pretplata", detail: "vi ili vaš tim koristite AI svakog dana kroz razgovor." },
+        { title: "API", detail: "AI treba da radi u vašoj aplikaciji, za kupce ili zaposlene." },
+        { title: "Pretraga bez modela", detail: "ljudima treba tačan dokument, a ne prepričan odgovor." },
+        { title: "Lokalni model", detail: "podaci moraju da ostanu kod vas. Računajte na opremu i održavanje." },
       ], relatedArticle: { slug: "privatni-ai", label: "Povezano · Privatni AI na računaru ili u firmi" } },
-      { title: "Kada bismo šta izabrali", paragraphs: [
-        "Eksperiment nam je uštedeo pogrešnu odluku i ostavio skup pitanja i alat za provere koje možemo ponovo da koristimo.",
-      ], solutions: [
-        { title: "Besplatni modeli", detail: "Za učenje, prototip i javne podatke, kad prekid nikome ne zaustavlja posao." },
-        { title: "Pretraga nad sopstvenom bazom", detail: "Kad je važnije da vidite tačan izvor nego lepo napisan odgovor." },
-        { title: "Plaćeni API", detail: "Kad treba kvalitetno pisanje ili zaključivanje, a podaci smeju kod provajdera pod dogovorenim uslovima." },
-        { title: "Lokalni model", detail: "Kad treba da piše odgovore, a podaci moraju da ostanu kod vas. Traži opremu, održavanje i proveru na vašim primerima." },
-      ], relatedArticle: { slug: "ai-u-svakodnevnom-radu", label: "Povezano · Kada biramo API, lokalni AI ili rešenje po meri" } },
     ],
     sources: [
-      { label: "ask-boris — svi rezultati testiranja (engleski)", url: "https://bok1c4.com/projects/ask-boris/evals" },
-      { label: "ask-boris — šta je menjano posle čitanja rezultata (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/ask-boris/evals/DISCLOSURES.md" },
       { label: "Cloudflare Workers AI — besplatna dnevna kvota i cene", url: "https://developers.cloudflare.com/workers-ai/platform/pricing/" },
-      { label: "OpenRouter — ograničenja besplatnih modela", url: "https://openrouter.ai/docs/api_reference/limits" },
-      { label: "SQLite FTS5 — pretraga teksta u lokalnoj bazi", url: "https://www.sqlite.org/fts5.html" },
+      { label: "OpenRouter — limiti besplatnih modela", url: "https://openrouter.ai/docs/faq" },
+      { label: "OpenAI — kako se koriste podaci", url: "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" },
+      { label: "OpenAI — ChatGPT Plus", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" },
+      { label: "OpenAI — odvojena naplata za ChatGPT i API", url: "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform" },
+      { label: "Anthropic — Claude Pro", url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" },
+      { label: "Google — uslovi za Gemini API", url: "https://ai.google.dev/gemini-api/terms" },
+      { label: "Naša proba — svi rezultati testiranja (engleski)", url: "https://bok1c4.com/projects/ask-boris/evals" },
+      { label: "Naša proba — šta je menjano posle čitanja rezultata (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/ask-boris/evals/DISCLOSURES.md" },
     ],
   },
 ];
 
-/** Why ask-boris was retired. */
-export const retiredArticle = "ask-boris-eksperiment";
+/** The guide to free AI, which also says why the former assistant was retired. */
+export const retiredArticle = "besplatan-ai-pretplata-ili-api";
 
 /** The article that explains how the workspace's projects fit together; `/system` leads to it. */
 export const systemArticle = "kako-projekti-rade-zajedno";

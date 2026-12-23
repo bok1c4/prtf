@@ -25,10 +25,12 @@ export const articleTechnologies: Partial<Record<string, Technology[]>> = {
   "vpn-provera-prekida": ["linux", "torproject"],
   "prenos-podataka-bez-rupa": ["postgresql", "python", "odoo"],
   "monolit-ili-mikroservisi": ["postgresql"],
+  "od-koda-do-produkcije": ["docker", "linux", "postgresql"],
+  "nadzor-i-oporavak-servisa": ["linux", "docker", "postgresql"],
+  "kako-prepoznati-napad": ["owasp", "linux"],
   "provera-pre-produkcije": ["owasp", "postgresql"],
   "od-brenda-do-objave": ["figma", "davinciresolve"],
   "n8n-ai-workflow": ["n8n", "go", "python"],
-  "ask-boris-eksperiment": ["python", "postgresql", "sqlite"],
   "github-pr-analiza": ["python", "sqlite", "docker"],
 };
 

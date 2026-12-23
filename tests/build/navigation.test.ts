@@ -46,7 +46,7 @@ describe("sitemap", () => {
     for (const address of ["/", "/resume", "/projects", "/projects/incident-agent", "/system/docs/readme", "/projects/platform/evals", "/projects/ask-boris", "/projects/ask-boris/evals", "/blog", "/sr", "/sr/blog", "/sr/projects", "/system/docs/architecture", "/blog/kako-projekti-rade-zajedno"]) {
       expect(addresses).toContain(address);
     }
-    for (const address of ["/ask", "/system", "/sr/system", "/projects/portfolio-workspace", "/blog/knowledge.json"]) expect(addresses).not.toContain(address);
+    for (const address of ["/ask", "/system", "/sr/system", "/projects/portfolio-workspace", "/blog/knowledge.json", "/blog/ask-boris-eksperiment"]) expect(addresses).not.toContain(address);
   });
 
   it("r018_every_sitemap_address_answers", async () => {

@@ -3,6 +3,7 @@ import { join } from "node:path";
 // R-003 to R-011, R-015 and R-019, checked on the site built from the
 // fixture workspace: `WORKSPACE_DIR=tests/fixtures/workspace REPOS_DIR=tests/fixtures/repos npm run build`.
 import { describe, expect, it } from "vitest";
+import { journal } from "@/data/journal";
 import { page } from "../support/built-page";
 
 const PROJECTS = ["platform", "evals", "site", "ask-boris", "odoo-copilot", "doc-intake", "incident-agent"];
@@ -124,11 +125,14 @@ describe("documents as pages", () => {
 
   it("r070_the_retired_project_says_why_it_was_retired", async () => {
     for (const prefix of ["", "/sr"]) {
-      const article = `${prefix}/blog/ask-boris-eksperiment`;
+      const article = `${prefix}/blog/besplatan-ai-pretplata-ili-api`;
+      expect((await page(`${prefix}/blog/ask-boris-eksperiment`)).html).toContain(`content="0;url=${article}"`);
+      expect((await page(`${prefix}/blog`)).text).not.toMatch(/ask[- ]boris/i);
       expect((await page(`${prefix}/projects`)).html).toContain(`href="${article}"`);
       const { status, html } = await page(article);
       expect(status).toBe(200);
       expect(html).toContain('href="https://bok1c4.com/projects/ask-boris/evals"');
+      for (const { slug } of journal) expect((await page(`${prefix}/blog/${slug}`)).text, slug).not.toMatch(/ask[- ]?boris/i);
     }
   });
 

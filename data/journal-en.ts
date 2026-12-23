@@ -101,6 +101,159 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
     ],
     sourceLabels: ["Stripe — payment links", "NBS — IPS at online stores", "NBS — paying bills with an IPS QR code", "Stripe Checkout — order fulfillment", "Stripe — availability by country"],
   },
+  "od-koda-do-produkcije": {
+    category: "Privacy and infrastructure",
+    title: "How does a service reach production safely?",
+    description: "The path from a code change to the user: frontend, backend and database, monolith and microservices, checks, gradual release and rollback.",
+    sections: [
+      { title: "What exactly do we deploy?", paragraphs: [
+        "Take a portal for a computer repair shop: the customer follows the repair and the technician manages work orders. To the user it is one app, but we deploy several parts that behave differently.",
+      ], solutions: [
+        { title: "Frontend", detail: "the screens a user sees. These are often finished files on a network of servers near the user, so going back to the old version is quick." },
+        { title: "Backend", detail: "rules, sign-in and the API. It runs as a process or container and has to get its keys from the environment, never from code." },
+        { title: "Database", detail: "customer data. We can return code to an old version, but not a deleted column without a backup." },
+        { title: "Background jobs", detail: "emails, reports and imports. If a release interrupts a job, it has to continue without sending anything twice." },
+      ] },
+      { title: "One path for every change", flow: ["Change and code review", "Tests and security checks", "One package", "Trial in a production-like environment", "Gradual release", "Check after release"], paragraphs: [
+        "Nobody copies files to a server by hand. Every change takes the same path, so we know who changed what, what was checked and which version is running.",
+        "We build the package once, and that same package goes to the trial environment and to production. If we built it again for production, we would release something we had not tested.",
+      ] },
+      { title: "Monoliths and microservices are deployed differently", paragraphs: [
+        "A monolith is one application and one release. Microservices are several small applications released separately. For most smaller companies we start with a monolith, because one thing is easier to release and monitor.",
+      ], solutions: [
+        { title: "Releasing a monolith", detail: "one package and one order of steps. A fault in reports can bring down work orders too, so we run at least two copies and replace them one at a time." },
+        { title: "Releasing microservices", detail: "each service has its own package and pace. The old and new versions therefore have to understand each other for a while, and contract tests between services check that." },
+        { title: "What microservices also need", detail: "tracing a request through every service, a time limit for each call and clear behaviour when another service does not answer." },
+        { title: "When we split", detail: "when one part has a much higher load, its own team or stricter security needs." },
+      ], relatedArticle: { slug: "monolit-ili-mikroservisi", label: "Simulation · What happens when part of the system fails" } },
+      { title: "How do we change a database while people work?", paragraphs: [
+        "We split a database change into small steps. First we add the new column, then release code that writes to both the old and the new one, copy the existing data and check it. We delete the old column only when nothing reads it any more.",
+        "That way we can return to the previous version of the app at any moment. Before a larger change we make a backup and try restoring it.",
+      ] },
+      { title: "How do we release without a big risk?", paragraphs: [
+        "A small share of traffic gets the new version first. We compare errors and speed with the old version and then raise the share. If the numbers get worse, traffic goes back to the old version.",
+        "For a small site this can be simpler: two versions side by side, and a switch once the new one passes its check.",
+      ], solutions: [
+        { title: "The limit is agreed in advance", detail: "for example: we go back if the share of errors doubles in the first ten minutes." },
+        { title: "The rollback is rehearsed", detail: "we try the command before the release, not for the first time during an outage." },
+        { title: "A new feature can be turned off", detail: "a switch in the settings disables it without another release." },
+      ] },
+      { title: "When is it ready for production?", paragraphs: [
+        "No system is one hundred percent safe. So before a release we ask for evidence on each point, not a feeling that it will be fine.",
+      ], solutions: [
+        { title: "It does the job", detail: "the people who will use it have completed their real tasks." },
+        { title: "It handles the load", detail: "we tried more users than we expect and left it running for several days." },
+        { title: "It is closed", detail: "permissions, keys and known vulnerabilities in libraries have been checked." },
+        { title: "It can go back", detail: "we tried the previous version and restored the database from a backup." },
+        { title: "Someone knows when it stops", detail: "the alert reaches a person who knows what to do." },
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before going live" } },
+      { title: "Example · How this site is released", paragraphs: [
+        "This portfolio takes the same path. A change first passes the tests, then the site is built from real data and checked in a browser. Only then does a separate step upload the finished files.",
+        "Only that step has the key for releases, and it does not run the site's code. If a library were malicious, it would not find the production key in the steps where it runs.",
+      ] },
+    ],
+    sourceLabels: ["Google SRE — canary releases", "Martin Fowler — parallel change", "Kubernetes — rolling updates", "GitHub — secure use of Actions"],
+  },
+  "nadzor-i-oporavak-servisa": {
+    category: "Privacy and infrastructure",
+    title: "How do we know a service still works after five days?",
+    description: "Monitoring, logs, health checks and automatic recovery, with the faults that appear only once a system has run for days.",
+    sections: [
+      { title: "What breaks only after a few days?", paragraphs: [
+        "An app that works on release day can stop later without a single code change. Usually something is slowly running out or expiring.",
+      ], solutions: [
+        { title: "The disk fills up", detail: "logs and temporary files grow. We limit their size and age and send an alert before space runs out." },
+        { title: "Memory grows", detail: "a process does not release it. This shows in a trial of several days, not in a five-minute test." },
+        { title: "Database connections run out", detail: "requests open them and don't give them back. We track how many are in use and how long requests wait." },
+        { title: "A certificate or access expires", detail: "renewal is automatic, and an alert arrives weeks earlier." },
+        { title: "The job queue grows", detail: "new jobs arrive faster than they are processed. We track the age of the oldest job." },
+      ] },
+      { title: "What do we measure?", paragraphs: [
+        "We start with four things a user feels: how long they wait, how many requests there are, how many fail and how close the system is to its limit.",
+        "To that we add a number that matters to the business. If a shop usually gets an order every ten minutes and none for two hours, something is wrong even when every server looks healthy.",
+      ], solutions: [
+        { title: "Metrics", detail: "numbers over time. They say that something is wrong and since when." },
+        { title: "Logs", detail: "records of events. They say what happened in one request." },
+        { title: "Traces", detail: "a request's path through the frontend, backend, database and outside services. They say where it waited." },
+      ] },
+      { title: "What makes a log useful?", paragraphs: [
+        "Every request gets a number that appears in all parts of the system. When a customer reports an error, that number finds the whole path, so we don't have to guess by the time.",
+        "We don't log passwords, keys, card details or whole messages. Logs are kept away from the server, with a set retention period, so they stay available if the server fails or someone takes it over.",
+      ] },
+      { title: "How does a system recover on its own?", flow: ["A check fails", "The copy gets no traffic", "Restart", "The check passes", "Traffic returns"], paragraphs: [
+        "Automatic recovery handles known, short faults. The service checks itself, and its environment reacts to the answer.",
+      ], solutions: [
+        { title: "Is it alive?", detail: "if a process hangs and fails several checks, it is restarted." },
+        { title: "Is it ready?", detail: "if it has lost the database, it gets no new requests until the connection returns, but it is not shut down." },
+        { title: "Retry", detail: "with longer and longer pauses and a limited number, so we don't finish off a service that is recovering." },
+        { title: "Circuit breaker", detail: "when an outside service keeps failing, we stop calling it for a while and show the user what still works." },
+        { title: "Resuming a job", detail: "a queued job is repeated with the same key, so an email or payment is not processed twice." },
+      ] },
+      { title: "Where does automation have to stop?", paragraphs: [
+        "A restart can also hide a fault. If a service comes back ten times in an hour, users still feel it and the cause remains. So we count restarts and call a person after an agreed limit.",
+        "We don't restore a database from a backup automatically, because that could erase correct new data. A person makes that decision, using instructions written before the fault.",
+      ] },
+      { title: "When does the phone ring?", paragraphs: [
+        "We send an alert when a user has a problem or soon will, and when someone can do something about it. The rest waits for the morning review. If the phone rings for every small thing, people stop looking at it.",
+        "At least one check comes from outside, from another network. When a whole server is down, it cannot report that itself.",
+      ] },
+      { title: "The checks we repeat", paragraphs: [
+        "Once a month we restore the database from a backup to a separate place and measure how long it takes. From time to time we deliberately stop one copy of a service and see whether a user would notice.",
+        "After every serious fault we write down what happened and add a test or an alert that would catch it earlier next time.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · Simulation of a slow database and recovery" } },
+    ],
+    sourceLabels: ["Google SRE — the four golden signals", "Kubernetes — health probes", "OpenTelemetry — metrics, logs and traces", "OWASP — what to log", "PostgreSQL — backup and restore"],
+  },
+  "kako-prepoznati-napad": {
+    category: "Privacy and infrastructure",
+    title: "How do we detect and stop an attack?",
+    description: "DDoS, password guessing, API abuse and a stolen key: how they show, what reacts automatically and where detection models help.",
+    sections: [
+      { title: "First we reduce what can be attacked", paragraphs: [
+        "What is not public is easiest to defend. Only the site and the API are on the internet; the database, administration and monitoring stay in a private network.",
+        "Each service gets only the permissions it needs. If someone takes over the email service, that must not give them the customer database.",
+      ] },
+      { title: "DDoS: when traffic floods a service", paragraphs: [
+        "In a DDoS attack many computers send requests at once so that real users cannot get in. A large attack fills the connection before it reaches your app, so code alone cannot stop it.",
+      ], solutions: [
+        { title: "Protection in front of the server", detail: "traffic first passes through a network that filters attacks. Cloudflare includes this on all plans, the free one too." },
+        { title: "A hidden server address", detail: "the server accepts traffic only from that network. Otherwise an attacker can go around it." },
+        { title: "Rate limits", detail: "per user, key and address. Search and reports have stricter limits, because one request costs much more." },
+        { title: "Cache and a lighter mode", detail: "public pages come from a cache, and we turn off expensive features for a while so that ordering stays available." },
+        { title: "A cost limit", detail: "automatic scaling has a maximum, so an attack does not become a bill." },
+      ] },
+      { title: "Attacks that look like ordinary traffic", paragraphs: [
+        "These don't bring the site down, so without good logs they are easy to miss.",
+      ], solutions: [
+        { title: "Password guessing", detail: "many failed sign-ins from different addresses on several accounts. Two-step sign-in, slowing down and checking leaked passwords help." },
+        { title: "Someone else's data", detail: "one account opens orders 1001, 1002, 1003 in turn. The server has to check on every request who owns the data." },
+        { title: "Injected commands", detail: "strange text in fields and a sudden rise in database errors. Queries with parameters are the main defence, and a filter in front is an addition." },
+        { title: "A stolen key", detail: "a known key works from a new place or at an unusual time. So keys have few permissions and an expiry date, and can be revoked at once." },
+        { title: "A malicious library", detail: "code we did not write sends data out. We lock versions, check them and limit where a service may connect." },
+      ] },
+      { title: "Rules or a detection model?", flow: ["Logs and metrics", "Rules for known attacks", "A model for deviations", "Risk score", "Block or human review"], paragraphs: [
+        "We start with rules, because they are easy to explain and check. For example: 20 failed sign-ins on one account in five minutes slow down sign-in and send an alert.",
+        "A model makes sense once we know what an ordinary day looks like and have enough data. It can then notice a deviation we did not predict, such as an account that normally downloads ten documents a day and today two thousand. Unusual does not always mean an attack: it may be the end of the month in accounting.",
+        "So a model first runs in the shadow. We record what it would report, compare that with real events, and measure how many attacks it misses and how often it raises a false alarm. A trap is often simpler: a fake key that nobody uses, so every attempt is suspicious.",
+      ] },
+      { title: "What may the system do on its own?", paragraphs: [
+        "We automate what is easy to undo and costs little if we are wrong. A person who can see the reason for the alert makes the harder decisions.",
+      ], solutions: [
+        { title: "Automatic", detail: "slowing down, an extra check at sign-in, a temporary block of an address and signing out a suspicious session." },
+        { title: "With approval", detail: "closing a customer's account, blocking a whole country or shutting down a service." },
+        { title: "Always recorded", detail: "what triggered the reaction, how long it lasts and how to undo it." },
+      ] },
+      { title: "What do we do when an attack succeeds?", flow: ["Isolate the affected part", "Save the logs", "Replace the keys", "Restore from a checked backup", "Inform those who need to know", "Close the cause"], paragraphs: [
+        "We write the plan before an attack, with names and phone numbers. First we stop the damage, and we save the evidence before cleaning up.",
+        "If personal data is affected, we involve a lawyer at once. The GDPR generally gives at most 72 hours from becoming aware to notify the authority, unless a risk to people is unlikely.",
+      ] },
+      { title: "How do we test the defence?", paragraphs: [
+        "At an agreed time and in a trial environment, we repeat known attacks: password guessing, someone else's order, too many requests. We check whether the block worked and whether the alert reached the right person.",
+        "Attacks change, so this does not give complete safety. The aim is to make an attack harder, see it earlier and keep the damage small.",
+      ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before going live" } },
+    ],
+    sourceLabels: ["Cloudflare — DDoS protection", "OWASP — preventing credential stuffing", "OWASP API Security — access to other users' data", "OWASP Top 10 — logging and alerting", "GDPR, Article 33 — notifying a data breach"],
+  },
   "digitalna-privatnost": {
     category: "Privacy and infrastructure",
     title: "Virtual machines, private communication and a Monero node",
@@ -183,12 +336,12 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       ] },
       { title: "Lessons from projects", paragraphs: ["Good assistant answers cover only part of the job. We test unsupported and ambiguous questions, unavailable services and failed outcomes. Business apps get similar checks, such as duplicate invoices, connection loss and users without permission, before real work depends on them."] },
       { title: "From my work · 52 checks of one assistant", flow: ["Questions with known expectations", "Answers scored", "Release allowed or blocked"], paragraphs: [
-        "For ask-boris, the former assistant on this site, I built a shared evaluation tool. From December 7 to 18, 2026 it recorded 52 runs: 31 passed, 11 failed and 10 did not finish. All of them are published, including the bad ones.",
+        "For the former assistant on this site I built a shared evaluation tool. From December 7 to 18, 2026 it recorded 52 runs: 31 passed, 11 failed and 10 did not finish. All of them are published, including the bad ones.",
         "A pass does not mean every answer was right. In the run of December 18, 49 of 55 cases passed and the thresholds were met. We used the same questions while improving it and loosened some rules along the way, so it could do worse on new ones. That is why we publish the individual cases and a list of those changes beside the score.",
         "An unfinished run does not count as a pass. If the model does not respond or the daily limit runs out, we do not know how good the new version is.",
       ], solutions: [
-        { title: "ask-boris results", href: "/projects/ask-boris/evals", detail: "Every run and its individual cases." },
-        { title: "Why we retired it", href: "/blog/ask-boris-eksperiment", detail: "What the experiment with free models showed." },
+        { title: "The assistant's results", href: "/projects/ask-boris/evals", detail: "Every run and its individual cases." },
+        { title: "Why we retired it", href: "/blog/besplatan-ai-pretplata-ili-api", detail: "What the trial with free models showed." },
         { title: "Evals", href: "/projects/evals", detail: "How the shared tool works." },
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
@@ -208,13 +361,54 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
   "budzet-za-softver": {
     category: "Planning and budget",
     title: "How do you budget for software and AI?",
-    description: "Budget ranges for a small site, an internal app, a mobile product and a complex integration.",
+    description: "What a website, an app and AI cost when you order them in Serbia, why quotes differ and what you pay for after launch.",
     sections: [
-      { title: "A website or a small first step", paragraphs: ["A site with ready-to-publish content, a form linked to a spreadsheet or an existing site made installable has a narrower scope. The estimate depends on pages, languages, content, protected accounts and upkeep. In Clutch's sample, most web design projects are under USD 10,000. If the current process lives in a spreadsheet, a consultation can produce a workflow map and estimate before development."] },
-      { title: "Custom software, mobile apps and AI", paragraphs: ["Clutch lists roughly USD 10,000–49,000 as a common size for custom software in its international sample. In its mobile and AI guides the typical range is USD 10,000–49,999 for each. The average AI project in the sample is around USD 120,600, which gives context for larger implementations. A one-workflow portal, an offline app and an AI tool with several sources and permission levels have different build and maintenance costs."] },
-      { title: "What goes into an estimate", budgetComparison: true, paragraphs: ["We agree on initial scope and acceptance criteria first. We estimate data cleanup, integrations, security, licenses, hosting, GPU time and support separately. Market figures help with planning. Kibnet quotes for the agreed scope and existing systems."] },
+      { title: "A website: from 1,200 EUR", paragraphs: [
+        "These are the starting prices of Kibnet, a studio in Serbia, as net amounts in euros. The exact price depends on the number of pages and languages, who prepares the text and photos, and whether the site has to do something, such as take bookings.",
+      ], solutions: [
+        { title: "One-page site, from 1,200 EUR", detail: "a design made for you, a contact form, a phone layout and your own domain." },
+        { title: "Business site, from 2,000 EUR", detail: "up to 10 pages in two languages, content you edit yourself, a blog or booking." },
+        { title: "Shop or custom features, from 3,500 EUR", detail: "products, payments and delivery, or code for what a standard site cannot do." },
+      ] },
+      { title: "An app: from 1,500 EUR", paragraphs: [
+        "Most of the cost is in what you don't see at first: who may see what, what happens when a payment fails, and how the app connects to the programs you already use. So we start with one process and add the rest once the first version is in use.",
+      ], solutions: [
+        { title: "Internal tool, from 1,500 EUR", detail: "sign-in, a database and 3–5 screens for one process, such as work orders." },
+        { title: "App installed from the browser, from 2,500 EUR", detail: "accounts, a calendar and bookings, with no app stores." },
+        { title: "Client portal, from 3,500 EUR", detail: "customer accounts, status tracking, files and messages." },
+        { title: "iPhone and Android app, from 4,500 EUR", detail: "a first version with accounts, bookings and notifications. With payments and administration, from 8,000 EUR." },
+        { title: "Larger system, from 7,000 EUR", detail: "several user roles, connections to existing systems and reports." },
+      ] },
+      { title: "AI and automation: from 350 EUR", paragraphs: [
+        "If one rule can describe the job, ordinary automation is enough and you don't need AI. AI makes sense when someone has to read text, such as an email or an invoice. The price then also covers tests on your own examples and a step where a person approves the result.",
+      ], solutions: [
+        { title: "Simple automation, from 350 EUR", detail: "two connected tools, such as a form that fills a spreadsheet and sends an email." },
+        { title: "Website chat assistant, from 900 EUR", detail: "answers from your FAQ and price list and hands the conversation to a person." },
+        { title: "Workflow with an AI step, from 1,200 EUR", detail: "AI reads, sorts or drafts, and a person approves." },
+        { title: "Assistant connected to your systems, from 2,000 EUR", detail: "books, checks orders or writes to your CRM. A phone assistant starts at 2,500 EUR." },
+        { title: "Connected workflows, from 3,000 EUR", detail: "one process across several systems, with monitoring." },
+        { title: "Private AI and document processing, on request", detail: "the price depends on the documents, the equipment and where the data may be kept." },
+      ] },
+      { title: "Why do quotes differ so much?", paragraphs: [
+        "In Serbia you can find a website for much less. One review of eight public packages from four local agencies, from March 2026, gives a range from 50 to over 750 EUR, with a median around 280 EUR. For mobile apps, the business portal Biznis.rs gave an average range of 4,000 to 30,000 EUR in early 2023.",
+        "A cheap package is often a ready-made theme filled with your details. If people only need to find you and call, that can be a good choice. Our price starts higher because we design and code for your business and test the result before launch.",
+        "For companies in the EU the comparison is different. IT freelancers in Germany, Austria and Switzerland charge 103 EUR an hour on average in 2026, according to a freelancermap survey. When you compare quotes, ask for the same scope in each: pages or screens, languages, integrations, testing and who maintains the result.",
+      ] },
+      { title: "What do you pay for after launch?", paragraphs: [
+        "The build price is not the whole budget. Before work starts, ask for a list of monthly and yearly costs, and check that the domain and accounts are in your name.",
+      ], solutions: [
+        { title: "Domain and hosting", detail: "paid yearly or monthly, even when nothing on the site changes." },
+        { title: "Payment fees", detail: "the bank or payment provider takes a part of every card payment." },
+        { title: "AI usage", detail: "with an API it grows with the number of messages and documents. Set a monthly limit in advance." },
+        { title: "App stores", detail: "Apple charges a yearly developer membership, Google a one-time registration." },
+        { title: "Maintenance", detail: "fixes, security updates and small changes. Agreed separately." },
+      ] },
+      { title: "What goes into an estimate", budgetComparison: true, paragraphs: [
+        "First we write down what the first version includes and how we will check that it works. Data cleanup, licences and support are listed separately, so you can see what can wait. The example below shows what happens when a new feature is added midway.",
+        "If you don't know what you need yet, the first call of up to an hour is free. After it you get the scope and price in a written quote.",
+      ] },
     ],
-    sourceLabels: ["Clutch — web design", "Clutch — custom software", "Clutch — mobile applications", "Clutch — AI development"],
+    sourceLabels: ["Website prices in Serbia, March 2026", "Biznis.rs — mobile app prices in Serbia, 2023 (in Serbian)", "freelancermap — IT freelance rates, 2026", "Apple — developer membership", "Google Play — developer registration"],
   },
   "n8n-ai-workflow": {
     category: "AI and automation",
@@ -378,11 +572,11 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       { title: "What is finished and what is not", paragraphs: [
         "As of December 22, 2026. Each project's page shows its current phase.",
       ], solutions: [
-        { title: "Working", detail: "This site, most of the platform's first stage and the evals that checked ask-boris." },
+        { title: "Working", detail: "This site, most of the platform's first stage and the evals that checked the former assistant." },
         { title: "Being built", detail: "Odoo Copilot and Doc Intake." },
         { title: "Planned", detail: "Incident Agent. So far there is only a draft of the idea." },
-        { title: "Retired", href: "/projects/ask-boris", detail: "ask-boris, the former assistant on this site. Its test results stay public." },
-      ], relatedArticle: { slug: "ask-boris-eksperiment", label: "Why we retired ask-boris" } },
+        { title: "Retired", href: "/projects/ask-boris", detail: "The former assistant on this site. Its test results stay public." },
+      ], relatedArticle: { slug: "besplatan-ai-pretplata-ili-api", label: "How far can free AI go?" } },
       { title: "What you can use in your own business", paragraphs: [
         "You do not need seven projects. One repetitive job is enough to start, such as entering invoices, with three rules: AI suggests, a person approves and every change leaves a trace.",
         "Then collect about twenty real examples and check the results before the tool gets access to live data. That small set later serves to check every new version.",
@@ -390,55 +584,59 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
     ],
     sourceLabels: ["portfolio-workspace — the whole project on GitHub", "Architecture — diagrams and data flow", "Decisions — what was chosen and why", "Contracts — what the parts exchange"],
   },
-  "ask-boris-eksperiment": {
+  "besplatan-ai-pretplata-ili-api": {
     category: "AI and automation",
-    title: "How far can free AI go? What we learned from ask-boris",
-    description: "Why we retired an assistant built on free models, and why searching our own database suits us better.",
+    title: "How far can free AI go?",
+    description: "What you can do without paying, when a subscription is worth it, why an app needs an API and how AI is built into one.",
     sections: [
-      { title: "What we wanted to find out", paragraphs: [
-        "ask-boris was an experiment with one question: what can free AI models do without a single paid call? We built an assistant that answers questions about my work from public documents and cites its sources. This is RAG: the system first finds passages, then a model writes an answer from them.",
-        "We used open models through free quotas on Cloudflare, with OpenRouter as a backup. The assistant reached a public version on this site, so we could also see how it behaved in real use.",
-      ] },
-      { title: "What went well", paragraphs: [
-        "Small free models can write a useful answer when they are given the right passages. Of 55 test questions, the first run passed 29 and the last one 49. Better search and clearer rules helped the most.",
-        "That jump needs care. We improved the assistant on the same questions and loosened some of the scoring rules along the way. We also had no automatic measure of whether a cited passage really supports the sentence. All of these changes are published beside the results.",
-      ] },
-      { title: "Why it did not fit our system", paragraphs: [
-        "The problem was not one bad answer. Too much depended on a service we cannot influence.",
+      { title: "Three ways to use AI", paragraphs: [
+        "You can use the same model in three ways. They differ in who uses it, who pays and what happens when you reach the limit.",
       ], solutions: [
-        { title: "Capacity is not guaranteed", detail: "Of 52 runs, 4 stopped because the provider had no free capacity. A visitor at that moment would have had no answer." },
-        { title: "The daily quota runs out", detail: "Another 3 runs stopped when that day's free quota was used up. This is also why a visitor was limited to 10 questions a day." },
-        { title: "The question goes to another company", detail: "The model runs at a provider, so the text of the question goes there too. That is acceptable for a public portfolio and a poor starting point for a client describing their business." },
-        { title: "The first answer is slow", detail: "The service went to sleep when nobody used it. In one measurement, the first question after a pause took about 17 seconds." },
-        { title: "A model can be wrong even with a source", detail: "A citation shows where a passage came from. It does not prove that the model retold it correctly." },
+        { title: "A free account", detail: "open ChatGPT, Claude or Gemini and type. When you reach the limit, you wait." },
+        { title: "A subscription", detail: "the same chat with higher limits and more features, for a person who uses it every day." },
+        { title: "An API", detail: "your program sends a request to the model and gets an answer. You pay by the amount of text. This is how AI gets into an app." },
       ] },
-      { title: "What we are building instead", flow: ["Approved documents", "Database on our server", "Search", "Passage and a link to the exact line"], paragraphs: [
-        "The studio's assistant searches its own SQLite database. Only documents we approved go into it, and the copy is refreshed every six hours. If GitHub does not respond, the last good version stays.",
-        "For questions about projects it currently uses only the first part of RAG, the search. A model does not retell the text: the visitor gets the original passage and a link to the exact line in the exact version of the document. When it finds no answer, it says so. The studio's site is not public yet.",
-      ] },
-      { title: "Compared on the same job", paragraphs: [
-        "The job is the same: a visitor asks how a project works and wants to check the answer.",
+      { title: "What can you do for free?", paragraphs: [
+        "For learning and occasional tasks a free account is often enough: a draft email, an explanation of a contract you found online, a translation, ideas or help with a spreadsheet formula.",
+        "Code can use free models too, while you build a first trial. Cloudflare gives a daily amount of processing for open models, and OpenRouter gives 50 requests a day to free models, or 1,000 once you have bought at least 10 dollars of credit. Limits change, so check them before you rely on them.",
       ], solutions: [
-        { title: "The answer", detail: "ask-boris writes new text with citations. The studio's assistant shows an existing passage." },
-        { title: "The visitor's question", detail: "With ask-boris it goes to the model's provider. With the studio's assistant it is searched on our server and is not written to a database or the application's log." },
-        { title: "Dependence", detail: "ask-boris needs a free model to be available for every answer. The studio's assistant answers from its local copy even when GitHub is down." },
-        { title: "Where ask-boris is better", detail: "It is better at combining several documents and at understanding a question asked in other words. Word search often misses those." },
-        { title: "What we do not know yet", detail: "We have not run the studio's assistant on the same 55 questions, so we do not claim it is more accurate. We chose it for predictability and control over the data." },
+        { title: "The limit runs out mid-task", detail: "then you wait, and in an app your user waits." },
+        { title: "Data", detail: "text from a personal account may be used to train models. In ChatGPT you can turn this off in settings. Don't enter confidential documents until you have checked the terms." },
+        { title: "Nobody guarantees it will work", detail: "a free model can be busy, changed or withdrawn." },
       ] },
-      { title: "Where private data stays", paragraphs: [
-        "The current database holds only public, approved documents. Private notes and client documents are not in it, so the assistant cannot show them even by mistake.",
-        "The same principle works for a company's internal documents, but in a separate database with sign-in and permissions by role. If a model is needed to write answers there, it can run on the company's own equipment. The data then does not have to leave its network.",
+      { title: "When is a subscription worth it?", paragraphs: [
+        "When you use AI almost every day and the limit interrupts you. ChatGPT Plus and Claude Pro cost about 20 dollars a month per person. If they save you an hour or two of work a month, they have paid for themselves.",
+        "Before you buy, spend a week noting what you did with the free account and where you got stuck. For a team, take a business plan, because the company then manages accounts and data rules.",
+      ] },
+      { title: "Why does an app need an API?", paragraphs: [
+        "A subscription is for a person typing in a window. An app works while you sleep and for many people at once, so it needs an API with its own account and billing. A ChatGPT or Claude subscription generally does not cover that cost. Some plans include API credits, but those are kept separately too.",
+        "For users in the European Economic Area, Switzerland and the United Kingdom, Google explicitly requires the paid version of the Gemini API. So check the terms before you put a free quota in front of customers in the EU.",
+      ], solutions: [
+        { title: "Cost", detail: "it grows with the length of the question, the attached documents and the answer. Measure it on about twenty real examples, then multiply by the number you expect each month." },
+        { title: "Limit", detail: "set a monthly limit and a limit per user before launch." },
+        { title: "Choice of model", detail: "a smaller, cheaper model is often enough for sorting and extracting data. Take a larger one when a test on your own examples justifies it." },
+      ] },
+      { title: "How is AI built into an app?", flow: ["A report arrives", "The server sends the text needed", "The model returns fields", "Code checks them", "A person confirms"], paragraphs: [
+        "Take a repair shop that receives fault reports by email. The app should recognise the device and the fault and prepare a work order.",
+        "The request always goes through a server, because anyone could take an API key out of the browser. The server sends only what the model needs and asks for an answer in an agreed shape, for example: device, fault, phone number. Ordinary code then checks that the fields are filled in, and an employee confirms the order.",
+        "Before launch we collect real examples with known answers and run them after every change. The app also has to work when the model does not answer: the report then stays in a queue for manual entry.",
+      ] },
+      { title: "What we learned from our own trial", paragraphs: [
+        "We built an assistant for questions about my projects without a single paid call. Open models ran on Cloudflare, through its AI Gateway, with OpenRouter as a backup. The assistant was public on this site, and then we retired it.",
+        "Of 55 test questions, the first run passed 29 and the last one 49. Read that jump with care: we improved it on the same questions and loosened some scoring rules along the way.",
+        "Of 52 runs in total, 4 stopped because the provider had no capacity and 3 because the daily quota was used up. A visitor would have had no answer. So for questions about projects the studio's assistant now searches its own database of approved documents and shows the original passage with a link, without a model. We have not run it on the same 55 questions, so we do not claim it is more accurate. The studio's site is not public yet.",
+      ] },
+      { title: "Which one should you choose?", paragraphs: [
+        "Start with the cheapest option that does the job, and move to the next one when you know what is missing.",
+      ], solutions: [
+        { title: "A free account", detail: "you are learning, trying things out and working with data that is not confidential." },
+        { title: "A subscription", detail: "you or your team use AI every day by chatting." },
+        { title: "An API", detail: "AI has to work inside your app, for customers or employees." },
+        { title: "Search without a model", detail: "people need the exact document, not a retold answer." },
+        { title: "A local model", detail: "the data has to stay with you. Plan for equipment and maintenance." },
       ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
-      { title: "When we would choose what", paragraphs: [
-        "The experiment saved us from a wrong decision and left us a set of questions and a checking tool we can use again.",
-      ], solutions: [
-        { title: "Free models", detail: "For learning, prototypes and public data, when an outage does not stop anyone's work." },
-        { title: "Search over your own database", detail: "When seeing the exact source matters more than a nicely written answer." },
-        { title: "A paid API", detail: "When you need good writing or reasoning and the data may go to a provider under agreed terms." },
-        { title: "A local model", detail: "When it has to write answers and the data must stay with you. It takes equipment, maintenance and checks on your own examples." },
-      ], relatedArticle: { slug: "ai-u-svakodnevnom-radu", label: "Related · When we choose an API, local AI or custom software" } },
     ],
-    sourceLabels: ["ask-boris — all test results", "ask-boris — what was changed after reading results", "Cloudflare Workers AI — free daily quota and prices", "OpenRouter — limits of free models", "SQLite FTS5 — text search in a local database"],
+    sourceLabels: ["Cloudflare Workers AI — free daily quota and prices", "OpenRouter — limits of free models", "OpenAI — how data is used", "OpenAI — ChatGPT Plus", "OpenAI — separate billing for ChatGPT and the API", "Anthropic — Claude Pro", "Google — Gemini API terms", "Our trial — all test results", "Our trial — what was changed after reading results"],
   },
 };
 
