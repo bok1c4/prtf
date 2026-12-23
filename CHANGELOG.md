@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23
+
+- Blog, privacy and infrastructure: three new articles in both languages, at the owner's request: how a service reaches production (frontend, backend, database, monolith and microservices, gradual release), how it is monitored and recovers on its own, and how attacks are detected and stopped, DDoS and detection models included. They come first in the topic; the Monero and virtual machine article moved after them.
+- Blog, "How far can free AI go?", both languages: the article on the retired assistant is now a practical guide at the owner's request: what is free, when a subscription pays off, why an app needs an API and how AI is built into one. The trial is one section. The assistant's old name is gone from the articles and from the line under the projects list; its project page and results keep their addresses. The article moved to `/blog/besplatan-ai-pretplata-ili-api` and the old address leads there.
+- Blog, "How do you budget for software and AI?", both languages: rewritten for clients in Serbia and the EU at the owner's request. The dollar ranges from Clutch's international sample are gone. In their place are the studio's starting prices in euros, Serbian and DACH market figures with sources, why quotes differ, and the costs after launch. The booking example starts at 2,000 EUR, in line with the price list.
+
 ## 2026-12-22
 
 - CVs in both languages: added the micro1 role, AI Trainer, Software Engineering (contract), from December 2026, after Kibnet and Fairphone. At the owner's request it describes the work only as far as the agreement allows, so it repeats what Scout's public README and the blog already say and names no task, source project or internal rule. PDFs printed again.

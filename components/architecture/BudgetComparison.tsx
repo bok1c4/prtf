@@ -8,7 +8,7 @@ import comparison from "./ArchitectureComparison.module.css";
 const plans = ["initial", "now", "later"] as const;
 type Plan = typeof plans[number];
 
-const initial = { cost: 1600, weeks: 2 };
+const initial = { cost: 2000, weeks: 2 };
 const deposit = { costs: [250, 200, 150], weeks: 1 };
 const addedCost = deposit.costs.reduce((total, cost) => total + cost, 0);
 

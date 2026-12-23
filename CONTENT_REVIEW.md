@@ -64,6 +64,20 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 - VPN failure checks and the signing rehearsal: the owner's own notes, given for the blog on 2026-12-22, used in general terms only. Product behaviour links the makers' own documentation.
 - Moving data without gaps: resumable jobs, locks, the one-step swap and the change data capture prototype are already recorded in `PROJECT_ARCHITECTURE.md`. The client is not named and nothing from its repository or internal reviews is used; the shop is made up, and deletions and snapshots are described as a general pattern with Debezium's documentation as the source.
 
+## Infrastructure articles (2026-12-23)
+
+- General practice with made-up examples and sources linked in each article; they claim no client work and no running system of the owner's. The one real example is this site's own release, from `.github/workflows/site.yml`.
+
+## Free AI guide (2026-12-23)
+
+- Limits, prices and terms: the makers' own pages, linked in the article and read on 2026-12-23. The trial's figures are the published runs, as recorded for the earlier version of the article. The repair shop is made up.
+
+## Budget article (2026-12-23)
+
+- Starting prices: the studio's price list in the agency site's `src/data/services.ts`, recalculated by the founder on 2026-12-23. The owner confirmed them for publication in chat on 2026-12-23 ("Potvrđujem"). The agency site still marks them as draft prices; the article must change when they do.
+- Market figures: a review of eight public packages from four Serbian agencies (March 2026, published by a company that sells websites), Biznis.rs (January 2023) and freelancermap (2026), each linked in the article. App store fees are described without amounts.
+- The booking example (2,000 EUR, 600 EUR for deposits) is illustrative and says so.
+
 ## Deliberately not on the site
 
 - Any metric other than the FairMaterials dashboard load time and the Fairphone data volume recorded above, and any count of years of experience: the site says "building for the web since 2022". The project count in the projects lede is computed from `data/projects.ts`.
