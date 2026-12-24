@@ -102,6 +102,10 @@ jobs:
     if: ${{ !cancelled() && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # R-085: the published site links the studio's site. The `test` job sets
+    # no address, so both states of the link are built in every run.
+    env:
+      NEXT_PUBLIC_KIBNET_URL: https://kibnet.rs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
