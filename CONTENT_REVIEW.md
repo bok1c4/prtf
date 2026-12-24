@@ -68,6 +68,10 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 
 - General practice with made-up examples and sources linked in each article; they claim no client work and no running system of the owner's. The one real example is this site's own release, from `.github/workflows/site.yml`.
 
+## Main CV summary (2026-12-24)
+
+- The second sentence of the main CV's summary is the owner's wording, given in chat on 2026-12-24: "My work covers business applications, integrations and AI solutions." The Serbian one is its translation. The Kibnet entry on the CVs and the founder's entry in `data/experience.ts` follow it (the owner, the same day: "promeni i Kibnet unos i tekst iskustva u AI solutions"). The blog and the studio's own description keep "private AI", where it names a specific service.
+
 ## System diagrams in the blog (2026-12-24)
 
 - The seven diagrams in `data/architecture/systems.ts` are made-up examples of an approach, drawn for the three infrastructure articles, and each says so in its caption. They add no statement about the owner's work, a client or a running system: the portal for a computer repair shop is the same made-up example the articles already use. General practice in them rests on the sources each article links.

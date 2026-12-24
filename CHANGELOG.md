@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+- CVs, both languages: "private AI" becomes "AI solutions" at the owner's request. The main CV's summary now reads "My work covers business applications, integrations and AI solutions." ("Razvijam poslovne aplikacije, integracije i AI rešenja."); before, it ended "private AI with human review". The Kibnet entry on all ten CVs and the founder's entry in `data/experience.ts` say the same. PDFs printed again.
+
 At the owner's request: animations in the manner of the studio's site, better typography and look, SEO, and system diagrams in the blog. Follows amendment S-23 of the workspace's spec, approved by the owner today (`bok1c4/portfolio-workspace` pull request 413).
 
 - Blog, system diagrams: seven drawn diagrams in both languages in the three infrastructure articles: a monolith in production, the same portal as microservices, a gradual release, signals and recovery, backups, what is public and what is not, and how unusual behaviour is detected. Each is a made-up example and says so; every numbered box has its step as text under the drawing, so nothing is said by the drawing alone.

@@ -5,7 +5,7 @@ export const founderRole: Role = {
   company: "Kibnet",
   period: "Present",
   highlights: [
-    "I work with clients to understand where work gets stuck, then scope and build web applications, integrations and private AI around their existing processes.",
+    "I work with clients to understand where work gets stuck, then scope and build web applications, integrations and AI solutions around their existing processes.",
   ],
 };
 

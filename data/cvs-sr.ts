@@ -17,7 +17,7 @@ const freelance = (...bullets: string[]): CvRole => ({
 const founder: CvRole = {
   heading: "Osnivač i konsultant za razvoj softvera · Kibnet",
   period: "Trenutno",
-  bullets: ["Vodim konsultacije sa klijentima, definišem obim projekta i sa timom dogovaram proveru i uvođenje poslovnih aplikacija, integracija i privatnog AI-ja."],
+  bullets: ["Vodim konsultacije sa klijentima, definišem obim projekta i sa timom dogovaram proveru i uvođenje poslovnih aplikacija, integracija i AI rešenja."],
 };
 const micro1: CvRole = {
   heading: "AI trener za softversko inženjerstvo (ugovor) · micro1", period: "Dec 2026 – danas",
@@ -64,7 +64,7 @@ const translated: Record<Cv["slug"], Content> = {
   ai: {
     label: "Osnivač i konsultacije",
     headline: portfolioRole.sr,
-    summary: "Radim sa timovima da utvrdimo gde posao zapinje, šta vredi automatizovati i šta možemo da povežemo sa sistemima koje već koriste. Razvijam poslovne aplikacije, integracije i privatni AI uz ljudsku proveru. Sam postavljam hosting, baze i praćenje izvršavanja za svoje projekte.",
+    summary: "Radim sa timovima da utvrdimo gde posao zapinje, šta vredi automatizovati i šta možemo da povežemo sa sistemima koje već koriste. Razvijam poslovne aplikacije, integracije i AI rešenja. Sam postavljam hosting, baze i praćenje izvršavanja za svoje projekte.",
     skills: [
       ["AI i LLM", "RAG, hibridna pretraga, vektorski prikazi bge-m3, evaluacije LLM-a u CI-ju, strukturisani JSON, OpenAI API, OpenRouter, Cloudflare AI Gateway, Claude Code, Codex"],
       ["Jezici", "Python, Go, TypeScript, JavaScript, SQL, C, C++"],
