@@ -391,9 +391,9 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Private AI and document processing", detail: "depends on the documents, the equipment and where the data may be kept." },
       ] },
       { title: "Why do quotes differ so much?", paragraphs: [
-        "Published prices in Serbia vary widely. One review of eight public packages from four local agencies, from March 2026, gives a range from 50 to over 750 EUR, with a median around 280 EUR. For mobile apps, the business portal Biznis.rs gave an average range of 4,000 to 30,000 EUR in early 2023.",
+        "Published prices in Serbia vary widely. In one review of eight public packages from four local agencies, from March 2026, the dearest package costs many times the cheapest. The average range the business portal Biznis.rs gave for mobile apps in early 2023 is wide as well.",
         "A cheap package is often a ready-made theme filled with your details. If people only need to find you and call, that can be a good choice. Our quote is higher than such a package because we design and code for your business and test the result before launch.",
-        "For companies in the EU the comparison is different. IT freelancers in Germany, Austria and Switzerland charge 103 EUR an hour on average in 2026, according to a freelancermap survey. When you compare quotes, ask for the same scope in each: pages or screens, languages, integrations, testing and who maintains the result.",
+        "For companies in the EU the comparison is different: the usual reference there is an hourly rate, such as the ones in freelancermap's 2026 survey of IT freelancers in Germany, Austria and Switzerland. When you compare quotes, ask for the same scope in each: pages or screens, languages, integrations, testing and who maintains the result.",
       ] },
       { title: "What do you pay for after launch?", paragraphs: [
         "The build price is not the whole budget. Before work starts, ask for a list of monthly and yearly costs, and check that the domain and accounts are in your name.",

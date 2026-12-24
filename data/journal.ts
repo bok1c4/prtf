@@ -444,9 +444,9 @@ export const journal: Article[] = [
         { title: "Privatni AI i obrada dokumenata", detail: "zavisi od dokumenata, opreme i toga gde podaci smeju da budu." },
       ] },
       { title: "Zašto se ponude toliko razlikuju?", paragraphs: [
-        "U Srbiji se objavljene cene veoma razlikuju. Jedan pregled osam javnih paketa četiri domaće agencije, iz marta 2026, daje raspon od 50 do preko 750 EUR, sa sredinom oko 280 EUR. Za mobilne aplikacije Biznis.rs je početkom 2023. naveo prosečan raspon od 4.000 do 30.000 EUR.",
+        "U Srbiji se objavljene cene veoma razlikuju. U jednom pregledu osam javnih paketa četiri domaće agencije, iz marta 2026, najskuplji paket košta višestruko više od najjeftinijeg. Širok je i prosečan raspon koji je Biznis.rs početkom 2023. naveo za mobilne aplikacije.",
         "Jeftin paket je često gotova tema u koju se unesu vaši podaci. Ako vam treba samo da vas ljudi nađu i pozovu, to može biti dobar izbor. Naša ponuda je viša od takvog paketa jer dizajn i kod pravimo za vaš posao i proveravamo ih pre objave.",
-        "Za firme iz EU važi druga računica. IT frilenseri u Nemačkoj, Austriji i Švajcarskoj u 2026. u proseku traže 103 EUR po satu, prema istraživanju platforme freelancermap. Kad poredite ponude, tražite da u svakoj piše isti obim: broj stranica ili ekrana, jezici, povezivanja, provere i ko održava rešenje.",
+        "Za firme iz EU važi druga računica: tamo se obično polazi od satnice, kakve daje istraživanje platforme freelancermap o IT frilenserima u Nemačkoj, Austriji i Švajcarskoj za 2026. Kad poredite ponude, tražite da u svakoj piše isti obim: broj stranica ili ekrana, jezici, povezivanja, provere i ko održava rešenje.",
       ] },
       { title: "Šta plaćate i posle objave?", paragraphs: [
         "Cena izrade nije ceo budžet. Pre početka tražite spisak mesečnih i godišnjih troškova i proverite da se domen i nalozi vode na vaše ime.",

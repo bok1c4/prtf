@@ -85,7 +85,7 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 ## Budget article (2026-12-23)
 
 - No studio price (the owner, 2026-12-24: the prices were taken off kibnet.rs, and the portfolio follows). The article names no amount of the studio's. It says that every price is on request and confirmed in a written quote, which is the wording of the agency site's Prices page (`src/i18n/ui.ts`), what each price depends on, and the usual shapes of a job, which are the former list without its amounts. Before that day the article gave the starting prices the owner confirmed on 2026-12-23.
-- Market figures: a review of eight public packages from four Serbian agencies (March 2026, published by a company that sells websites), Biznis.rs (January 2023) and freelancermap (2026), each linked in the article. App store fees are described without amounts.
+- Market sources: a review of eight public packages from four Serbian agencies (March 2026, published by a company that sells websites), Biznis.rs (January 2023) and freelancermap (2026), each linked in the article. Since 2026-12-24 the article gives none of their amounts (the owner: "Ukloni i tržišne iznose"): it says only that published prices vary widely, which the review's range (50 to over 750 EUR) and Biznis.rs's (4,000 to 30,000 EUR) show, and that EU quotes usually start from an hourly rate. App store fees are described without amounts.
 - The booking example (60 hours of work, 18 more for deposits) is illustrative and says so. It counts work in hours, with no amount of money.
 
 ## Deliberately not on the site
