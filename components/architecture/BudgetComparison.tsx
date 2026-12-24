@@ -8,9 +8,10 @@ import comparison from "./ArchitectureComparison.module.css";
 const plans = ["initial", "now", "later"] as const;
 type Plan = typeof plans[number];
 
-const initial = { cost: 2000, weeks: 2 };
-const deposit = { costs: [250, 200, 150], weeks: 1 };
-const addedCost = deposit.costs.reduce((total, cost) => total + cost, 0);
+// Work is shown in hours, not money: the studio publishes no amounts.
+const initial = { hours: 60, weeks: 2 };
+const deposit = { hours: [8, 6, 4], weeks: 1 };
+const addedHours = deposit.hours.reduce((total, hours) => total + hours, 0);
 
 const content = {
   sr: {
@@ -31,15 +32,16 @@ const content = {
     stages: { initial: "Prvobitni plan", now: "Avans u prvoj verziji", later: "Avans posle objave" },
     baseline: "Dogovorena prva verzija",
     estimate: "Prva objava po izabranom planu",
-    price: "Cena izrade",
+    work: "Procena rada",
     delivery: "Rok isporuke",
     delta: "Promena u odnosu na prvi dogovor",
     weeks: (count: number) => `${count} ${count === 1 ? "nedelja" : "nedelje"}`,
-    unchanged: "Ista cena i isti rok",
+    hours: (count: number) => `${count} ${count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14) ? "sata" : count % 10 === 1 && count % 100 !== 11 ? "sat" : "sati"}`,
+    unchanged: "Isti obim rada i isti rok",
     status: {
       initial: "Klijent rezerviše slobodan termin i dobija potvrdu mejlom. Naplata se i dalje dogovara van sajta.",
       now: "Termin se privremeno čuva dok kupac plaća. Rezervacija je potvrđena kad stigne potvrda uplate. Ako rok za uplatu istekne, termin se oslobađa.",
-      later: "Zakazivanje ide u prvu objavu po dogovorenoj ceni i roku. Avans se procenjuje i zakazuje kao druga isporuka.",
+      later: "Zakazivanje ide u prvu objavu u dogovorenom obimu i roku. Avans se procenjuje i zakazuje kao druga isporuka.",
     },
     extra: "Odakle dolazi dodatak",
     tasks: [
@@ -68,15 +70,16 @@ const content = {
     stages: { initial: "Original plan", now: "Deposit in the first release", later: "Deposit after launch" },
     baseline: "Agreed first release",
     estimate: "First release under the selected plan",
-    price: "Build cost",
+    work: "Estimated work",
     delivery: "Delivery time",
     delta: "Change from the original plan",
     weeks: (count: number) => `${count} ${count === 1 ? "week" : "weeks"}`,
-    unchanged: "Same cost and delivery time",
+    hours: (count: number) => `${count} ${count === 1 ? "hour" : "hours"}`,
+    unchanged: "Same amount of work and delivery time",
     status: {
       initial: "The client books an available slot and receives an email confirmation. Payment is arranged outside the site.",
       now: "The slot is held while the client pays. A payment confirmation finalizes the booking. If the payment window expires, the slot is released.",
-      later: "Bookings go live at the agreed cost and delivery time. Deposits are estimated and scheduled as a second release.",
+      later: "Bookings go live with the agreed scope and delivery time. Deposits are estimated and scheduled as a second release.",
     },
     extra: "What the extra work covers",
     tasks: [
@@ -95,10 +98,8 @@ export default function BudgetComparison({ language }: { language: Language }) {
   const drawer = useRef<HTMLDialogElement>(null);
   const [plan, setPlan] = useState<Plan>("initial");
   const includeDeposit = plan === "now";
-  const price = initial.cost + (includeDeposit ? addedCost : 0);
+  const work = initial.hours + (includeDeposit ? addedHours : 0);
   const delivery = initial.weeks + (includeDeposit ? deposit.weeks : 0);
-  const amount = new Intl.NumberFormat(language === "sr" ? "sr-Latn-RS" : "en-US");
-  const eur = (cost: number) => `${amount.format(cost)} EUR`;
 
   return (
     <div id="budget-comparison" className={shared.example} role="region" aria-labelledby={`${id}-comparison`}>
@@ -124,7 +125,7 @@ export default function BudgetComparison({ language }: { language: Language }) {
             <div role="group" aria-label={copy.baseline}>
               <h5>{copy.baseline}</h5>
               <dl>
-                <div><dt>{copy.price}</dt><dd>{eur(initial.cost)}</dd></div>
+                <div><dt>{copy.work}</dt><dd>{copy.hours(initial.hours)}</dd></div>
                 <div><dt>{copy.delivery}</dt><dd>{copy.weeks(initial.weeks)}</dd></div>
               </dl>
               <p>{copy.status.initial}</p>
@@ -132,10 +133,10 @@ export default function BudgetComparison({ language }: { language: Language }) {
             <div role="group" aria-label={copy.estimate} aria-live="polite">
               <h5>{copy.estimate}</h5>
               <dl>
-                <div><dt>{copy.price}</dt><dd data-state={includeDeposit ? "attention" : undefined}>{eur(price)}</dd></div>
+                <div><dt>{copy.work}</dt><dd data-state={includeDeposit ? "attention" : undefined}>{copy.hours(work)}</dd></div>
                 <div><dt>{copy.delivery}</dt><dd data-state={includeDeposit ? "attention" : undefined}>{copy.weeks(delivery)}</dd></div>
               </dl>
-              <p><strong>{copy.delta}</strong> · {includeDeposit ? `+${eur(addedCost)} · +${copy.weeks(deposit.weeks)}` : copy.unchanged}</p>
+              <p><strong>{copy.delta}</strong> · {includeDeposit ? `+${copy.hours(addedHours)} · +${copy.weeks(deposit.weeks)}` : copy.unchanged}</p>
               {plan !== "initial" && <p>{copy.status[plan]}</p>}
             </div>
           </div>
@@ -143,7 +144,7 @@ export default function BudgetComparison({ language }: { language: Language }) {
             <div className={comparison.observation}>
               <h5>{copy.extra}</h5>
               <dl className={shared.results}>
-                {copy.tasks.map((task, index) => <div key={task}><dt>{task}</dt><dd>{eur(deposit.costs[index])}</dd></div>)}
+                {copy.tasks.map((task, index) => <div key={task}><dt>{task}</dt><dd>{copy.hours(deposit.hours[index])}</dd></div>)}
               </dl>
               <p>{copy.steps}</p>
             </div>

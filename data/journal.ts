@@ -415,37 +415,37 @@ export const journal: Article[] = [
     slug: "budzet-za-softver",
     category: "Planiranje i budžet",
     title: "Kako proceniti budžet za softver i AI?",
-    description: "Koliko koštaju sajt, aplikacija i AI kad ih naručujete u Srbiji, zašto se ponude razlikuju i šta plaćate posle objave.",
+    description: "Od čega zavisi cena sajta, aplikacije i AI-ja kad ih naručujete u Srbiji, zašto se ponude razlikuju i šta plaćate posle objave.",
     sections: [
-      { title: "Sajt: od 1.200 EUR", paragraphs: [
-        "Ovo su polazne cene studija Kibnet iz Srbije, u neto iznosu i u evrima. Tačna cena zavisi od broja stranica i jezika, od toga ko priprema tekstove i fotografije i od toga da li sajt treba nešto da radi, na primer da prima rezervacije.",
+      { title: "Od čega zavisi cena sajta?", paragraphs: [
+        "Kibnet ne objavljuje iznose: svaka cena je na upit i potvrđuje se pisanom ponudom pre početka rada. Kod sajta zavisi od broja stranica i jezika, od toga ko priprema tekstove i fotografije i od toga da li sajt treba nešto da radi, na primer da prima rezervacije. Ovo su uobičajeni oblici posla.",
       ], solutions: [
-        { title: "Sajt od jedne stranice, od 1.200 EUR", detail: "dizajn za vas, kontakt forma, prikaz na telefonu i vaš domen." },
-        { title: "Poslovni sajt, od 2.000 EUR", detail: "do 10 stranica na dva jezika, sadržaj koji sami menjate, blog ili zakazivanje." },
-        { title: "Prodavnica ili posebne funkcije, od 3.500 EUR", detail: "proizvodi, naplata i dostava, ili kod za ono što običan sajt ne može." },
+        { title: "Sajt od jedne stranice", detail: "dizajn za vas, kontakt forma, prikaz na telefonu i vaš domen." },
+        { title: "Poslovni sajt", detail: "do 10 stranica na dva jezika, sadržaj koji sami menjate, blog ili zakazivanje." },
+        { title: "Prodavnica ili posebne funkcije", detail: "proizvodi, naplata i dostava, ili kod za ono što običan sajt ne može." },
       ] },
-      { title: "Aplikacija: od 1.500 EUR", paragraphs: [
+      { title: "Od čega zavisi cena aplikacije?", paragraphs: [
         "Najviše košta ono što se na prvi pogled ne vidi: ko šta sme da vidi, šta se dešava kad uplata ne prođe i kako se aplikacija povezuje sa programima koje već koristite. Zato krećemo od jednog procesa, a ostalo dodajemo kad prva verzija bude u upotrebi.",
       ], solutions: [
-        { title: "Interni alat, od 1.500 EUR", detail: "prijava, baza podataka i 3–5 ekrana za jedan proces, na primer za radne naloge." },
-        { title: "Aplikacija koja se instalira iz pregledača, od 2.500 EUR", detail: "nalozi, kalendar i zakazivanje, bez prodavnica aplikacija." },
-        { title: "Portal za klijente, od 3.500 EUR", detail: "nalozi za kupce, praćenje statusa, fajlovi i poruke." },
-        { title: "Aplikacija za iPhone i Android, od 4.500 EUR", detail: "prva verzija sa nalozima, zakazivanjem i obaveštenjima. Sa naplatom i administracijom od 8.000 EUR." },
-        { title: "Veći sistem, od 7.000 EUR", detail: "više vrsta korisnika, veza sa postojećim sistemima i izveštaji." },
+        { title: "Interni alat", detail: "prijava, baza podataka i 3–5 ekrana za jedan proces, na primer za radne naloge." },
+        { title: "Aplikacija koja se instalira iz pregledača", detail: "nalozi, kalendar i zakazivanje, bez prodavnica aplikacija." },
+        { title: "Portal za klijente", detail: "nalozi za kupce, praćenje statusa, fajlovi i poruke." },
+        { title: "Aplikacija za iPhone i Android", detail: "prva verzija sa nalozima, zakazivanjem i obaveštenjima. Naplata i administracija povećavaju obim." },
+        { title: "Veći sistem", detail: "više vrsta korisnika, veza sa postojećim sistemima i izveštaji." },
       ] },
-      { title: "AI i automatizacija: od 350 EUR", paragraphs: [
+      { title: "Od čega zavisi cena AI-ja i automatizacije?", paragraphs: [
         "Ako se posao može opisati jednim pravilom, dovoljna je obična automatizacija i AI vam ne treba. AI ima smisla kad neko mora da pročita tekst, na primer mejl ili fakturu. Tada u cenu ulaze i provere na vašim primerima i korak u kom osoba odobrava rezultat.",
       ], solutions: [
-        { title: "Jednostavna automatizacija, od 350 EUR", detail: "dva povezana alata, na primer forma koja upisuje u tabelu i šalje mejl." },
-        { title: "Čet asistent na sajtu, od 900 EUR", detail: "odgovara iz vaših čestih pitanja i cenovnika i prebacuje razgovor na osobu." },
-        { title: "Proces sa AI korakom, od 1.200 EUR", detail: "AI čita, razvrstava ili piše nacrt, a osoba odobrava." },
-        { title: "Asistent povezan sa vašim sistemima, od 2.000 EUR", detail: "zakazuje, proverava porudžbine ili upisuje u CRM. Telefonski asistent od 2.500 EUR." },
-        { title: "Povezani procesi, od 3.000 EUR", detail: "jedan proces kroz više sistema, sa praćenjem rada." },
-        { title: "Privatni AI i obrada dokumenata, po upitu", detail: "cena zavisi od dokumenata, opreme i toga gde podaci smeju da budu." },
+        { title: "Jednostavna automatizacija", detail: "dva povezana alata, na primer forma koja upisuje u tabelu i šalje mejl." },
+        { title: "Čet asistent na sajtu", detail: "odgovara iz vaših čestih pitanja i cenovnika i prebacuje razgovor na osobu." },
+        { title: "Proces sa AI korakom", detail: "AI čita, razvrstava ili piše nacrt, a osoba odobrava." },
+        { title: "Asistent povezan sa vašim sistemima", detail: "zakazuje, proverava porudžbine ili upisuje u CRM, u četu ili preko telefona." },
+        { title: "Povezani procesi", detail: "jedan proces kroz više sistema, sa praćenjem rada." },
+        { title: "Privatni AI i obrada dokumenata", detail: "zavisi od dokumenata, opreme i toga gde podaci smeju da budu." },
       ] },
       { title: "Zašto se ponude toliko razlikuju?", paragraphs: [
-        "U Srbiji sajt možete naći i mnogo jeftinije. Jedan pregled osam javnih paketa četiri domaće agencije, iz marta 2026, daje raspon od 50 do preko 750 EUR, sa sredinom oko 280 EUR. Za mobilne aplikacije Biznis.rs je početkom 2023. naveo prosečan raspon od 4.000 do 30.000 EUR.",
-        "Jeftin paket je često gotova tema u koju se unesu vaši podaci. Ako vam treba samo da vas ljudi nađu i pozovu, to može biti dobar izbor. Naša cena počinje više jer dizajn i kod pravimo za vaš posao i proveravamo ih pre objave.",
+        "U Srbiji se objavljene cene veoma razlikuju. Jedan pregled osam javnih paketa četiri domaće agencije, iz marta 2026, daje raspon od 50 do preko 750 EUR, sa sredinom oko 280 EUR. Za mobilne aplikacije Biznis.rs je početkom 2023. naveo prosečan raspon od 4.000 do 30.000 EUR.",
+        "Jeftin paket je često gotova tema u koju se unesu vaši podaci. Ako vam treba samo da vas ljudi nađu i pozovu, to može biti dobar izbor. Naša ponuda je viša od takvog paketa jer dizajn i kod pravimo za vaš posao i proveravamo ih pre objave.",
         "Za firme iz EU važi druga računica. IT frilenseri u Nemačkoj, Austriji i Švajcarskoj u 2026. u proseku traže 103 EUR po satu, prema istraživanju platforme freelancermap. Kad poredite ponude, tražite da u svakoj piše isti obim: broj stranica ili ekrana, jezici, povezivanja, provere i ko održava rešenje.",
       ] },
       { title: "Šta plaćate i posle objave?", paragraphs: [

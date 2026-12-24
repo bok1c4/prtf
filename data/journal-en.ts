@@ -362,37 +362,37 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
   "budzet-za-softver": {
     category: "Planning and budget",
     title: "How do you budget for software and AI?",
-    description: "What a website, an app and AI cost when you order them in Serbia, why quotes differ and what you pay for after launch.",
+    description: "What the price of a website, an app and AI depends on when you order them in Serbia, why quotes differ and what you pay for after launch.",
     sections: [
-      { title: "A website: from 1,200 EUR", paragraphs: [
-        "These are the starting prices of Kibnet, a studio in Serbia, as net amounts in euros. The exact price depends on the number of pages and languages, who prepares the text and photos, and whether the site has to do something, such as take bookings.",
+      { title: "What does the price of a website depend on?", paragraphs: [
+        "Kibnet publishes no amounts: every price is on request and is confirmed in a written quote before work starts. For a website, it depends on the number of pages and languages, who prepares the text and photos, and whether the site has to do something, such as take bookings. These are the usual shapes of the job.",
       ], solutions: [
-        { title: "One-page site, from 1,200 EUR", detail: "a design made for you, a contact form, a phone layout and your own domain." },
-        { title: "Business site, from 2,000 EUR", detail: "up to 10 pages in two languages, content you edit yourself, a blog or booking." },
-        { title: "Shop or custom features, from 3,500 EUR", detail: "products, payments and delivery, or code for what a standard site cannot do." },
+        { title: "One-page site", detail: "a design made for you, a contact form, a phone layout and your own domain." },
+        { title: "Business site", detail: "up to 10 pages in two languages, content you edit yourself, a blog or booking." },
+        { title: "Shop or custom features", detail: "products, payments and delivery, or code for what a standard site cannot do." },
       ] },
-      { title: "An app: from 1,500 EUR", paragraphs: [
+      { title: "What does the price of an app depend on?", paragraphs: [
         "Most of the cost is in what you don't see at first: who may see what, what happens when a payment fails, and how the app connects to the programs you already use. So we start with one process and add the rest once the first version is in use.",
       ], solutions: [
-        { title: "Internal tool, from 1,500 EUR", detail: "sign-in, a database and 3–5 screens for one process, such as work orders." },
-        { title: "App installed from the browser, from 2,500 EUR", detail: "accounts, a calendar and bookings, with no app stores." },
-        { title: "Client portal, from 3,500 EUR", detail: "customer accounts, status tracking, files and messages." },
-        { title: "iPhone and Android app, from 4,500 EUR", detail: "a first version with accounts, bookings and notifications. With payments and administration, from 8,000 EUR." },
-        { title: "Larger system, from 7,000 EUR", detail: "several user roles, connections to existing systems and reports." },
+        { title: "Internal tool", detail: "sign-in, a database and 3–5 screens for one process, such as work orders." },
+        { title: "App installed from the browser", detail: "accounts, a calendar and bookings, with no app stores." },
+        { title: "Client portal", detail: "customer accounts, status tracking, files and messages." },
+        { title: "iPhone and Android app", detail: "a first version with accounts, bookings and notifications. Payments and administration add to the scope." },
+        { title: "Larger system", detail: "several user roles, connections to existing systems and reports." },
       ] },
-      { title: "AI and automation: from 350 EUR", paragraphs: [
+      { title: "What does the price of AI and automation depend on?", paragraphs: [
         "If one rule can describe the job, ordinary automation is enough and you don't need AI. AI makes sense when someone has to read text, such as an email or an invoice. The price then also covers tests on your own examples and a step where a person approves the result.",
       ], solutions: [
-        { title: "Simple automation, from 350 EUR", detail: "two connected tools, such as a form that fills a spreadsheet and sends an email." },
-        { title: "Website chat assistant, from 900 EUR", detail: "answers from your FAQ and price list and hands the conversation to a person." },
-        { title: "Workflow with an AI step, from 1,200 EUR", detail: "AI reads, sorts or drafts, and a person approves." },
-        { title: "Assistant connected to your systems, from 2,000 EUR", detail: "books, checks orders or writes to your CRM. A phone assistant starts at 2,500 EUR." },
-        { title: "Connected workflows, from 3,000 EUR", detail: "one process across several systems, with monitoring." },
-        { title: "Private AI and document processing, on request", detail: "the price depends on the documents, the equipment and where the data may be kept." },
+        { title: "Simple automation", detail: "two connected tools, such as a form that fills a spreadsheet and sends an email." },
+        { title: "Website chat assistant", detail: "answers from your FAQ and price list and hands the conversation to a person." },
+        { title: "Workflow with an AI step", detail: "AI reads, sorts or drafts, and a person approves." },
+        { title: "Assistant connected to your systems", detail: "books, checks orders or writes to your CRM, in chat or on the phone." },
+        { title: "Connected workflows", detail: "one process across several systems, with monitoring." },
+        { title: "Private AI and document processing", detail: "depends on the documents, the equipment and where the data may be kept." },
       ] },
       { title: "Why do quotes differ so much?", paragraphs: [
-        "In Serbia you can find a website for much less. One review of eight public packages from four local agencies, from March 2026, gives a range from 50 to over 750 EUR, with a median around 280 EUR. For mobile apps, the business portal Biznis.rs gave an average range of 4,000 to 30,000 EUR in early 2023.",
-        "A cheap package is often a ready-made theme filled with your details. If people only need to find you and call, that can be a good choice. Our price starts higher because we design and code for your business and test the result before launch.",
+        "Published prices in Serbia vary widely. One review of eight public packages from four local agencies, from March 2026, gives a range from 50 to over 750 EUR, with a median around 280 EUR. For mobile apps, the business portal Biznis.rs gave an average range of 4,000 to 30,000 EUR in early 2023.",
+        "A cheap package is often a ready-made theme filled with your details. If people only need to find you and call, that can be a good choice. Our quote is higher than such a package because we design and code for your business and test the result before launch.",
         "For companies in the EU the comparison is different. IT freelancers in Germany, Austria and Switzerland charge 103 EUR an hour on average in 2026, according to a freelancermap survey. When you compare quotes, ask for the same scope in each: pages or screens, languages, integrations, testing and who maintains the result.",
       ] },
       { title: "What do you pay for after launch?", paragraphs: [

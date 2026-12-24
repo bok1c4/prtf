@@ -322,12 +322,12 @@ for (const language of ["sr", "en"] as const) {
     const copy = sr ? {
       open: "Simuliraj promenu obima", now: "Avans u prvoj verziji", later: "Avans posle objave", initial: "Prvobitni plan",
       scope: "Šta ulazi u prvu verziju", original: "Dogovorena prva verzija", selected: "Prva objava po izabranom planu",
-      baseCost: "2.000 EUR", increasedCost: "2.600 EUR", baseTime: "2 nedelje", increasedTime: "3 nedelje",
+      baseCost: "60 sati", increasedCost: "78 sati", baseTime: "2 nedelje", increasedTime: "3 nedelje",
       breakdown: "Odakle dolazi dodatak", deferred: /Avans se procenjuje i zakazuje kao druga isporuka/,
     } : {
       open: "Simulate a scope change", now: "Deposit in the first release", later: "Deposit after launch", initial: "Original plan",
       scope: "What ships in the first release", original: "Agreed first release", selected: "First release under the selected plan",
-      baseCost: "2,000 EUR", increasedCost: "2,600 EUR", baseTime: "2 weeks", increasedTime: "3 weeks",
+      baseCost: "60 hours", increasedCost: "78 hours", baseTime: "2 weeks", increasedTime: "3 weeks",
       breakdown: "What the extra work covers", deferred: /Deposits are estimated and scheduled as a second release/,
     };
     await page.setViewportSize({ width, height: 800 });
@@ -346,7 +346,7 @@ for (const language of ["sr", "en"] as const) {
     await expect(original.getByText(copy.baseCost, { exact: true })).toBeVisible();
     await expect(estimate.getByText(copy.increasedCost, { exact: true })).toBeVisible();
     await expect(estimate.getByText(copy.increasedTime, { exact: true })).toBeVisible();
-    await expect(estimate.getByText(/\+600 EUR/)).toBeVisible();
+    await expect(estimate.getByText(/\+18 (sati|hours)/)).toBeVisible();
     await expect(panel.getByRole("heading", { name: copy.breakdown })).toBeVisible();
     await panel.getByRole("button", { name: copy.later }).click();
     await expect(estimate.getByText(copy.baseCost, { exact: true })).toBeVisible();
