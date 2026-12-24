@@ -19,7 +19,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "For a shared iOS and Android app, we can use React Native and Expo, the device camera and SQLite for local drafts. We test interrupted uploads, retries and two devices editing the same order on real phones. If people mostly work in a browser, we check whether an installable progressive web app covers what they need.",
       ] },
     ],
-    sourceLabels: ["Square Appointments — online booking", "Astro — pages", "Next.js — server API", "Odoo — field service worksheets", "Expo — camera", "Expo — local SQLite database", "MDN — progressive web apps"],
+    sourceLabels: ["Square Appointments: online booking", "Astro: pages", "Next.js: server API", "Odoo: field service worksheets", "Expo: camera", "Expo: local SQLite database", "MDN: progressive web apps"],
   },
   "ai-u-svakodnevnom-radu": {
     category: "AI and automation",
@@ -57,7 +57,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Odoo Copilot", href: "/projects/odoo-copilot", detail: "The project page and its current phase." },
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
-    sourceLabels: ["Open WebUI — answering from documents", "Anthropic — Claude Messages API", "OpenAI — structured model outputs"],
+    sourceLabels: ["Open WebUI: answering from documents", "Anthropic: Claude Messages API", "OpenAI: structured model outputs"],
   },
   "privatni-ai": {
     category: "AI and automation",
@@ -77,7 +77,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "If data must stay within the company network, we pick a model and supporting services that can run there. For a private cloud or rented GPU, we agree on location, access, retention and deletion. We make the hardware purchase decision after measuring a real workload.",
       ] },
     ],
-    sourceLabels: ["Ollama — embeddings and retrieval", "Open WebUI — connect a local model", "Open WebUI — offline operation", "Apple Mac mini — specifications", "Runpod — GPU availability after shutdown"],
+    sourceLabels: ["Ollama: embeddings and retrieval", "Open WebUI: connect a local model", "Open WebUI: offline operation", "Apple Mac mini: specifications", "Runpod: GPU availability after shutdown"],
   },
   "online-naplata": {
     category: "Payments",
@@ -99,12 +99,12 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "In the educational checkout, we issue a request with an amount and a deadline. The application checks confirmations and matches the payment to the order. Before going live, we agree how to handle wrong amounts, late payments and merchant records. Spending keys stay separate from the payment tracking system.",
       ] },
     ],
-    sourceLabels: ["Stripe — payment links", "NBS — IPS at online stores", "NBS — paying bills with an IPS QR code", "Stripe Checkout — order fulfillment", "Stripe — availability by country"],
+    sourceLabels: ["Stripe: payment links", "NBS: IPS at online stores", "NBS: paying bills with an IPS QR code", "Stripe Checkout: order fulfillment", "Stripe: availability by country"],
   },
   "od-koda-do-produkcije": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "How does a service reach production safely?",
-    description: "The path from a code change to the user: frontend, backend and database, monolith and microservices, checks, gradual release and rollback.",
+    description: "The path from a code change to the user: monolith and microservices, checks, gradual release and rollback, with system diagrams.",
     sections: [
       { title: "What exactly do we deploy?", paragraphs: [
         "Take a portal for a computer repair shop: the customer follows the repair and the technician manages work orders. To the user it is one app, but we deploy several parts that behave differently.",
@@ -118,8 +118,9 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "Nobody copies files to a server by hand. Every change takes the same path, so we know who changed what, what was checked and which version is running.",
         "We build the package once, and that same package goes to the trial environment and to production. If we built it again for production, we would release something we had not tested.",
       ] },
-      { title: "Monoliths and microservices are deployed differently", paragraphs: [
+      { title: "Monoliths and microservices are deployed differently", systems: ["monolith", "microservices"], paragraphs: [
         "A monolith is one application and one release. Microservices are several small applications released separately. For most smaller companies we start with a monolith, because one thing is easier to release and monitor.",
+        "The diagrams below show the same computer repair portal built both ways.",
       ], solutions: [
         { title: "Releasing a monolith", detail: "one package and one order of steps. A fault in reports can bring down work orders too, so we run at least two copies and replace them one at a time." },
         { title: "Releasing microservices", detail: "each service has its own package and pace. The old and new versions therefore have to understand each other for a while, and contract tests between services check that." },
@@ -130,7 +131,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "We split a database change into small steps. First we add the new column, then release code that writes to both the old and the new one, copy the existing data and check it. We delete the old column only when nothing reads it any more.",
         "That way we can return to the previous version of the app at any moment. Before a larger change we make a backup and try restoring it.",
       ] },
-      { title: "How do we release without a big risk?", paragraphs: [
+      { title: "How do we release without a big risk?", systems: ["canary"], paragraphs: [
         "A small share of traffic gets the new version first. We compare errors and speed with the old version and then raise the share. If the numbers get worse, traffic goes back to the old version.",
         "For a small site this can be simpler: two versions side by side, and a switch once the new one passes its check.",
       ], solutions: [
@@ -152,12 +153,12 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "Only that step has the key for releases, and it does not run the site's code. If a library were malicious, it would not find the production key in the steps where it runs.",
       ] },
     ],
-    sourceLabels: ["Google SRE — canary releases", "Martin Fowler — parallel change", "Kubernetes — rolling updates", "GitHub — secure use of Actions"],
+    sourceLabels: ["Google SRE: canary releases", "Martin Fowler: parallel change", "Kubernetes: rolling updates", "GitHub: secure use of Actions"],
   },
   "nadzor-i-oporavak-servisa": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "How do we know a service still works after five days?",
-    description: "Monitoring, logs, health checks and automatic recovery, with the faults that appear only once a system has run for days.",
+    description: "Monitoring, logs, health checks, backups and automatic recovery, with the faults that appear only once a system has run for days.",
     sections: [
       { title: "What breaks only after a few days?", paragraphs: [
         "An app that works on release day can stop later without a single code change. Usually something is slowly running out or expiring.",
@@ -168,7 +169,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "A certificate or access expires", detail: "renewal is automatic, and an alert arrives weeks earlier." },
         { title: "The job queue grows", detail: "new jobs arrive faster than they are processed. We track the age of the oldest job." },
       ] },
-      { title: "What do we measure?", paragraphs: [
+      { title: "What do we measure?", systems: ["observability"], paragraphs: [
         "We start with four things a user feels: how long they wait, how many requests there are, how many fail and how close the system is to its limit.",
         "To that we add a number that matters to the business. If a shop usually gets an order every ten minutes and none for two hours, something is wrong even when every server looks healthy.",
       ], solutions: [
@@ -197,15 +198,15 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "We send an alert when a user has a problem or soon will, and when someone can do something about it. The rest waits for the morning review. If the phone rings for every small thing, people stop looking at it.",
         "At least one check comes from outside, from another network. When a whole server is down, it cannot report that itself.",
       ] },
-      { title: "The checks we repeat", paragraphs: [
+      { title: "The checks we repeat", systems: ["backup"], paragraphs: [
         "Once a month we restore the database from a backup to a separate place and measure how long it takes. From time to time we deliberately stop one copy of a service and see whether a user would notice.",
         "After every serious fault we write down what happened and add a test or an alert that would catch it earlier next time.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · Simulation of a slow database and recovery" } },
     ],
-    sourceLabels: ["Google SRE — the four golden signals", "Kubernetes — health probes", "OpenTelemetry — metrics, logs and traces", "OWASP — what to log", "PostgreSQL — backup and restore"],
+    sourceLabels: ["Google SRE: the four golden signals", "Kubernetes: health probes", "OpenTelemetry: metrics, logs and traces", "OWASP: what to log", "PostgreSQL: backup and restore"],
   },
   "kako-prepoznati-napad": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "How do we detect and stop an attack?",
     description: "DDoS, password guessing, API abuse and a stolen key: how they show, what reacts automatically and where detection models help.",
     sections: [
@@ -213,7 +214,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "What is not public is easiest to defend. Only the site and the API are on the internet; the database, administration and monitoring stay in a private network.",
         "Each service gets only the permissions it needs. If someone takes over the email service, that must not give them the customer database.",
       ] },
-      { title: "DDoS: when traffic floods a service", paragraphs: [
+      { title: "DDoS: when traffic floods a service", systems: ["defense"], paragraphs: [
         "In a DDoS attack many computers send requests at once so that real users cannot get in. A large attack fills the connection before it reaches your app, so code alone cannot stop it.",
       ], solutions: [
         { title: "Protection in front of the server", detail: "traffic first passes through a network that filters attacks. Cloudflare includes this on all plans, the free one too." },
@@ -231,7 +232,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "A stolen key", detail: "a known key works from a new place or at an unusual time. So keys have few permissions and an expiry date, and can be revoked at once." },
         { title: "A malicious library", detail: "code we did not write sends data out. We lock versions, check them and limit where a service may connect." },
       ] },
-      { title: "Rules or a detection model?", flow: ["Logs and metrics", "Rules for known attacks", "A model for deviations", "Risk score", "Block or human review"], paragraphs: [
+      { title: "Rules or a detection model?", systems: ["detection"], flow: ["Logs and metrics", "Rules for known attacks", "A model for deviations", "Risk score", "Block or human review"], paragraphs: [
         "We start with rules, because they are easy to explain and check. For example: 20 failed sign-ins on one account in five minutes slow down sign-in and send an alert.",
         "A model makes sense once we know what an ordinary day looks like and have enough data. It can then notice a deviation we did not predict, such as an account that normally downloads ten documents a day and today two thousand. Unusual does not always mean an attack: it may be the end of the month in accounting.",
         "So a model first runs in the shadow. We record what it would report, compare that with real events, and measure how many attacks it misses and how often it raises a false alarm. A trap is often simpler: a fake key that nobody uses, so every attempt is suspicious.",
@@ -252,10 +253,10 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "Attacks change, so this does not give complete safety. The aim is to make an attack harder, see it earlier and keep the damage small.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before going live" } },
     ],
-    sourceLabels: ["Cloudflare — DDoS protection", "OWASP — preventing credential stuffing", "OWASP API Security — access to other users' data", "OWASP Top 10 — logging and alerting", "GDPR, Article 33 — notifying a data breach"],
+    sourceLabels: ["Cloudflare: DDoS protection", "OWASP: preventing credential stuffing", "OWASP API Security: access to other users' data", "OWASP Top 10: logging and alerting", "GDPR, Article 33: notifying a data breach"],
   },
   "digitalna-privatnost": {
-    category: "Privacy and infrastructure",
+    category: "Privacy",
     title: "Virtual machines, private communication and a Monero node",
     description: "What we can set up on your equipment: separate Linux and Windows machines, access through VPN and Tor, private communication and a Monero node.",
     sections: [
@@ -288,10 +289,10 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "We use the same principle in software work: the part that displays information can be separate from the part authorized to act. When reducing dependence on a provider, we compare self-managed and federated options by who maintains them, who has access and how data can be moved or restored after a failure.",
       ] },
     ],
-    sourceLabels: ["GrapheneOS — device support and security", "SimpleX — user guide", "XMPP Standards Foundation — OMEMO", "Whonix — Gateway and Workstation", "Tor Project — using Tor with a VPN", "Monero — offline signing and view-only wallets", "Monero — remote nodes", "Tor Project — traffic visibility with Tor and HTTPS", "Mullvad — example of what happens when a VPN disconnects", "Monero — what a full node does", "Monero — what a view-only wallet can see", "SimpleX — private message routing", "SimpleX — migrating data to a new device", "XMPP Standards Foundation — Message Archive Management (MAM)", "GrapheneOS — isolated user profiles", "GrapheneOS — access to files and contacts", "Whonix — risks of combining Tor and tunnels", "cloud-init — configuring a Linux machine on first boot", "Microsoft — PowerShell scripting", "Monero — pruning a node"],
+    sourceLabels: ["GrapheneOS: device support and security", "SimpleX: user guide", "XMPP Standards Foundation: OMEMO", "Whonix: Gateway and Workstation", "Tor Project: using Tor with a VPN", "Monero: offline signing and view-only wallets", "Monero: remote nodes", "Tor Project: traffic visibility with Tor and HTTPS", "Mullvad: example of what happens when a VPN disconnects", "Monero: what a full node does", "Monero: what a view-only wallet can see", "SimpleX: private message routing", "SimpleX: migrating data to a new device", "XMPP Standards Foundation: Message Archive Management (MAM)", "GrapheneOS: isolated user profiles", "GrapheneOS: access to files and contacts", "Whonix: risks of combining Tor and tunnels", "cloud-init: configuring a Linux machine on first boot", "Microsoft: PowerShell scripting", "Monero: pruning a node"],
   },
   "monolit-ili-mikroservisi": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "Monolith or microservices? What happens when something fails?",
     description: "Compare two architectures for a computer repair portal. Simulate a slow database query or a worker crash and follow orders, notifications and recovery.",
     sections: [
@@ -320,9 +321,9 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
     ],
   },
   "provera-pre-produkcije": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "What do we check before going live?",
-    description: "Testing, security review, deployment and preparing for maintenance.",
+    description: "What we test, which security checks we run and how we prepare the release and maintenance, with simulations of a slow database and a failing outside service.",
     sections: [
       { title: "Features and integrations", paragraphs: ["Unit tests cover business rules, including calculations and status changes. Integration tests exercise the database, payments and external systems. We check important workflows and accessibility in the browser, and use a staging environment for acceptance testing with the people who will use the system."] },
       { title: "Access, failures and recovery", paragraphs: ["A security review covers roles, secrets, configuration, dependencies and event logging. We use OWASP ASVS to select relevant checks for the scope. For release we agree on monitoring, expected load, rollback and a backup restoration drill."] },
@@ -345,7 +346,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Evals", href: "/projects/evals", detail: "How the shared tool works." },
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
-    sourceLabels: ["OWASP ASVS", "PostgreSQL — reading an execution plan"],
+    sourceLabels: ["OWASP ASVS", "PostgreSQL: reading an execution plan"],
     projectLabel: "Examples of published evaluations",
   },
   "od-brenda-do-objave": {
@@ -408,7 +409,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "If you don't know what you need yet, the first call of up to an hour is free. After it you get the scope and price in a written quote.",
       ] },
     ],
-    sourceLabels: ["Website prices in Serbia, March 2026", "Biznis.rs — mobile app prices in Serbia, 2023 (in Serbian)", "freelancermap — IT freelance rates, 2026", "Apple — developer membership", "Google Play — developer registration"],
+    sourceLabels: ["Website prices in Serbia, March 2026", "Biznis.rs: mobile app prices in Serbia, 2023 (in Serbian)", "freelancermap: IT freelance rates, 2026", "Apple: developer membership", "Google Play: developer registration"],
   },
   "n8n-ai-workflow": {
     category: "AI and automation",
@@ -445,7 +446,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Doc Intake", href: "/projects/doc-intake", detail: "The project page and its current phase." },
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Related · How my projects work together" } },
     ],
-    sourceLabels: ["n8n — integrations and data processing", "n8n — extracting structured data from text", "n8n — scheduling a workflow", "n8n — reading CSV and XLSX files", "n8n — calling existing APIs", "n8n — code inside a workflow", "Make — scheduling automation", "Microsoft — approvals in Power Automate"],
+    sourceLabels: ["n8n: integrations and data processing", "n8n: extracting structured data from text", "n8n: scheduling a workflow", "n8n: reading CSV and XLSX files", "n8n: calling existing APIs", "n8n: code inside a workflow", "Make: scheduling automation", "Microsoft: approvals in Power Automate"],
   },
   "github-pr-analiza": {
     category: "AI and automation",
@@ -473,10 +474,10 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "The same order suits code review or document processing in a company: free rules first, then the more expensive check, with a reason for every verdict and a person making the decision.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before release" } },
     ],
-    sourceLabels: ["Scout — documentation and source code", "GitHub — about pull requests"],
+    sourceLabels: ["Scout: documentation and source code", "GitHub: about pull requests"],
   },
   "vpn-provera-prekida": {
-    category: "Privacy and infrastructure",
+    category: "Privacy",
     title: "Does your VPN still protect you when the connection drops?",
     description: "How we check that traffic from a computer and its virtual machines stops when the VPN tunnel fails, instead of carrying on around it.",
     sections: [
@@ -508,10 +509,10 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "So we first ask who you are protecting the data from. Sometimes Tor is enough, sometimes a VPN, and sometimes the answer is a machine with no network. You end up with a list of tests and results that you can repeat after every major change.",
       ], relatedArticle: { slug: "digitalna-privatnost", label: "Related · Virtual machines, private communication and a Monero node" } },
     ],
-    sourceLabels: ["Mullvad — kill switch, lockdown and firewall rules", "Mullvad — known leaks by system", "libvirt — tying a network to one exit device", "Whonix — combining a VPN and Tor"],
+    sourceLabels: ["Mullvad: kill switch, lockdown and firewall rules", "Mullvad: known leaks by system", "libvirt: tying a network to one exit device", "Whonix: combining a VPN and Tor"],
   },
   "prenos-podataka-bez-rupa": {
-    category: "Privacy and infrastructure",
+    category: "Infrastructure and DevOps",
     title: "How do we move data without gaps or duplicates?",
     description: "How a long job continues after an interruption and how another system receives every change, using an online shop as the example.",
     sections: [
@@ -539,7 +540,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "Small volumes often do not need this. If a nightly copy takes a minute and nobody is waiting for fresh data, a simple copy is the better choice.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · What we check before release" } },
     ],
-    sourceLabels: ["PostgreSQL — advisory locks and locking", "PostgreSQL — insert or update in one step", "Microservices.io — repeated messages and an idempotent receiver", "Debezium — changes, deletions and the starting snapshot from PostgreSQL"],
+    sourceLabels: ["PostgreSQL: advisory locks and locking", "PostgreSQL: insert or update in one step", "Microservices.io: repeated messages and an idempotent receiver", "Debezium: changes, deletions and the starting snapshot from PostgreSQL"],
   },
   "kako-projekti-rade-zajedno": {
     category: "AI and automation",
@@ -582,7 +583,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "Then collect about twenty real examples and check the results before the tool gets access to live data. That small set later serves to check every new version.",
       ], relatedArticle: { slug: "n8n-ai-workflow", label: "Related · What can we automate?" } },
     ],
-    sourceLabels: ["portfolio-workspace — the whole project on GitHub", "Architecture — diagrams and data flow", "Decisions — what was chosen and why", "Contracts — what the parts exchange"],
+    sourceLabels: ["portfolio-workspace: the whole project on GitHub", "Architecture: diagrams and data flow", "Decisions: what was chosen and why", "Contracts: what the parts exchange"],
   },
   "besplatan-ai-pretplata-ili-api": {
     category: "AI and automation",
@@ -636,7 +637,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "A local model", detail: "the data has to stay with you. Plan for equipment and maintenance." },
       ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
     ],
-    sourceLabels: ["Cloudflare Workers AI — free daily quota and prices", "OpenRouter — limits of free models", "OpenAI — how data is used", "OpenAI — ChatGPT Plus", "OpenAI — separate billing for ChatGPT and the API", "Anthropic — Claude Pro", "Google — Gemini API terms", "Our trial — all test results", "Our trial — what was changed after reading results"],
+    sourceLabels: ["Cloudflare Workers AI: free daily quota and prices", "OpenRouter: limits of free models", "OpenAI: how data is used", "OpenAI: ChatGPT Plus", "OpenAI: separate billing for ChatGPT and the API", "Anthropic: Claude Pro", "Google: Gemini API terms", "Our trial: all test results", "Our trial: what was changed after reading results"],
   },
 };
 

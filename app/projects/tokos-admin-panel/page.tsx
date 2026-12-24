@@ -3,17 +3,13 @@ import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { pageAlternates } from "@/data/locale";
 import SmartLink from "@/components/ui/SmartLink";
 import Diagrams from "@/components/workspace/Diagrams";
 import { tokos } from "@/data/tokos";
 import { renderMarkdown } from "@/lib/workspace/markdown";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: tokos.name,
-  description: tokos.purpose,
-  alternates: pageAlternates(`/projects/${tokos.slug}`, "en"),
-};
+export const metadata: Metadata = pageMetadata({ title: tokos.name, description: tokos.purpose, path: `/projects/${tokos.slug}`, language: "en" });
 
 const render = (text: string) =>
   renderMarkdown(text, { file: "tokos.md", commit: "", addresses: new Map(), knownIds: new Set(), exists: () => false });

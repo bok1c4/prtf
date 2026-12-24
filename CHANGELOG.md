@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24
+
+At the owner's request: animations in the manner of the studio's site, better typography and look, SEO, and system diagrams in the blog. Follows amendment S-23 of the workspace's spec, approved by the owner today (`bok1c4/portfolio-workspace` pull request 413).
+
+- Blog, system diagrams: seven drawn diagrams in both languages in the three infrastructure articles: a monolith in production, the same portal as microservices, a gradual release, signals and recovery, backups, what is public and what is not, and how unusual behaviour is detected. Each is a made-up example and says so; every numbered box has its step as text under the drawing, so nothing is said by the drawing alone.
+- Blog, reading: an article shows its author, date and reading time, a list of its sections that marks the one being read, numbered steps, and the previous and next article at its end. Running text is set in Hanken Grotesk, kept in `app/fonts/` (the first bundled font for running text; before, the visitor's system font).
+- Blog, text: the topic "Privacy and infrastructure" is split into "Infrastructure and DevOps" and "Privacy", three descriptions say what the article holds, the blog's introduction says what the reader gets, and source names use a colon in place of a dash.
+- Motion: a page arrives with a short entrance, the home page's parts follow one another, a section below the first screen appears when it is scrolled to, a card is lit under the pointer, and a line under the top bar shows how far down the page the reader is. None of it runs for a visitor who asked for less motion or in print, and without scripts nothing is hidden.
+- SEO: every page has its own title, description, address and share image for a link's preview (before, the blog, the CVs and the projects showed the site's), each page in two languages names a default language, an article says when it was written, and the site, the blog and each article describe themselves as structured data.
+- Fixed: in the booking example of the article on sites and apps, a gap was applied a moment late, so the panel grew after a tab was opened.
+
 ## 2026-12-23
 
 - Blog, privacy and infrastructure: three new articles in both languages, at the owner's request: how a service reaches production (frontend, backend, database, monolith and microservices, gradual release), how it is monitored and recovers on its own, and how attacks are detected and stopped, DDoS and detection models included. They come first in the topic; the Monero and virtual machine article moved after them.

@@ -16,6 +16,7 @@ import InvoiceWorkflow from "@/components/architecture/InvoiceWorkflow";
 import CalendarReminderWorkflow from "@/components/architecture/CalendarReminderWorkflow";
 import InventoryIntegration from "@/components/architecture/InventoryIntegration";
 import PullRequestReview from "@/components/architecture/PullRequestReview";
+import SystemDiagram from "@/components/architecture/SystemDiagram";
 import TechnologyLogos, { articleTechnologies } from "@/components/TechnologyLogos";
 import { englishArchitecture } from "@/data/architecture/en";
 import { paymentArchitecture } from "@/data/architecture/payments";
@@ -23,9 +24,22 @@ import { reliabilityArchitecture } from "@/data/architecture/reliability";
 import { serbianArchitecture } from "@/data/architecture/sr";
 import SmartLink from "@/components/ui/SmartLink";
 import { englishJournal } from "@/data/journal-en";
-import { localizedPath, pageAlternates, type Language } from "@/data/locale";
-import { journal, journalUpdated } from "@/data/journal";
+import { localizedPath, type Language } from "@/data/locale";
+import { journal, journalPublished, journalUpdated } from "@/data/journal";
 import { personal, SITE } from "@/data";
+import { readingMinutes, sectionId } from "@/lib/reading";
+import { pageMetadata } from "@/lib/seo";
+
+const MONTHS = {
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  sr: ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"],
+};
+
+/** The date of the last change, written out in the page's language. */
+function writtenDate(language: Language) {
+  const [year, month, day] = journalUpdated.split("-").map(Number);
+  return language === "sr" ? `${day}. ${MONTHS.sr[month - 1]} ${year}.` : `${MONTHS.en[month - 1]} ${day}, ${year}`;
+}
 
 function articleFor(slug: string, language: Language) {
   const article = (language === "sr" ? journal : englishJournal).find((entry) => entry.slug === slug);
@@ -35,19 +49,23 @@ function articleFor(slug: string, language: Language) {
 
 export function blogArticleMetadata(slug: string, language: Language): Metadata {
   const article = articleFor(slug, language);
-  const path = `/blog/${slug}`;
   return {
-    title: article.title,
-    description: article.description,
-    alternates: pageAlternates(path, language),
-    openGraph: { type: "article", url: localizedPath(language, path), title: article.title, description: article.description,
-      authors: [SITE.url], locale: language === "sr" ? "sr_RS" : "en_US", publishedTime: journalUpdated },
+    ...pageMetadata({
+      title: article.title, description: article.description, path: `/blog/${slug}`, language,
+      article: { published: journalPublished, modified: journalUpdated, section: article.category },
+    }),
+    authors: [{ name: personal.name, url: SITE.url }],
   };
 }
 
 export default function BlogArticle({ slug, language }: { slug: string; language: Language }) {
   const article = articleFor(slug, language);
   const sr = language === "sr";
+  const all = sr ? journal : englishJournal;
+  const at = all.indexOf(article);
+  const around = [all[at - 1], all[at + 1]].filter(Boolean);
+  const minutes = readingMinutes(article);
+  const address = `${SITE.url}${localizedPath(language, `/blog/${slug}`)}`;
   const tools = articleTechnologies[slug];
   const architecture = {
     ...(sr ? serbianArchitecture : englishArchitecture),
@@ -59,10 +77,25 @@ export default function BlogArticle({ slug, language }: { slug: string; language
     "@type": "BlogPosting",
     headline: article.title,
     description: article.description,
-    datePublished: journalUpdated,
+    datePublished: journalPublished,
+    dateModified: journalUpdated,
     inLanguage: sr ? "sr-Latn" : "en",
-    mainEntityOfPage: `${SITE.url}${localizedPath(language, `/blog/${slug}`)}`,
+    url: address,
+    mainEntityOfPage: address,
+    image: `${SITE.url}/opengraph-image`,
+    articleSection: article.category,
+    timeRequired: `PT${minutes}M`,
     author: { "@type": "Person", name: personal.name, url: SITE.url },
+    publisher: { "@type": "Person", name: personal.name, url: SITE.url },
+  };
+  const trail = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: personal.name, item: `${SITE.url}${sr ? "/sr" : ""}` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}${localizedPath(language, "/blog")}` },
+      { "@type": "ListItem", position: 3, name: article.title, item: address },
+    ],
   };
   return (
     <article lang={sr ? "sr-Latn" : "en"} className="journal-shell journal-article">
@@ -70,19 +103,30 @@ export default function BlogArticle({ slug, language }: { slug: string; language
       <header className="journal-intro">
         <p className="eyebrow">{article.category}</p>
         <h1>{article.title}</h1>
-        <p>{article.description}</p>
-        <p className="journal-aside">{personal.name} · <time dateTime={journalUpdated}>{sr ? "22. decembar 2026." : "December 22, 2026"}</time></p>
+        <p className="journal-lead">{article.description}</p>
+        <p className="journal-meta">
+          <span>{personal.name}</span>
+          <time dateTime={journalUpdated}>{writtenDate(language)}</time>
+          <span>{sr ? `${minutes} min čitanja` : `${minutes} min read`}</span>
+        </p>
         {tools && <TechnologyLogos language={language} ids={tools} />}
       </header>
+      <div className="article-grid">
+      <nav className="article-toc" aria-label={sr ? "U ovom tekstu" : "In this article"}>
+        <p aria-hidden="true">{sr ? "U ovom tekstu" : "In this article"}</p>
+        <ol>
+          {article.sections.map((section) => <li key={section.title}><a href={`#${sectionId(section)}`}>{section.title}</a></li>)}
+        </ol>
+      </nav>
       <div className="journal-body">
         {article.sections.map((section) => (
-          <section key={section.title} id={section.architectureComparison ? "architecture-comparison" : section.architecture ? `architecture-${section.architecture}` : undefined}>
+          <section key={section.title} id={sectionId(section)}>
             <h2>{section.title}</h2>
             {section.flow && !section.architecture && (
               <figure className="journal-flow">
                 <figcaption>{sr ? "Kako izgleda u radu" : "How it works"}</figcaption>
                 <ol>
-                  {section.flow.map((step) => <li key={step}>{step}</li>)}
+                  {section.flow.map((step, i) => <li key={step} style={{ ["--i" as string]: i }}>{step}</li>)}
                 </ol>
               </figure>
             )}
@@ -109,6 +153,7 @@ export default function BlogArticle({ slug, language }: { slug: string; language
             {section.calendarReminderWorkflow && <CalendarReminderWorkflow language={language} />}
             {section.inventoryIntegration && <InventoryIntegration language={language} />}
             {section.pullRequestReview && <PullRequestReview language={language} />}
+            {section.systems?.map((id) => <SystemDiagram key={id} id={id} language={language} />)}
             {section.relatedArticle && (
               <SmartLink className="editorial-secondary" href={localizedPath(language, `/blog/${section.relatedArticle.slug}`)}>
                 {section.relatedArticle.label}
@@ -117,7 +162,7 @@ export default function BlogArticle({ slug, language }: { slug: string; language
           </section>
         ))}
         {article.sources && (
-          <section>
+          <section className="journal-sources" id={sr ? "izvori" : "sources"}>
             <h2>{sr ? "Izvori" : "Sources"}</h2>
             <ul>{article.sources.map((source) => (
               <li key={source.url}><SmartLink href={source.url} external>{source.label}</SmartLink></li>
@@ -131,8 +176,20 @@ export default function BlogArticle({ slug, language }: { slug: string; language
             <SmartLink className="editorial-button" href={new URL(sr ? "/sr/book/" : "/en/book/", kibnetUrl).href}>{sr ? "Zakažite razgovor sa studiom" : "Book a call with the studio"}</SmartLink>
           </aside>
         )}
+        {around.length > 0 && (
+          <nav className="article-next" aria-label={sr ? "Sledeći tekstovi" : "More articles"}>
+            {around.map((other) => (
+              <SmartLink key={other.slug} className="editorial-card article-card" href={localizedPath(language, `/blog/${other.slug}`)}>
+                <p className="eyebrow">{other.category}</p>
+                <h3>{other.title}</h3>
+                <span className="card-arrow" aria-hidden="true">→</span>
+              </SmartLink>
+            ))}
+          </nav>
+        )}
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, trail]).replace(/</g, "\\u003c") }} />
     </article>
   );
 }

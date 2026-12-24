@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import RetiredProject from "@/components/RetiredProject";
 import SmartLink from "@/components/ui/SmartLink";
 import { systemArticle } from "@/data/journal";
-import { pageAlternates } from "@/data/locale";
 import { projectGroups } from "@/data/projects-sr";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Projekti", alternates: pageAlternates("/projects", "sr") };
+export const metadata: Metadata = pageMetadata({
+  title: "Projekti",
+  description: "Projekti po problemima koje rešavaju: od obrade dokumenata i pouzdanog AI-ja do privatnosti i digitalnih proizvoda.",
+  path: "/projects",
+  language: "sr",
+});
 
 export default function ProjectsPage() {
   return (

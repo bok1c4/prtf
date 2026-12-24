@@ -9,7 +9,7 @@ Built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS v4, an
 | English | Serbian | Content |
 | --- | --- | --- |
 | `/` | `/sr` | Introduction and links |
-| `/blog` | `/sr/blog` | Articles with interactive examples |
+| `/blog` | `/sr/blog` | Articles with interactive examples and system diagrams |
 | `/projects` | `/sr/projects` | Projects by category, with documents and eval results |
 | `/resume` | `/sr/resume` | Five CVs: main, systems, backend, full-stack and web |
 | `/privacy` | `/sr/privacy` | What the site records about a visit |

@@ -6,6 +6,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { PAGE_KINDS } from "../support/page-kinds";
 
+// Measured at rest: an entrance in progress moves the page under a measurement,
+// and what it has not shown yet would be skipped by a check of colours.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 
 const WCAG_22_AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"];
 

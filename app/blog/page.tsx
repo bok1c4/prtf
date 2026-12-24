@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import BlogIndex from "@/components/BlogIndex";
-import { pageAlternates } from "@/data/locale";
+import { pageMetadata } from "@/lib/seo";
 
 const language = "en";
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Business Software and AI Blog",
-  description: "Business software, private AI and notes from practice.",
-  alternates: pageAlternates("/blog", language),
-};
+  description: "Practical articles on business software, private AI, payments and infrastructure, with worked examples and system diagrams.",
+  path: "/blog",
+  language,
+});
 
 export default function BlogPage() { return <BlogIndex language={language} />; }

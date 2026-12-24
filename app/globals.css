@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Where the light on the home page sits; registered so it can ease. */
+@property --gx { syntax: "<percentage>"; inherits: true; initial-value: 15%; }
+@property --gy { syntax: "<percentage>"; inherits: true; initial-value: 22%; }
+
 /* The portfolio uses a shared neon palette. Gruvbox utilities are retained
    for syntax and status colors in project documentation. */
 @theme inline {
@@ -35,8 +39,10 @@
   --color-gb-bg4: var(--gb-bg4);
   --color-gb-fg0: var(--gb-fg0);
 
+  /* Hanken Grotesk comes as two files (app/layout.tsx): a letter the first
+     lacks, such as "č", is taken from the second. */
   --font-sans:
-    "Segoe UI", system-ui, sans-serif;
+    var(--font-hanken), var(--font-hanken-ext), "Segoe UI", system-ui, sans-serif;
   --font-mono:
     var(--font-jetbrains), ui-monospace, "Cascadia Code", Consolas,
     "Liberation Mono", monospace;
@@ -81,12 +87,15 @@
   --success: var(--gb-green);
   --warning: var(--gb-orange);
   --error: var(--gb-red);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* The top bar stays in view, so a link to a heading stops below it. */
+    scroll-padding-top: 5.5rem;
     scrollbar-color: var(--line-strong) var(--canvas);
     scrollbar-width: thin;
   }
@@ -95,7 +104,7 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -406,7 +415,14 @@
 @media (max-width: 640px) { .diagram-toolbar .diagram-hint { display: none; } .diagram-toolbar .diagram-tool:last-child { margin-left: auto; } }
 
 /* Portfolio and journal */
-.editorial-header { background: var(--canvas); border-bottom: 1px solid var(--line); }
+.editorial-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--canvas) 84%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
 .editorial-nav {
   width: min(100% - 2rem, 1152px);
   margin-inline: auto;
@@ -474,13 +490,10 @@
   border-radius: .75rem;
   padding: 1.35rem 2.5rem 1.35rem 1.3rem;
   background: var(--surface);
-  transition: border-color .15s, background .15s;
+  transition: border-color .2s, translate .35s var(--ease);
 }
-.editorial-card:hover { border-color: var(--accent); background: var(--accent-soft); }
 .editorial-card h3 { font: 500 1.65rem/1.12 var(--font-display); margin-block: .4rem .55rem; }
 .editorial-card p { color: var(--ink-2); max-width: 55ch; }
-.article-card { background: var(--surface-2); }
-.card-arrow { position: absolute; top: 1.25rem; right: 1.2rem; color: var(--accent); }
 .editorial-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .editorial-contact p { margin-block: .7rem 1rem; }
 .editorial-contact .editorial-secondary { margin-inline-end: 1rem; }
@@ -492,18 +505,12 @@
 .journal-categories { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
 .journal-categories a { border: 1px solid var(--line); border-radius: 2rem; padding: .45rem .85rem; color: var(--accent); }
 .journal-categories a:hover { background: var(--accent-soft); }
-.journal-article { max-width: 770px; }
 .journal-article .journal-intro { margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
-.journal-article h1 { font-size: clamp(1.85rem, 7vw, 4.75rem); overflow-wrap: anywhere; }
 .journal-article .journal-aside { margin-top: .85rem; }
 .journal-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-top: 1.8rem; }
 .journal-body p { margin-top: .65rem; color: var(--ink-2); font-size: 1.07rem; }
 .journal-body section a { color: var(--accent); text-decoration: underline; }
 .journal-body section ul { padding-left: 1.2rem; list-style: disc; margin-top: .5rem; }
-.journal-flow { margin-block: .8rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
-.journal-flow figcaption { color: var(--accent); font: 650 .8rem/1.4 var(--font-mono); }
-.journal-flow ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: .4rem; margin: .5rem 0 0; padding: 0; }
-.journal-flow li { border-inline-start: 2px solid var(--highlight); padding: .35rem .55rem; background: var(--canvas); font-size: .9rem; overflow-wrap: anywhere; }
 .journal-cta { padding: 1.5rem; border-radius: .75rem; background: var(--surface-2); }
 .journal-cta a { margin: .8rem 1rem 0 0; }
 .pane { border-radius: .75rem; background: var(--surface); }
@@ -511,6 +518,8 @@
 
 @media (max-width: 700px) {
   .editorial-hero, .editorial-contact { grid-template-columns: 1fr; }
+  /* Two rows here: too tall to follow the reader down the page. */
+  .editorial-header { position: static; }
   .editorial-nav ul { width: 100%; order: 1; }
   .editorial-nav ul a { min-height: 35px; }
 }
@@ -554,7 +563,7 @@
 
 body:has(.profile-links) main {
   background:
-    radial-gradient(ellipse at 15% 22%, #342047 0, transparent 49%),
+    radial-gradient(ellipse at var(--gx) var(--gy), #342047 0, transparent 49%),
     radial-gradient(ellipse at 93% 65%, #231635 0, transparent 45%),
     var(--canvas);
 }
@@ -576,4 +585,135 @@ body:has(.profile-links) main {
 @media (max-width: 650px) {
   .profile-links { width: min(100% - 2rem, 460px); }
   .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; }
+}
+
+/* Reading: an article's page. Text in the body font at a measure of about
+   68 characters, headings in the mono face, the contents beside the text on
+   a wide screen. */
+.journal-article .journal-intro { max-width: 46rem; }
+.journal-article h1 {
+  font: 620 clamp(1.85rem, 4.6vw, 3.05rem)/1.08 var(--font-mono);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-block: .7rem 1rem;
+}
+.journal-article .journal-lead { font-size: clamp(1.1rem, 1.7vw, 1.24rem); line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
+.journal-intro > .journal-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: 1.1rem; color: var(--muted); font: .82rem/1.5 var(--font-mono); }
+.article-grid { display: grid; grid-template-columns: minmax(0, 46rem); gap: 1.6rem 3.5rem; margin-top: 1.8rem; }
+.article-toc { align-self: start; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); font: .82rem/1.45 var(--font-mono); }
+.article-toc p { color: var(--muted); margin-bottom: .45rem; }
+.article-toc ol { display: grid; gap: .1rem; }
+.article-toc a { display: block; padding: .28rem 0 .28rem .8rem; border-inline-start: 2px solid var(--line); color: var(--ink-2); transition: color .2s, border-color .2s; }
+.article-toc a:hover { color: var(--accent); }
+.article-toc a[aria-current] { color: var(--ink); border-color: var(--accent); }
+@media (min-width: 1080px) {
+  .article-grid { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); }
+  .article-toc { order: 2; position: sticky; top: 6.25rem; padding: 0; border: 0; background: none; max-height: calc(100dvh - 8rem); overflow-y: auto; }
+}
+.journal-body { margin-top: 0; gap: 0; }
+.journal-body > section { padding-block: 2.1rem; border-top: 1px solid var(--line); }
+.journal-body > section:first-child { padding-top: 0; border-top: 0; }
+.journal-body > section > h2 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); font-weight: 600; line-height: 1.2; letter-spacing: -.04em; text-wrap: balance; margin-bottom: .85rem; }
+.journal-body > section > p { max-width: 68ch; margin-top: 1em; font-size: 1.0625rem; line-height: 1.75; text-wrap: pretty; }
+.journal-body > section > h2 + p { margin-top: 0; }
+.journal-body > section > ul { max-width: 68ch; display: grid; gap: .7rem; margin-top: 1.1rem; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); }
+.journal-body > section > ul > li { position: relative; padding-inline-start: 1.45rem; }
+.journal-body > section > ul > li::before { content: ""; position: absolute; inset-inline-start: .15rem; top: .8em; width: .5rem; height: 2px; background: var(--accent); }
+.journal-body > section > ul > li + li { margin-top: 0; }
+.journal-body > section > ul strong { color: var(--ink); font-weight: 650; }
+.journal-body section a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.journal-body > section > .editorial-secondary { margin-top: .9rem; }
+.journal-body > section.journal-sources > ul { font-size: .95rem; gap: .45rem; }
+.journal-body > .editorial-secondary { margin-top: 1.5rem; }
+.journal-cta { margin-top: 2rem; }
+
+/* The steps of a section, numbered because they happen in this order. */
+.journal-flow { margin: 1.1rem 0 1.3rem; }
+.journal-flow figcaption { color: var(--muted); font: .78rem/1.4 var(--font-mono); margin-bottom: .55rem; }
+.journal-flow ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; margin: 0; padding: 0; counter-reset: step; }
+.journal-flow li { counter-increment: step; position: relative; overflow: hidden; padding: .7rem .8rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.journal-flow li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: .3rem; color: var(--highlight); font: 600 .72rem/1 var(--font-mono); }
+.journal-flow li::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--highlight); transform-origin: left; }
+
+/* One article after another, and the way back to the list. */
+.article-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.article-next .editorial-card h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+
+/* Cards: the light sits where the pointer is (components/Motion.tsx). */
+.editorial-card { overflow: hidden; isolation: isolate; }
+.editorial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(15rem circle at var(--sx, 50%) var(--sy, 0%), color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.editorial-card:hover { border-color: var(--accent); translate: 0 -2px; }
+.editorial-card:hover::before, .editorial-card:focus-visible::before { opacity: 1; }
+.article-card { background: var(--surface-2); }
+.article-card h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.28; text-wrap: balance; }
+.card-meta { margin-top: .85rem; color: var(--muted); font: .76rem/1.4 var(--font-mono); }
+.card-arrow { position: absolute; top: 1.25rem; right: 1.2rem; color: var(--accent); transition: translate .3s var(--ease); }
+.editorial-card:hover .card-arrow { translate: 3px 0; }
+.profile-list a { transition: border-color .2s, background .2s; }
+.profile-arrow { transition: translate .3s var(--ease); }
+.profile-list a:hover .profile-arrow { translate: 3px 0; }
+.profile-list a:hover svg { color: var(--accent); }
+main { transition: --gx 1.2s var(--ease), --gy 1.2s var(--ease); }
+
+/* How far down the page the reader is: a line under the top bar. */
+@supports (animation-timeline: scroll()) {
+  .editorial-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--highlight));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: page-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes page-progress { to { transform: scaleX(1); } }
+}
+
+/* Motion. Nothing here hides text from a browser without scripts: `.rv` is
+   set by components/Motion.tsx, only on what is below the first screen.
+   Screen only: a CV printed straight after loading must not be caught
+   half way through an entrance. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* A page arrives. The start is almost, not fully, transparent, so the
+     first paint still counts the text. */
+  #main > :not(.profile-links) { animation: page-in .45s var(--ease) backwards; }
+  @keyframes page-in { from { opacity: .01; translate: 0 10px; } }
+
+  /* Home: the mark, the name and the text, then the links one by one. */
+  .profile-intro > *, .profile-list > li { animation: rise .7s var(--ease) backwards; }
+  .profile-intro > .profile-mark { animation-name: mark-in; }
+  .profile-intro > :nth-child(2) { animation-delay: .06s; }
+  .profile-intro > :nth-child(3) { animation-delay: .13s; }
+  .profile-intro > :nth-child(4) { animation-delay: .2s; }
+  .profile-intro > :nth-child(5) { animation-delay: .26s; }
+  .profile-list > li { animation-name: slide-in; animation-delay: calc(.16s + var(--i, 0) * 55ms); }
+  .profile-list > :nth-child(2) { --i: 1; }
+  .profile-list > :nth-child(3) { --i: 2; }
+  .profile-list > :nth-child(4) { --i: 3; }
+  .profile-list > :nth-child(5) { --i: 4; }
+  .profile-list > :nth-child(6) { --i: 5; }
+  .profile-list > :nth-child(7) { --i: 6; }
+  @keyframes rise { from { opacity: .01; translate: 0 14px; } }
+  @keyframes slide-in { from { opacity: .01; translate: 18px 0; } }
+  @keyframes mark-in { from { opacity: .01; scale: .82; rotate: -8deg; } }
+
+  /* What is below the first screen arrives as the reader scrolls to it. */
+  .rv { opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .7s var(--ease); transition-delay: calc(var(--rv-i, 0) * 60ms); }
+  .rv.in { opacity: 1; translate: none; }
+  .journal-flow.rv li::after { transform: scaleX(0); transition: transform .5s var(--ease); transition-delay: calc(.25s + var(--i, 0) * 130ms); }
+  .journal-flow.rv.in li::after { transform: scaleX(1); }
+}
+@media print {
+  .rv { opacity: 1 !important; translate: none !important; }
 }

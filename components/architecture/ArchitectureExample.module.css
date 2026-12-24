@@ -49,7 +49,9 @@
 .nodes strong, .viewGrid strong { display: block; line-height: 1.35; }
 .nodeNote strong { color: var(--ink); }
 .decision { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .8rem; border-top: 1px solid var(--line); }
-.artifact:has(+ button) { margin-bottom: .55rem; }
+/* On the button, not with :has() on the box: Chromium applied that one late,
+   on its next style pass, so the panel grew a moment after a tab was opened. */
+.artifact + button { margin-top: .55rem; }
 .viewGrid, .edgeGrid { display: grid; gap: .5rem; margin-top: .55rem; }
 .viewGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .edgeTabs { margin-block: .55rem; }

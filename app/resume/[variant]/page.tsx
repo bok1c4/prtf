@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pageAlternates } from "@/data/locale";
 import CvView from "@/components/cv/CvView";
 import { cvBySlug, cvs } from "@/data/cvs";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -15,7 +15,7 @@ type Props = { params: Promise<{ variant: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cv = cvBySlug((await params).variant);
-  return cv ? { title: `Resume · ${cv.label}`, alternates: pageAlternates(cv.path, "en") } : {};
+  return cv ? pageMetadata({ title: `Resume · ${cv.label}`, description: "Boris Nikolić's CV: founder and software engineering consultant. Experience, projects and five versions to download as PDF.", path: cv.path, language: "en" }) : {};
 }
 
 export default async function CvVariantPage({ params }: Props) {

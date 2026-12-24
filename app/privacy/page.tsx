@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import PrivacyNotice from "@/components/PrivacyNotice";
 import { privacy } from "@/data/privacy";
-import { pageAlternates } from "@/data/locale";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: privacy.title,
-  description: privacy.lede,
-  alternates: pageAlternates("/privacy", "en"),
-};
+export const metadata: Metadata = pageMetadata({ title: privacy.title, description: privacy.lede, path: "/privacy", language: "en" });
 export default function PrivacyPage() { return <PrivacyNotice language="en" />; }
