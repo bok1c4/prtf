@@ -72,7 +72,7 @@ export const cvs: Cv[] = [
     file: "Boris_Nikolic_CV.pdf",
     label: "Founder & Consulting",
     headline: portfolioRole.en,
-    summary: "I work alongside client teams to understand how a process works, identify what can be automated, and build around the systems they already use. My work covers business applications, integrations and private AI with human review. I set up my projects' hosting, databases and tracing myself.",
+    summary: "I work alongside client teams to understand how a process works, identify what can be automated, and build around the systems they already use. My work covers business applications, integrations and AI solutions. I set up my projects' hosting, databases and tracing myself.",
     skills: [
       ["AI and LLM", "RAG, hybrid retrieval (vector and full-text search, reciprocal rank fusion), embeddings (bge-m3), LLM evaluation (CI eval gates, LLM-as-judge checked against human labels), prompt engineering, structured JSON output, OpenAI API (GPT-4o, Assistants API), OpenRouter, Cloudflare AI Gateway, agentic coding (Claude Code, Codex)"],
       ["Languages", "Python, Go, TypeScript, JavaScript, SQL; also C, C++"],
