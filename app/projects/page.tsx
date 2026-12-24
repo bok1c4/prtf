@@ -3,16 +3,16 @@ import Container from "@/components/ui/Container";
 import SmartLink from "@/components/ui/SmartLink";
 import WorkList from "@/components/WorkList";
 import RetiredProject from "@/components/RetiredProject";
-import { pageAlternates } from "@/data/locale";
 import { systemArticle } from "@/data/journal";
 import { kibnetUrl } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
-  description:
-    "Explore projects by the problems they solve, from document intake and reliable AI to privacy and digital products.",
-  alternates: pageAlternates("/projects", "en"),
-};
+  description: "Explore projects by the problems they solve, from document intake and reliable AI to privacy and digital products.",
+  path: "/projects",
+  language: "en",
+});
 
 /** R-003: every project, its purpose in one sentence and its phase. */
 export default function ProjectsPage() {

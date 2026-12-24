@@ -5,5 +5,5 @@ export function localizedPath(language: Language, path: string) {
 }
 
 export function pageAlternates(path: string, language: Language) {
-  return { canonical: localizedPath(language, path), languages: { en: path, "sr-Latn": localizedPath("sr", path) } };
+  return { canonical: localizedPath(language, path), languages: { en: path, "sr-Latn": localizedPath("sr", path), "x-default": path } };
 }

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { pageAlternates } from "@/data/locale";
 import CvView from "@/components/cv/CvView";
-import { SITE } from "@/data";
 import { cvBySlug } from "@/data/cvs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Resume",
-  description: SITE.description,
-  alternates: pageAlternates("/resume", "en"),
-};
+  description: "Boris Nikolić's CV: founder and software engineering consultant. Experience, projects and five versions to download as PDF.",
+  path: "/resume",
+  language: "en",
+});
 
 /** Main consulting CV, with all five variants offered as PDFs. */
 export default function ResumePage() {

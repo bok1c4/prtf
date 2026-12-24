@@ -68,6 +68,11 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 
 - General practice with made-up examples and sources linked in each article; they claim no client work and no running system of the owner's. The one real example is this site's own release, from `.github/workflows/site.yml`.
 
+## System diagrams in the blog (2026-12-24)
+
+- The seven diagrams in `data/architecture/systems.ts` are made-up examples of an approach, drawn for the three infrastructure articles, and each says so in its caption. They add no statement about the owner's work, a client or a running system: the portal for a computer repair shop is the same made-up example the articles already use. General practice in them rests on the sources each article links.
+- An article's date is the day the blog's text last changed (`journalUpdated`), and its first day the day the blog went public, 2026-12-22 (`bok1c4/prtf` pull request 74). The reading time is counted from the article's own words.
+
 ## Free AI guide (2026-12-23)
 
 - Limits, prices and terms: the makers' own pages, linked in the article and read on 2026-12-23. The trial's figures are the published runs, as recorded for the earlier version of the article. The repair shop is made up.

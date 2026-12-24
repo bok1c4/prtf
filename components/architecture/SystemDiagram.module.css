@@ -1,0 +1,43 @@
+.figure { margin: 1.4rem 0 .4rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); overflow: hidden; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink); font: 600 .86rem/1.4 var(--font-mono); }
+.caption span { color: var(--muted); font-weight: 400; }
+.scroll { overflow-x: auto; background: var(--canvas); background-image: radial-gradient(color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+.scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.scroll svg { display: block; width: 100%; min-width: 680px; height: auto; font-family: var(--font-sans); }
+
+.zone { fill: color-mix(in srgb, var(--surface) 62%, transparent); stroke: var(--line-strong); stroke-dasharray: 5 5; }
+.zoneLabel { fill: var(--muted); font: 600 10.5px var(--font-mono); paint-order: stroke; stroke: var(--canvas-2); stroke-width: 6px; stroke-linejoin: round; }
+
+.node rect { fill: var(--surface-2); stroke: var(--tone); stroke-width: 1.2; }
+.node[data-tone="client"] { --tone: var(--muted); }
+.node[data-tone="edge"] { --tone: var(--highlight); }
+.node[data-tone="app"] { --tone: var(--accent); }
+.node[data-tone="data"] { --tone: var(--gb-yellow); }
+.node[data-tone="ops"] { --tone: var(--gb-green); }
+.label { fill: var(--ink); font-size: 13px; font-weight: 650; }
+.note { fill: var(--muted); font-size: 10.8px; }
+.badge { fill: var(--canvas); stroke: var(--tone); stroke-width: 1.2; }
+.badgeText { fill: var(--ink); font: 700 10.5px var(--font-mono); }
+
+.edge, .head, .legend li { --flow: var(--highlight); }
+:is(.edge, .head, .legend li)[data-flow="data"] { --flow: var(--gb-yellow); }
+:is(.edge, .head, .legend li)[data-flow="async"] { --flow: var(--accent); }
+:is(.edge, .head, .legend li)[data-flow="backup"] { --flow: var(--gb-green); }
+:is(.edge, .head, .legend li)[data-flow="signal"] { --flow: var(--gb-orange); }
+:is(.edge, .head, .legend li)[data-flow="action"] { --flow: var(--gb-blue); }
+.track { fill: none; stroke: color-mix(in srgb, var(--flow) 46%, var(--canvas)); stroke-width: 1.4; }
+.head path { fill: var(--flow); }
+/* Dots that travel the way the line points. */
+.dots { fill: none; stroke: var(--flow); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 21.9; animation: travel 1.5s linear infinite; animation-delay: calc(var(--n) * -0.37s); }
+.edgeLabel { fill: var(--ink-2); font: 10.5px var(--font-mono); paint-order: stroke; stroke: var(--canvas); stroke-width: 5px; stroke-linejoin: round; }
+@keyframes travel { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dots { display: none; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; padding: .6rem 1rem; list-style: none; border-top: 1px solid var(--line); color: var(--muted); font: .76rem/1.4 var(--font-mono); }
+.legend li { display: flex; align-items: center; gap: .45rem; }
+.legend span { width: 1.3rem; height: 2px; border-radius: 2px; background: var(--flow); }
+.steps { display: grid; gap: .55rem; margin: 0; padding: .9rem 1rem 1rem; list-style: none; counter-reset: step; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .96rem; line-height: 1.55; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .6rem; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); font: 700 .72rem var(--font-mono); }

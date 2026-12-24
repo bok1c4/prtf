@@ -8,6 +8,7 @@ font service. Before 2026-12-09 they came from Google Fonts through
 | --- | --- | --- |
 | `JetBrainsMono-wght.woff2` | every page (`app/layout.tsx`), weights 100 to 800 | `ofl/jetbrainsmono/JetBrainsMono[wght].ttf` |
 | `JetBrainsMono-Regular.ttf` | the share image (`app/opengraph-image.tsx`), which needs TTF | the same file, set to weight 400 |
+| `HankenGrotesk-latin-wght.woff2`, `HankenGrotesk-latin-ext-wght.woff2` | running text on every page (`app/layout.tsx`), weights 100 to 900 | the package `@fontsource-variable/hanken-grotesk` 5.3.1, its "latin" and "latin-ext" files, unchanged |
 | `ResumeSans-Regular.woff2`, `ResumeSans-Bold.woff2` | the CV (`app/resume/page.tsx`) | `ofl/carlito/Carlito-Regular.ttf`, `Carlito-Bold.ttf` |
 
 Source: the `google/fonts` repository at commit
@@ -22,10 +23,15 @@ pyftsubset <font>.ttf --layout-features='*' --flavor=woff2 \
 fonttools varLib.instancer JetBrainsMono[wght].ttf wght=400   # for the TTF, before cutting
 ```
 
+Hanken Grotesk is the exception: its two files are the ones Fontsource
+publishes, already cut to those two sets, and they are used as two font
+families in a row, so a letter the first file lacks ("č", "ć", "š", "ž",
+"đ") comes from the second.
+
 ## Licences
 
-Both fonts are under the SIL Open Font License 1.1: `OFL-JetBrainsMono.txt`
-and `OFL-Carlito.txt`, copied from the same commit. The MIT licence of this
+All three fonts are under the SIL Open Font License 1.1: `OFL-JetBrainsMono.txt`,
+`OFL-HankenGrotesk.txt` and `OFL-Carlito.txt`, copied from the same commit. The MIT licence of this
 repository does not cover them.
 
 Carlito's licence reserves the font name "Carlito", and a cut-down font is

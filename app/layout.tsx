@@ -5,6 +5,7 @@ import "./globals.css";
 import TopBar from "@/components/TopBar";
 import KeyboardNav from "@/components/KeyboardNav";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 import { personal, SITE } from "@/data";
 import { localizedProjects } from "@/data/projects-sr";
 import { PROJECTS, repositoryBySlug } from "@/lib/workspace/site-data";
@@ -16,6 +17,25 @@ const mono = localFont({
   weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
+});
+
+// Hanken Grotesk for running text, as two files the way Google Fonts cuts
+// it: Latin, and the extended set with the Serbian letters. Loaded with the
+// page, so text does not change width after it is first shown. No adjusted
+// fallback: it would sit between the two files and hide the second.
+const sans = localFont({
+  src: "./fonts/HankenGrotesk-latin-wght.woff2",
+  weight: "100 900",
+  variable: "--font-hanken",
+  display: "swap",
+  adjustFontFallback: false,
+});
+const sansExtended = localFont({
+  src: "./fonts/HankenGrotesk-latin-ext-wght.woff2",
+  weight: "100 900",
+  variable: "--font-hanken-ext",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -34,11 +54,8 @@ export const metadata: Metadata = {
     description: SITE.description,
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE.title,
-    description: SITE.description,
-  },
+  // No title here: a page's own title and description fill the card.
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
@@ -62,6 +79,16 @@ const personSchema = {
   sameAs: personal.links.map((link) => link.href),
 };
 
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: ["en", "sr-Latn"],
+  author: { "@type": "Person", name: personal.name, url: SITE.url },
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -72,7 +99,7 @@ export default function RootLayout({
   );
   return (
     // The build declares the Serbian pages' own language (scripts/serbian-lang.mjs).
-    <html lang="en" suppressHydrationWarning className={mono.variable}>
+    <html lang="en" suppressHydrationWarning className={`${mono.variable} ${sans.variable} ${sansExtended.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased print:min-h-0">
         <TopBar projectAlternates={projectAlternates} />
         <main id="main" className="flex-1">
@@ -80,11 +107,12 @@ export default function RootLayout({
         </main>
         <Footer />
         <KeyboardNav />
+        <Motion />
         <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify([personSchema, siteSchema]).replace(/</g, "\\u003c"),
           }}
         />
       </body>

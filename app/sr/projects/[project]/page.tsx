@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import SmartLink from "@/components/ui/SmartLink";
 import { localizedProjects } from "@/data/projects-sr";
 import { repositoryBySlug, PROJECTS } from "@/lib/workspace/site-data";
-import { pageAlternates } from "@/data/locale";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ project: string }> };
 export const dynamicParams = false;
@@ -17,8 +17,7 @@ export async function generateMetadata({ params }: Props) {
   const { project } = await params;
   const entry = localizedProjects.find(([slug]) => slug === project);
   if (!entry) return {};
-  return { title: entry[1], description: entry[2],
-    alternates: original(project) ? pageAlternates(`/projects/${project}`, "sr") : { canonical: `/sr/projects/${project}` } };
+  return pageMetadata({ title: entry[1], description: entry[2], path: `/projects/${project}`, language: "sr", translated: Boolean(original(project)) });
 }
 export default async function ProjectPage({ params }: Props) {
   const { project } = await params;

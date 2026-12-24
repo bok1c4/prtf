@@ -23,5 +23,6 @@ export const PAGE_KINDS: Record<string, string> = {
   "Serbian home": "/sr",
   blog: "/blog",
   article: "/blog/ai-u-svakodnevnom-radu",
+  "article with system diagrams": "/sr/blog/od-koda-do-produkcije",
   "not found": "/nothing-here",
 };

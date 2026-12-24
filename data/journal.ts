@@ -1,4 +1,5 @@
 import type { ArchitectureId } from "./architecture/types";
+import type { SystemId } from "./architecture/systems";
 
 type Section = {
   title: string;
@@ -17,6 +18,8 @@ type Section = {
   calendarReminderWorkflow?: true;
   inventoryIntegration?: true;
   pullRequestReview?: true;
+  /** System diagrams drawn after the section's text. */
+  systems?: SystemId[];
   solutions?: { title: string; detail: string; anchor?: string; href?: string }[];
   relatedArticle?: { slug: string; label: string };
 };
@@ -52,13 +55,13 @@ export const journal: Article[] = [
       ] },
     ],
     sources: [
-      { label: "Square Appointments — zakazivanje sa sajta", url: "https://squareup.com/help/us/en/article/5355-set-up-online-booking-with-square-appointments" },
-      { label: "Astro — stranice sajta", url: "https://docs.astro.build/en/basics/astro-pages/" },
-      { label: "Next.js — serverski API", url: "https://nextjs.org/docs/app/getting-started/route-handlers" },
-      { label: "Odoo — radni listovi za terenske intervencije", url: "https://www.odoo.com/documentation/20.0/applications/services/field_service/worksheet.html" },
-      { label: "Expo — kamera", url: "https://docs.expo.dev/versions/latest/sdk/camera/" },
-      { label: "Expo — lokalna SQLite baza", url: "https://docs.expo.dev/versions/latest/sdk/sqlite/" },
-      { label: "MDN — instalabilne veb aplikacije", url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" },
+      { label: "Square Appointments: zakazivanje sa sajta", url: "https://squareup.com/help/us/en/article/5355-set-up-online-booking-with-square-appointments" },
+      { label: "Astro: stranice sajta", url: "https://docs.astro.build/en/basics/astro-pages/" },
+      { label: "Next.js: serverski API", url: "https://nextjs.org/docs/app/getting-started/route-handlers" },
+      { label: "Odoo: radni listovi za terenske intervencije", url: "https://www.odoo.com/documentation/20.0/applications/services/field_service/worksheet.html" },
+      { label: "Expo: kamera", url: "https://docs.expo.dev/versions/latest/sdk/camera/" },
+      { label: "Expo: lokalna SQLite baza", url: "https://docs.expo.dev/versions/latest/sdk/sqlite/" },
+      { label: "MDN: instalabilne veb aplikacije", url: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" },
     ],
   },
   {
@@ -99,9 +102,9 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
     sources: [
-      { label: "Open WebUI — odgovori uz pretragu dokumenata", url: "https://docs.openwebui.com/getting-started/essentials/" },
-      { label: "Anthropic — Claude Messages API", url: "https://platform.claude.com/docs/en/api/messages" },
-      { label: "OpenAI — strukturisani odgovori", url: "https://developers.openai.com/api/docs/guides/structured-outputs" },
+      { label: "Open WebUI: odgovori uz pretragu dokumenata", url: "https://docs.openwebui.com/getting-started/essentials/" },
+      { label: "Anthropic: Claude Messages API", url: "https://platform.claude.com/docs/en/api/messages" },
+      { label: "OpenAI: strukturisani odgovori", url: "https://developers.openai.com/api/docs/guides/structured-outputs" },
     ],
   },
   {
@@ -124,11 +127,11 @@ export const journal: Article[] = [
       ] },
     ],
     sources: [
-      { label: "Ollama — pretraga i priprema dokumenata za RAG", url: "https://docs.ollama.com/capabilities/embeddings" },
-      { label: "Open WebUI — povezivanje lokalnog modela", url: "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/" },
-      { label: "Open WebUI — rad bez interneta", url: "https://docs.openwebui.com/tutorials/maintenance/offline-mode/" },
-      { label: "Apple Mac mini — tehničke specifikacije", url: "https://www.apple.com/mac-mini/specs/" },
-      { label: "Runpod — dostupnost GPU-a posle gašenja instance", url: "https://docs.runpod.io/pods/troubleshooting/zero-gpus" },
+      { label: "Ollama: pretraga i priprema dokumenata za RAG", url: "https://docs.ollama.com/capabilities/embeddings" },
+      { label: "Open WebUI: povezivanje lokalnog modela", url: "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/" },
+      { label: "Open WebUI: rad bez interneta", url: "https://docs.openwebui.com/tutorials/maintenance/offline-mode/" },
+      { label: "Apple Mac mini: tehničke specifikacije", url: "https://www.apple.com/mac-mini/specs/" },
+      { label: "Runpod: dostupnost GPU-a posle gašenja instance", url: "https://docs.runpod.io/pods/troubleshooting/zero-gpus" },
     ],
   },
   {
@@ -153,18 +156,18 @@ export const journal: Article[] = [
       ] },
     ],
     sources: [
-      { label: "Stripe — linkovi za plaćanje", url: "https://docs.stripe.com/payment-links" },
-      { label: "NBS — IPS na internet prodajnim mestima", url: "https://ips.nbs.rs/sr_lat/ips-mesta-i-nacini-placanja/ips-na-internet-prodajnim-mestima" },
-      { label: "NBS — plaćanje računa pomoću NBS IPS QR koda", url: "https://ips.nbs.rs/sr_lat/ips-mesta-i-nacini-placanja/placanje-racuna-putem-nbs-ips-qr-koda" },
-      { label: "Stripe Checkout — potvrda i isporuka porudžbine", url: "https://docs.stripe.com/checkout/fulfillment" },
-      { label: "Stripe — dostupnost po državama", url: "https://stripe.com/global" },
+      { label: "Stripe: linkovi za plaćanje", url: "https://docs.stripe.com/payment-links" },
+      { label: "NBS: IPS na internet prodajnim mestima", url: "https://ips.nbs.rs/sr_lat/ips-mesta-i-nacini-placanja/ips-na-internet-prodajnim-mestima" },
+      { label: "NBS: plaćanje računa pomoću NBS IPS QR koda", url: "https://ips.nbs.rs/sr_lat/ips-mesta-i-nacini-placanja/placanje-racuna-putem-nbs-ips-qr-koda" },
+      { label: "Stripe Checkout: potvrda i isporuka porudžbine", url: "https://docs.stripe.com/checkout/fulfillment" },
+      { label: "Stripe: dostupnost po državama", url: "https://stripe.com/global" },
     ],
   },
   {
     slug: "od-koda-do-produkcije",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Kako servis bezbedno stiže u produkciju?",
-    description: "Put od izmene koda do korisnika: frontend, backend i baza, monolit i mikroservisi, provere, postepena objava i povratak na staru verziju.",
+    description: "Put od izmene koda do korisnika: monolit i mikroservisi, provere, postepena objava i povratak na staru verziju, uz dijagrame sistema.",
     sections: [
       { title: "Šta sve objavljujemo?", paragraphs: [
         "Uzmimo portal za servis računara: kupac prati popravku, a serviser vodi naloge. Za korisnika je to jedna aplikacija, a mi objavljujemo nekoliko delova koji se različito ponašaju.",
@@ -178,8 +181,9 @@ export const journal: Article[] = [
         "Niko ne kopira fajlove na server ručno. Svaka izmena ide istim putem, pa se zna ko je šta promenio, šta je provereno i koja verzija radi.",
         "Paket napravimo jednom i isti taj paket ide na probu i u produkciju. Ako ga pravimo ponovo za produkciju, objavili bismo nešto što nismo testirali.",
       ] },
-      { title: "Monolit i mikroservisi se objavljuju drugačije", paragraphs: [
+      { title: "Monolit i mikroservisi se objavljuju drugačije", systems: ["monolith", "microservices"], paragraphs: [
         "Monolit je jedna aplikacija i jedna objava. Mikroservisi su više malih aplikacija koje se objavljuju odvojeno. Za većinu manjih firmi krećemo od monolita, jer je lakše objaviti i nadzirati jednu stvar.",
+        "Dijagrami ispod pokazuju isti portal za servis računara na oba načina.",
       ], solutions: [
         { title: "Objava monolita", detail: "jedan paket i jedan redosled. Greška u izveštajima može da obori i naloge, pa pokrećemo bar dve kopije i menjamo ih jednu po jednu." },
         { title: "Objava mikroservisa", detail: "svaki servis ima svoj paket i svoj ritam. Zato stara i nova verzija moraju neko vreme da se razumeju, a to proveravaju testovi ugovora između servisa." },
@@ -190,7 +194,7 @@ export const journal: Article[] = [
         "Promenu baze delimo na male korake. Prvo dodamo novu kolonu, pa objavimo kod koji upisuje i u staru i u novu, prenesemo postojeće podatke i proverimo ih. Staru kolonu brišemo tek kad je ništa više ne čita.",
         "Tako u svakom trenutku možemo da vratimo prethodnu verziju aplikacije. Pre veće promene napravimo rezervnu kopiju i probamo da je vratimo.",
       ] },
-      { title: "Kako objavljujemo bez velikog rizika?", paragraphs: [
+      { title: "Kako objavljujemo bez velikog rizika?", systems: ["canary"], paragraphs: [
         "Novu verziju prvo dobija mali deo saobraćaja. Poredimo greške i brzinu sa starom verzijom, pa povećavamo udeo. Ako brojke postanu lošije, saobraćaj se vraća na staru verziju.",
         "Za mali sajt to može da bude jednostavnije: dve verzije jedna pored druge i prebacivanje kad nova prođe proveru.",
       ], solutions: [
@@ -213,17 +217,17 @@ export const journal: Article[] = [
       ] },
     ],
     sources: [
-      { label: "Google SRE — postepena objava (canary)", url: "https://sre.google/workbook/canarying-releases/" },
-      { label: "Martin Fowler — promena u paralelnim koracima", url: "https://martinfowler.com/bliki/ParallelChange.html" },
-      { label: "Kubernetes — zamena kopija jednu po jednu", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/" },
-      { label: "GitHub — bezbedno korišćenje Actions-a", url: "https://docs.github.com/en/actions/reference/security/secure-use" },
+      { label: "Google SRE: postepena objava (canary)", url: "https://sre.google/workbook/canarying-releases/" },
+      { label: "Martin Fowler: promena u paralelnim koracima", url: "https://martinfowler.com/bliki/ParallelChange.html" },
+      { label: "Kubernetes: zamena kopija jednu po jednu", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/" },
+      { label: "GitHub: bezbedno korišćenje Actions-a", url: "https://docs.github.com/en/actions/reference/security/secure-use" },
     ],
   },
   {
     slug: "nadzor-i-oporavak-servisa",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Kako znamo da servis radi i posle pet dana?",
-    description: "Praćenje rada, logovi, provere zdravlja i automatski oporavak, uz kvarove koji se pojave tek kad sistem radi danima.",
+    description: "Praćenje rada, logovi, provere zdravlja, rezervne kopije i automatski oporavak, uz kvarove koji se pojave tek kad sistem radi danima.",
     sections: [
       { title: "Šta pukne tek posle nekoliko dana?", paragraphs: [
         "Aplikacija koja radi na dan objave može da stane kasnije, bez ijedne izmene koda. Obično se nešto polako troši ili ističe.",
@@ -234,7 +238,7 @@ export const journal: Article[] = [
         { title: "Istekne sertifikat ili pristup", detail: "obnavljanje je automatsko, a upozorenje stiže nedeljama ranije." },
         { title: "Red poslova raste", detail: "novi poslovi stižu brže nego što se obrađuju. Pratimo starost najstarijeg posla." },
       ] },
-      { title: "Šta merimo?", paragraphs: [
+      { title: "Šta merimo?", systems: ["observability"], paragraphs: [
         "Krećemo od četiri stvari koje korisnik oseti: koliko se čeka, koliko ima zahteva, koliko njih ne uspe i koliko je sistem blizu granice.",
         "Na to dodajemo brojku važnu za posao. Ako prodavnica obično ima porudžbinu svakih deset minuta, a dva sata nema nijedne, nešto nije u redu i kad svi serveri izgledaju zdravo.",
       ], solutions: [
@@ -263,22 +267,22 @@ export const journal: Article[] = [
         "Upozorenje šaljemo kad korisnik ima problem ili će ga uskoro imati, i kad neko može nešto da uradi. Ostalo čeka jutarnji pregled. Ako telefon zvoni zbog svake sitnice, ljudi prestanu da ga gledaju.",
         "Bar jedna provera dolazi spolja, sa druge mreže. Kad padne ceo server, on ne može sam da javi da je pao.",
       ] },
-      { title: "Provera koju ponavljamo", paragraphs: [
+      { title: "Provera koju ponavljamo", systems: ["backup"], paragraphs: [
         "Jednom mesečno vratimo bazu iz rezervne kopije na odvojeno mesto i izmerimo koliko traje. Povremeno namerno ugasimo jednu kopiju servisa i gledamo da li korisnik nešto primeti.",
         "Posle svakog ozbiljnog kvara zapišemo šta se desilo i dodamo test ili upozorenje koje bi ga sledeći put uhvatilo ranije.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Simulacija usporene baze i oporavka" } },
     ],
     sources: [
-      { label: "Google SRE — četiri osnovna signala", url: "https://sre.google/sre-book/monitoring-distributed-systems/" },
-      { label: "Kubernetes — provere zdravlja servisa", url: "https://kubernetes.io/docs/concepts/workloads/pods/probes/" },
-      { label: "OpenTelemetry — metrike, logovi i tragovi", url: "https://opentelemetry.io/docs/concepts/signals/" },
-      { label: "OWASP — šta upisati u log", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" },
-      { label: "PostgreSQL — rezervne kopije i vraćanje", url: "https://www.postgresql.org/docs/current/backup.html" },
+      { label: "Google SRE: četiri osnovna signala", url: "https://sre.google/sre-book/monitoring-distributed-systems/" },
+      { label: "Kubernetes: provere zdravlja servisa", url: "https://kubernetes.io/docs/concepts/workloads/pods/probes/" },
+      { label: "OpenTelemetry: metrike, logovi i tragovi", url: "https://opentelemetry.io/docs/concepts/signals/" },
+      { label: "OWASP: šta upisati u log", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" },
+      { label: "PostgreSQL: rezervne kopije i vraćanje", url: "https://www.postgresql.org/docs/current/backup.html" },
     ],
   },
   {
     slug: "kako-prepoznati-napad",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Kako prepoznajemo i zaustavljamo napad?",
     description: "DDoS, pogađanje lozinki, zloupotreba API-ja i ukraden ključ: kako se vide, šta reaguje automatski i gde pomažu modeli za detekciju.",
     sections: [
@@ -286,7 +290,7 @@ export const journal: Article[] = [
         "Najlakše je odbraniti ono što nije javno. Na internetu su samo sajt i API, a baza, administracija i nadzor ostaju u privatnoj mreži.",
         "Svaki servis dobija samo dozvole koje mu trebaju. Ako neko preuzme servis za slanje mejlova, ne sme time da dobije i bazu kupaca.",
       ] },
-      { title: "DDoS: kad saobraćaj zatrpa servis", paragraphs: [
+      { title: "DDoS: kad saobraćaj zatrpa servis", systems: ["defense"], paragraphs: [
         "Kod DDoS napada mnogo računara istovremeno šalje zahteve da pravi korisnici ne bi mogli da uđu. Veliki napad zauzme vezu pre nego što stigne do vaše aplikacije, pa kod sam ne može da ga zaustavi.",
       ], solutions: [
         { title: "Zaštita ispred servera", detail: "saobraćaj prvo prolazi kroz mrežu koja filtrira napade. Cloudflare takvu zaštitu daje na svim planovima, i na besplatnom." },
@@ -304,7 +308,7 @@ export const journal: Article[] = [
         { title: "Ukraden ključ", detail: "poznat ključ radi sa nove lokacije ili u neobično vreme. Zato ključevi imaju male dozvole, rok i mogu odmah da se povuku." },
         { title: "Zlonamerna biblioteka", detail: "kod koji nismo pisali šalje podatke napolje. Zaključavamo verzije, proveravamo ih i ograničavamo gde servis sme da se poveže." },
       ] },
-      { title: "Pravila ili model za detekciju?", flow: ["Logovi i metrike", "Pravila za poznate napade", "Model za odstupanja", "Ocena rizika", "Blokada ili pregled osobe"], paragraphs: [
+      { title: "Pravila ili model za detekciju?", systems: ["detection"], flow: ["Logovi i metrike", "Pravila za poznate napade", "Model za odstupanja", "Ocena rizika", "Blokada ili pregled osobe"], paragraphs: [
         "Krećemo od pravila, jer se lako objasne i provere. Primer: 20 neuspelih prijava na jedan nalog za pet minuta usporava prijavu i šalje upozorenje.",
         "Model ima smisla kad znamo kako izgleda običan dan i imamo dovoljno podataka. Tada može da primeti odstupanje koje nismo predvideli, na primer nalog koji inače preuzme deset dokumenata dnevno, a danas dve hiljade. Čudno ne znači uvek napad: možda je kraj meseca u računovodstvu.",
         "Zato model prvo radi u senci. Beležimo šta bi prijavio i poredimo sa stvarnim događajima, pa merimo koliko napada propušta i koliko puta uzbuni bez razloga. Mamac je često jednostavniji: lažan ključ koji niko ne koristi, pa je svaki pokušaj sumnjiv.",
@@ -326,16 +330,16 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
     ],
     sources: [
-      { label: "Cloudflare — zaštita od DDoS napada", url: "https://developers.cloudflare.com/ddos-protection/" },
-      { label: "OWASP — zaštita od tuđih procurelih lozinki", url: "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html" },
-      { label: "OWASP API Security — pristup tuđim podacima", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" },
-      { label: "OWASP Top 10 — beleženje i upozorenja", url: "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" },
-      { label: "GDPR, član 33 — prijava povrede podataka", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
+      { label: "Cloudflare: zaštita od DDoS napada", url: "https://developers.cloudflare.com/ddos-protection/" },
+      { label: "OWASP: zaštita od tuđih procurelih lozinki", url: "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html" },
+      { label: "OWASP API Security: pristup tuđim podacima", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" },
+      { label: "OWASP Top 10: beleženje i upozorenja", url: "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" },
+      { label: "GDPR, član 33: prijava povrede podataka", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
     ],
   },
   {
     slug: "monolit-ili-mikroservisi",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Monolit ili mikroservisi? Šta se desi kad deo sistema padne?",
     description: "Poređenje dve arhitekture portala za servis računara. Simulirajte spor upit ili pad radnika i pratite naloge, obaveštenja i oporavak.",
     sections: [
@@ -365,9 +369,9 @@ export const journal: Article[] = [
   },
   {
     slug: "provera-pre-produkcije",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Šta proveravamo pre puštanja u rad?",
-    description: "Pregled testiranja, bezbednosne provere, DevOps-a i pripreme za održavanje.",
+    description: "Šta testiramo, koje bezbednosne provere radimo i kako pripremamo objavu i održavanje, uz simulacije usporene baze i pada spoljnog servisa.",
     sections: [
       { title: "Provera funkcija i integracija", paragraphs: ["Jedinični testovi pokrivaju pravila poput obračuna ili promene statusa. Integracioni testovi proveravaju bazu, naplatu i spoljne sisteme. U pregledniku prolazimo ključne korisničke tokove i pristupačnost, a probno okruženje koristimo za prihvatne testove sa ljudima koji će raditi u sistemu."] },
       { title: "Pristup, greške i oporavak", paragraphs: ["Kod bezbednosnog pregleda proveravamo uloge, tajne, konfiguraciju, zavisnosti i zapis događaja. U opsegu koristimo OWASP ASVS kao osnovu za proveru relevantnih kontrola. Za izdanje dogovaramo monitoring, opterećenje koje sistem treba da podnese, povratak prethodne verzije i probu vraćanja rezervne kopije."] },
@@ -392,7 +396,7 @@ export const journal: Article[] = [
     ],
     sources: [
       { label: "OWASP ASVS", url: "https://owasp.org/projects/asvs/" },
-      { label: "PostgreSQL — čitanje plana upita", url: "https://www.postgresql.org/docs/current/using-explain.html" },
+      { label: "PostgreSQL: čitanje plana upita", url: "https://www.postgresql.org/docs/current/using-explain.html" },
     ],
     project: { label: "Primeri objavljenih evaluacija", href: "/projects/evals/evals" },
   },
@@ -460,10 +464,10 @@ export const journal: Article[] = [
     ],
     sources: [
       { label: "Pregled cena sajtova u Srbiji, mart 2026", url: "https://bezsajta.pages.dev/en/blog/koliko-kosta-izrada-sajta-srbija-2026" },
-      { label: "Biznis.rs — cena mobilne aplikacije u Srbiji, 2023", url: "https://biznis.rs/vesti/srbija/koliko-kosta-izrada-mobilne-aplikacije-u-srbiji/" },
-      { label: "freelancermap — satnice IT frilensera, 2026", url: "https://www.freelancermap.com/blog/freelance-market-study-germany/" },
-      { label: "Apple — članarina za programere", url: "https://developer.apple.com/support/compare-memberships/" },
-      { label: "Google Play — registracija programera", url: "https://support.google.com/googleplay/android-developer/answer/6112435" },
+      { label: "Biznis.rs: cena mobilne aplikacije u Srbiji, 2023", url: "https://biznis.rs/vesti/srbija/koliko-kosta-izrada-mobilne-aplikacije-u-srbiji/" },
+      { label: "freelancermap: satnice IT frilensera, 2026", url: "https://www.freelancermap.com/blog/freelance-market-study-germany/" },
+      { label: "Apple: članarina za programere", url: "https://developer.apple.com/support/compare-memberships/" },
+      { label: "Google Play: registracija programera", url: "https://support.google.com/googleplay/android-developer/answer/6112435" },
     ],
   },
   {
@@ -503,14 +507,14 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "kako-projekti-rade-zajedno", label: "Povezano · Kako moji projekti rade zajedno" } },
     ],
     sources: [
-      { label: "n8n — povezivanje alata i obrada podataka", url: "https://docs.n8n.io/" },
-      { label: "n8n — izvlačenje strukturiranih podataka iz teksta", url: "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor" },
-      { label: "n8n — zakazivanje obrade", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger" },
-      { label: "n8n — čitanje CSV i XLSX fajlova", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.extractfromfile" },
-      { label: "n8n — pozivanje postojećih API-ja", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest" },
-      { label: "n8n — kod unutar toka", url: "https://docs.n8n.io/build/code-in-n8n/using-the-code-node" },
-      { label: "Make — zakazivanje automatizacije", url: "https://help.make.com/schedule-a-scenario" },
-      { label: "Microsoft — odobravanja u Power Automate-u", url: "https://learn.microsoft.com/en-us/power-automate/get-started-approvals" },
+      { label: "n8n: povezivanje alata i obrada podataka", url: "https://docs.n8n.io/" },
+      { label: "n8n: izvlačenje strukturiranih podataka iz teksta", url: "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor" },
+      { label: "n8n: zakazivanje obrade", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger" },
+      { label: "n8n: čitanje CSV i XLSX fajlova", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.extractfromfile" },
+      { label: "n8n: pozivanje postojećih API-ja", url: "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest" },
+      { label: "n8n: kod unutar toka", url: "https://docs.n8n.io/build/code-in-n8n/using-the-code-node" },
+      { label: "Make: zakazivanje automatizacije", url: "https://help.make.com/schedule-a-scenario" },
+      { label: "Microsoft: odobravanja u Power Automate-u", url: "https://learn.microsoft.com/en-us/power-automate/get-started-approvals" },
     ],
   },
   {
@@ -541,13 +545,13 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
     ],
     sources: [
-      { label: "Scout — dokumentacija i izvorni kod", url: "https://github.com/bok1c4/scout" },
-      { label: "GitHub — o pull request-ovima", url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" },
+      { label: "Scout: dokumentacija i izvorni kod", url: "https://github.com/bok1c4/scout" },
+      { label: "GitHub: o pull request-ovima", url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" },
     ],
   },
   {
     slug: "digitalna-privatnost",
-    category: "Privatnost i infrastruktura",
+    category: "Privatnost",
     title: "Virtuelne mašine, privatna komunikacija i Monero čvor",
     description: "Šta možemo da podesimo na vašoj opremi: odvojene Linux i Windows mašine, pristup kroz VPN i Tor, privatnu komunikaciju i Monero čvor.",
     sections: [
@@ -581,31 +585,31 @@ export const journal: Article[] = [
       ] },
     ],
     sources: [
-      { label: "GrapheneOS — podržani uređaji i bezbednost", url: "https://grapheneos.org/faq" },
-      { label: "SimpleX — korisnički vodič", url: "https://simplex.chat/docs/guide/readme.html" },
-      { label: "XMPP Standards Foundation — OMEMO", url: "https://xmpp.org/extensions/xep-0384.html" },
-      { label: "Whonix — Gateway i Workstation", url: "https://www.whonix.org/wiki/About" },
-      { label: "Tor Project — kombinovanje Tor-a i VPN-a", url: "https://support.torproject.org/tor-browser/general/vpn-with-tor/" },
-      { label: "Monero — potpisivanje van mreže i view-only novčanik", url: "https://docs.getmonero.org/cold-storage/offline-transaction-signing/" },
-      { label: "Monero — udaljeni čvorovi", url: "https://docs.getmonero.org/interacting/remote-nodes/" },
-      { label: "Tor Project — vidljivost saobraćaja uz Tor i HTTPS", url: "https://support.torproject.org/about-tor/security/https-encryption-and-tor/" },
-      { label: "Mullvad — primer ponašanja tokom prekida veze", url: "https://mullvad.net/en/help/using-mullvad-vpn-app" },
-      { label: "Monero — uloga punog čvora", url: "https://docs.getmonero.org/interacting/monerod-reference/" },
-      { label: "Monero — šta vidi view-only novčanik", url: "https://web.getmonero.org/resources/user-guides/view_only.html" },
-      { label: "SimpleX — privatno rutiranje poruka", url: "https://simplex.chat/faq/#does-simplex-protect-my-ip-address" },
-      { label: "SimpleX — preseljenje podataka na novi uređaj", url: "https://simplex.chat/docs/guide/managing-data.html#migrate-to-another-device" },
-      { label: "XMPP Standards Foundation — arhiva poruka (MAM)", url: "https://xmpp.org/extensions/xep-0313.html" },
-      { label: "GrapheneOS — odvojeni korisnički profili", url: "https://grapheneos.org/features#improved-user-profiles" },
-      { label: "GrapheneOS — pristup fajlovima i kontaktima", url: "https://grapheneos.org/usage#storage-access" },
-      { label: "Whonix — rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
-      { label: "cloud-init — podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
-      { label: "Microsoft — PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
-      { label: "Monero — orezivanje (pruning) čvora", url: "https://www.getmonero.org/resources/moneropedia/pruning.html" },
+      { label: "GrapheneOS: podržani uređaji i bezbednost", url: "https://grapheneos.org/faq" },
+      { label: "SimpleX: korisnički vodič", url: "https://simplex.chat/docs/guide/readme.html" },
+      { label: "XMPP Standards Foundation: OMEMO", url: "https://xmpp.org/extensions/xep-0384.html" },
+      { label: "Whonix: Gateway i Workstation", url: "https://www.whonix.org/wiki/About" },
+      { label: "Tor Project: kombinovanje Tor-a i VPN-a", url: "https://support.torproject.org/tor-browser/general/vpn-with-tor/" },
+      { label: "Monero: potpisivanje van mreže i view-only novčanik", url: "https://docs.getmonero.org/cold-storage/offline-transaction-signing/" },
+      { label: "Monero: udaljeni čvorovi", url: "https://docs.getmonero.org/interacting/remote-nodes/" },
+      { label: "Tor Project: vidljivost saobraćaja uz Tor i HTTPS", url: "https://support.torproject.org/about-tor/security/https-encryption-and-tor/" },
+      { label: "Mullvad: primer ponašanja tokom prekida veze", url: "https://mullvad.net/en/help/using-mullvad-vpn-app" },
+      { label: "Monero: uloga punog čvora", url: "https://docs.getmonero.org/interacting/monerod-reference/" },
+      { label: "Monero: šta vidi view-only novčanik", url: "https://web.getmonero.org/resources/user-guides/view_only.html" },
+      { label: "SimpleX: privatno rutiranje poruka", url: "https://simplex.chat/faq/#does-simplex-protect-my-ip-address" },
+      { label: "SimpleX: preseljenje podataka na novi uređaj", url: "https://simplex.chat/docs/guide/managing-data.html#migrate-to-another-device" },
+      { label: "XMPP Standards Foundation: arhiva poruka (MAM)", url: "https://xmpp.org/extensions/xep-0313.html" },
+      { label: "GrapheneOS: odvojeni korisnički profili", url: "https://grapheneos.org/features#improved-user-profiles" },
+      { label: "GrapheneOS: pristup fajlovima i kontaktima", url: "https://grapheneos.org/usage#storage-access" },
+      { label: "Whonix: rizici kombinovanja Tora i tunela", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
+      { label: "cloud-init: podešavanje Linux mašine pri prvom pokretanju", url: "https://docs.cloud-init.io/en/latest/" },
+      { label: "Microsoft: PowerShell skripte", url: "https://learn.microsoft.com/en-us/powershell/scripting/overview" },
+      { label: "Monero: orezivanje (pruning) čvora", url: "https://www.getmonero.org/resources/moneropedia/pruning.html" },
     ],
   },
   {
     slug: "vpn-provera-prekida",
-    category: "Privatnost i infrastruktura",
+    category: "Privatnost",
     title: "Da li VPN stvarno štiti kad veza padne?",
     description: "Kako proveravamo da saobraćaj računara i virtuelnih mašina staje kad VPN tunel padne, umesto da nastavi mimo njega.",
     sections: [
@@ -638,15 +642,15 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "digitalna-privatnost", label: "Povezano · Virtuelne mašine, privatna komunikacija i Monero čvor" } },
     ],
     sources: [
-      { label: "Mullvad — kill switch, lockdown i pravila firewall-a", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/security.md" },
-      { label: "Mullvad — poznata curenja po sistemima", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/known-issues.md" },
-      { label: "libvirt — vezivanje mreže za jedan izlazni uređaj", url: "https://libvirt.org/formatnetwork.html" },
-      { label: "Whonix — kombinovanje VPN-a i Tora", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
+      { label: "Mullvad: kill switch, lockdown i pravila firewall-a", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/security.md" },
+      { label: "Mullvad: poznata curenja po sistemima", url: "https://github.com/mullvad/mullvadvpn-app/blob/main/docs/known-issues.md" },
+      { label: "libvirt: vezivanje mreže za jedan izlazni uređaj", url: "https://libvirt.org/formatnetwork.html" },
+      { label: "Whonix: kombinovanje VPN-a i Tora", url: "https://www.whonix.org/wiki/Tunnels/Introduction" },
     ],
   },
   {
     slug: "prenos-podataka-bez-rupa",
-    category: "Privatnost i infrastruktura",
+    category: "Infrastruktura i DevOps",
     title: "Kako prenosimo podatke bez rupa i duplikata?",
     description: "Kako dugačka obrada nastavlja posle prekida i kako drugi sistem dobija svaku promenu, na primeru onlajn prodavnice.",
     sections: [
@@ -675,10 +679,10 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Šta proveravamo pre puštanja u rad" } },
     ],
     sources: [
-      { label: "PostgreSQL — advisory lock i zaključavanje", url: "https://www.postgresql.org/docs/current/explicit-locking.html" },
-      { label: "PostgreSQL — upis ili izmena u jednom koraku", url: "https://www.postgresql.org/docs/current/sql-insert.html" },
-      { label: "Microservices.io — ponovljene poruke i idempotentan primalac", url: "https://microservices.io/patterns/data/transactional-outbox.html" },
-      { label: "Debezium — promene, brisanja i početni snimak iz PostgreSQL-a", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html" },
+      { label: "PostgreSQL: advisory lock i zaključavanje", url: "https://www.postgresql.org/docs/current/explicit-locking.html" },
+      { label: "PostgreSQL: upis ili izmena u jednom koraku", url: "https://www.postgresql.org/docs/current/sql-insert.html" },
+      { label: "Microservices.io: ponovljene poruke i idempotentan primalac", url: "https://microservices.io/patterns/data/transactional-outbox.html" },
+      { label: "Debezium: promene, brisanja i početni snimak iz PostgreSQL-a", url: "https://debezium.io/documentation/reference/stable/connectors/postgresql.html" },
     ],
   },
   {
@@ -724,10 +728,10 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "n8n-ai-workflow", label: "Povezano · Šta možemo da automatizujemo" } },
     ],
     sources: [
-      { label: "portfolio-workspace — ceo projekat na GitHub-u (engleski)", url: "https://github.com/bok1c4/portfolio-workspace" },
-      { label: "Arhitektura — dijagrami i tok podataka (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/ARCHITECTURE.md" },
-      { label: "Odluke — šta je izabrano i zašto (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/DECISIONS.md" },
-      { label: "Ugovori — šta delovi razmenjuju (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/CONTRACTS.md" },
+      { label: "portfolio-workspace: ceo projekat na GitHub-u (engleski)", url: "https://github.com/bok1c4/portfolio-workspace" },
+      { label: "Arhitektura: dijagrami i tok podataka (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/ARCHITECTURE.md" },
+      { label: "Odluke: šta je izabrano i zašto (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/DECISIONS.md" },
+      { label: "Ugovori: šta delovi razmenjuju (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/shared/CONTRACTS.md" },
     ],
   },
   {
@@ -784,15 +788,15 @@ export const journal: Article[] = [
       ], relatedArticle: { slug: "privatni-ai", label: "Povezano · Privatni AI na računaru ili u firmi" } },
     ],
     sources: [
-      { label: "Cloudflare Workers AI — besplatna dnevna kvota i cene", url: "https://developers.cloudflare.com/workers-ai/platform/pricing/" },
-      { label: "OpenRouter — limiti besplatnih modela", url: "https://openrouter.ai/docs/faq" },
-      { label: "OpenAI — kako se koriste podaci", url: "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" },
-      { label: "OpenAI — ChatGPT Plus", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" },
-      { label: "OpenAI — odvojena naplata za ChatGPT i API", url: "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform" },
-      { label: "Anthropic — Claude Pro", url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" },
-      { label: "Google — uslovi za Gemini API", url: "https://ai.google.dev/gemini-api/terms" },
-      { label: "Naša proba — svi rezultati testiranja (engleski)", url: "https://bok1c4.com/projects/ask-boris/evals" },
-      { label: "Naša proba — šta je menjano posle čitanja rezultata (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/ask-boris/evals/DISCLOSURES.md" },
+      { label: "Cloudflare Workers AI: besplatna dnevna kvota i cene", url: "https://developers.cloudflare.com/workers-ai/platform/pricing/" },
+      { label: "OpenRouter: limiti besplatnih modela", url: "https://openrouter.ai/docs/faq" },
+      { label: "OpenAI: kako se koriste podaci", url: "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" },
+      { label: "OpenAI: ChatGPT Plus", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" },
+      { label: "OpenAI: odvojena naplata za ChatGPT i API", url: "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform" },
+      { label: "Anthropic: Claude Pro", url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" },
+      { label: "Google: uslovi za Gemini API", url: "https://ai.google.dev/gemini-api/terms" },
+      { label: "Naša proba: svi rezultati testiranja (engleski)", url: "https://bok1c4.com/projects/ask-boris/evals" },
+      { label: "Naša proba: šta je menjano posle čitanja rezultata (engleski)", url: "https://github.com/bok1c4/portfolio-workspace/blob/main/ask-boris/evals/DISCLOSURES.md" },
     ],
   },
 ];
@@ -803,4 +807,6 @@ export const retiredArticle = "besplatan-ai-pretplata-ili-api";
 /** The article that explains how the workspace's projects fit together; `/system` leads to it. */
 export const systemArticle = "kako-projekti-rade-zajedno";
 
-export const journalUpdated = "2026-12-22";
+/** When the blog went public (bok1c4/prtf#74) and when its text last changed. */
+export const journalPublished = "2026-12-22";
+export const journalUpdated = "2026-12-24";

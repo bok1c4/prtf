@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import CaseNotes from "@/components/CaseNotes";
 import Container from "@/components/ui/Container";
@@ -8,7 +9,6 @@ import SmartLink from "@/components/ui/SmartLink";
 import RepositoryPage from "@/components/repositories/RepositoryPage";
 import PageScores from "@/components/workspace/PageScores";
 import ProjectOverview from "@/components/workspace/ProjectOverview";
-import { pageAlternates } from "@/data/locale";
 import { localizedProjects } from "@/data/projects-sr";
 import { workspaceProjectContext } from "@/data/work";
 import { projectEvidence } from "@/data/project-evidence";
@@ -28,7 +28,13 @@ type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
-  return { title: repositoryBySlug(project)?.name ?? project, alternates: localizedProjects.some(([slug]) => slug === project) ? pageAlternates(`/projects/${project}`, "en") : { canonical: `/projects/${project}` } };
+  return pageMetadata({
+    title: repositoryBySlug(project)?.name ?? project,
+    description: (isProject(project) && siteData().purposes[project]) || undefined,
+    path: `/projects/${project}`,
+    language: "en",
+    translated: localizedProjects.some(([slug]) => slug === project),
+  });
 }
 
 /** R-004 to R-008: a project's purpose, true status and documents. */

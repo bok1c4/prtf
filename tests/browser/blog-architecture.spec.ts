@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+// Measured at rest: an entrance in progress moves the page under a measurement,
+// and what it has not shown yet would be skipped by a check of colours.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const paths = {
   apps: "/blog/web-ili-mobilna-aplikacija",
   ai: "/blog/ai-u-svakodnevnom-radu",
@@ -671,37 +675,41 @@ for (const language of ["sr", "en"] as const) {
   });
 }
 
-test("the centered technology carousel runs on the home page only", async ({ page, request }) => {
-  await page.setViewportSize({ width: 1100, height: 800 });
-  await page.goto("/");
-  const home = page.getByRole("region", { name: "Technologies" });
-  const logos = home.getByRole("list");
-  await expect(logos.getByText("n8n", { exact: true })).toBeVisible();
-  await expect(logos.locator("..")).not.toHaveCSS("animation-name", "none");
-  await expect(home.getByRole("checkbox")).toHaveCount(0);
-  const bounds = await home.boundingBox();
-  expect(bounds).not.toBeNull();
-  expect(bounds!.x + bounds!.width / 2).toBeCloseTo(550);
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  for (const route of ["/blog", "/sr/blog"]) {
-    await page.goto(route);
-    await expect(page.getByRole("region", { name: /Technolog|Tehnolog/ })).toHaveCount(0);
-  }
+  test("the centered technology carousel runs on the home page only", async ({ page, request }) => {
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await page.goto("/");
+    const home = page.getByRole("region", { name: "Technologies" });
+    const logos = home.getByRole("list");
+    await expect(logos.getByText("n8n", { exact: true })).toBeVisible();
+    await expect(logos.locator("..")).not.toHaveCSS("animation-name", "none");
+    await expect(home.getByRole("checkbox")).toHaveCount(0);
+    const bounds = await home.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x + bounds!.width / 2).toBeCloseTo(550);
 
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/sr");
-  const strip = page.getByRole("region", { name: "Tehnologije" });
-  await expect(strip.getByRole("list").locator("..")).toHaveCSS("animation-name", "none");
-  await expect(strip.getByRole("list")).toHaveCSS("justify-content", "center");
-  await expect(strip.getByRole("checkbox")).toHaveCount(0);
-  await page.goto("/sr/blog/n8n-ai-workflow");
-  const article = page.getByRole("list", { name: "Tehnologije" });
-  await expect(article.getByText("n8n", { exact: true })).toBeVisible();
-  const sprite = await request.get("/technology-logos.svg");
-  expect(sprite.ok()).toBe(true);
-  expect(await sprite.text()).toContain('id="si-n8n"');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    for (const route of ["/blog", "/sr/blog"]) {
+      await page.goto(route);
+      await expect(page.getByRole("region", { name: /Technolog|Tehnolog/ })).toHaveCount(0);
+    }
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/sr");
+    const strip = page.getByRole("region", { name: "Tehnologije" });
+    await expect(strip.getByRole("list").locator("..")).toHaveCSS("animation-name", "none");
+    await expect(strip.getByRole("list")).toHaveCSS("justify-content", "center");
+    await expect(strip.getByRole("checkbox")).toHaveCount(0);
+    await page.goto("/sr/blog/n8n-ai-workflow");
+    const article = page.getByRole("list", { name: "Tehnologije" });
+    await expect(article.getByText("n8n", { exact: true })).toBeVisible();
+    const sprite = await request.get("/technology-logos.svg");
+    expect(sprite.ok()).toBe(true);
+    expect(await sprite.text()).toContain('id="si-n8n"');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
 });
 
 for (const language of ["sr", "en"] as const) {
