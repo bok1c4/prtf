@@ -12,7 +12,7 @@ export const SITE = {
   repo: "https://github.com/bok1c4/prtf",
 } as const;
 
-/** The studio site's address. Not set until that site is hosted: its links are then shown as "Coming soon". */
+/** The studio site's address (https://kibnet.rs in the published build). A build without it shows the links as "Coming soon". */
 export const kibnetUrl = process.env.NEXT_PUBLIC_KIBNET_URL || null;
 
 export function studioHome(language: "en" | "sr") {

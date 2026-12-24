@@ -47,10 +47,10 @@ The tests expect a build made from the fixtures, with no network. `.github/workf
 
 ### The studio link
 
-The studio's site is not hosted yet, so its link on the home page reads "Coming soon". Build with its address to turn it on:
+The studio's site is at [kibnet.rs](https://kibnet.rs). The published site is built with that address (the `verify` job of `.github/workflows/site.yml`), so the home page links the studio, the projects page and every article lead to it, and `/ask` forwards there. A build with no address shows the link as "Coming soon"; set the address to see it locally:
 
 ```bash
-NEXT_PUBLIC_KIBNET_URL=https://studio.example npm run build
+NEXT_PUBLIC_KIBNET_URL=https://kibnet.rs npm run build
 ```
 
 ## Editing content
