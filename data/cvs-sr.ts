@@ -17,7 +17,7 @@ const freelance = (...bullets: string[]): CvRole => ({
 const founder: CvRole = {
   heading: "Osnivač i konsultant za razvoj softvera · Kibnet",
   period: "Trenutno",
-  bullets: ["Vodim konsultacije sa klijentima, definišem obim projekta i sa timom dogovaram proveru i uvođenje poslovnih aplikacija, integracija i privatnog AI-ja."],
+  bullets: ["Vodim konsultacije sa klijentima, definišem obim projekta i sa timom dogovaram proveru i uvođenje poslovnih aplikacija, integracija i AI rešenja."],
 };
 const micro1: CvRole = {
   heading: "AI trener za softversko inženjerstvo (ugovor) · micro1", period: "Dec 2026 – danas",

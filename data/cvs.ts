@@ -39,7 +39,7 @@ const founder: CvRole = {
   heading: `${portfolioRole.en} · Kibnet`,
   period: "Present",
   bullets: [
-    "Run client consultations, define project scope, and agree on how the team will review and roll out business applications, integrations and private AI.",
+    "Run client consultations, define project scope, and agree on how the team will review and roll out business applications, integrations and AI solutions.",
   ],
 };
 

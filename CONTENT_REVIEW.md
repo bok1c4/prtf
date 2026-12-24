@@ -70,7 +70,7 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 
 ## Main CV summary (2026-12-24)
 
-- The second sentence of the main CV's summary is the owner's wording, given in chat on 2026-12-24: "My work covers business applications, integrations and AI solutions." The Serbian one is its translation. The Kibnet entry and the Experience text still say "private AI"; the owner did not ask to change them.
+- The second sentence of the main CV's summary is the owner's wording, given in chat on 2026-12-24: "My work covers business applications, integrations and AI solutions." The Serbian one is its translation. The Kibnet entry on the CVs and the founder's entry in `data/experience.ts` follow it (the owner, the same day: "promeni i Kibnet unos i tekst iskustva u AI solutions"). The blog and the studio's own description keep "private AI", where it names a specific service.
 
 ## System diagrams in the blog (2026-12-24)
 
