@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- Blog, new article in both languages, at the owner's request: "How does an ERP connect to the bank, distributors and logistics?" (`/blog/erp-banka-distributeri-logistika`), under Business applications. It maps a made-up wholesaler's SAP S/4HANA and the systems around it, says why an integration layer sits between them, and shows where AI reads a document and a person approves. Two new system diagrams, each a made-up example that says so: the map of the system, and a supplier invoice from arrival to the payment order. The article says it is not a client's project, that S/4HANA is licensed while its APIs are documented in public, and that under SAP's API policy the AI never calls SAP itself. It links the owner's Doc Intake project as the same pattern on Odoo, with the status the automation article already gives. The SAP mark joins the technology logos for the article's chips. The blog's date moves to today.
+
 ## 2026-12-24
 
 - Blog, "How do you budget for software and AI?", both languages: the studio's prices are gone, at the owner's request, since kibnet.rs no longer names any amount. The three sections that opened with a starting price now ask what the price of a website, an app, and AI and automation depends on, say that every price is on request and confirmed in a written quote, and list the usual shapes of a job without amounts. The booking example counts the first release and the added deposit in hours of work, not in euros. The amounts from public market sources are gone as well: the article says only that published prices vary widely and links the sources. It now names no amount of money at all.

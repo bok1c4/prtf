@@ -65,6 +65,53 @@ export const journal: Article[] = [
     ],
   },
   {
+    slug: "erp-banka-distributeri-logistika",
+    category: "Poslovne aplikacije",
+    title: "Kako se ERP povezuje sa bankom, distributerima i logistikom?",
+    description: "Mapa jednog SAP sistema i svega oko njega: šta teče između njih, kojim kanalom, i gde AI pomaže, a čovek odobrava.",
+    sections: [
+      { title: "Šta je zapravo povezano?", systems: ["erpMap"], paragraphs: [
+        "Uzmimo veleprodaju koja posao vodi u SAP S/4HANA. Porudžbine stižu od distributera, roba ide preko prevoznika, novac preko banke, a fakture dobavljača kroz SEF ili kao PDF. ERP je u sredini, ali većina posla se dešava na njegovim ivicama.",
+        "Dijagram ispod je mapa tog sistema. Svaka linija je jedna integracija: ima svoj format, svoj kanal i svoj način da zakaže.",
+      ], solutions: [
+        { title: "Distributeri", detail: "šalju porudžbine kao EDI poruke ili kroz portal. Prevodilac ih pretvara u porudžbinu u SAP-u." },
+        { title: "Prevoznici", detail: "dobijaju nalog za preuzimanje i vraćaju status isporuke." },
+        { title: "Banka", detail: "izvodi stižu kao camt.053, a nalozi za plaćanje odlaze kao pain.001." },
+        { title: "Dobavljači", detail: "fakture stižu kroz SEF ili kao PDF. AI čita polja, a razlike odobrava čovek." },
+        { title: "HR", detail: "obračun zarada stiže u finansije kao knjiženje, bez ličnih podataka koji tamo ne trebaju." },
+      ] },
+      { title: "Zašto integracioni sloj, a ne direktne veze?", paragraphs: [
+        "Spoljni sistem nikad ne upisuje pravo u bazu ERP-a. Sve ide kroz dokumentovane API-je, a između stoji sloj koji prevodi formate, pamti svaku poruku i ponavlja slanje kad druga strana ne odgovara.",
+        "Tako nadogradnja SAP-a ne ruši veze. Kad banka promeni format, menja se jedan prevodilac, a ne ceo sistem.",
+      ], solutions: [
+        { title: "Svaka poruka ima trag", detail: "vidi se kad je stigla, šta je postala u ERP-u i ko ju je odobrio." },
+        { title: "Ponavljanje bez duplikata", detail: "ista poruka poslata dva puta pravi jednu porudžbinu, a ne dve." },
+        { title: "Greška ide čoveku", detail: "poruka koja ne prođe proveru čeka u redu sa razlogom, umesto da nestane." },
+      ] },
+      { title: "Gde AI pomaže, a gde čovek odlučuje?", systems: ["erpInvoice"], paragraphs: [
+        "AI je dobar u čitanju dokumenata. Poređenje sa narudžbenicom i prijemom robe rade obična pravila, a o novcu odlučuje čovek. Zato AI predlaže polja, a razlike i plaćanje potvrđuje čovek.",
+        "AI ovde nikad ne poziva SAP. SAP-ova pravila ne dozvoljavaju da se njegovi API-ji koriste sa AI sistemima koji sami biraju i izvršavaju nizove poziva, osim kroz puteve koje je SAP za to predvideo. Zato poziv šalje običan program, uvek istim redom, tek pošto čovek odobri.",
+        "Isti oblik važi za izvode banke i za porudžbine koje stižu mejlom: dokument ulazi, AI predlaže, čovek odobrava, a rezultat upisuje program kroz API ERP-a.",
+      ], relatedArticle: { slug: "n8n-ai-workflow", label: "Povezano · Šta možemo da automatizujemo" } },
+      { title: "Na čemu se ovakav primer pravi?", paragraphs: [
+        "Ovo je prikaz pristupa, a ne opis projekta kod klijenta. SAP S/4HANA je licenciran sistem, ali su njegovi API-ji javno dokumentovani, a probno okruženje za njih je besplatno i služi samo za probu. Radni primer se zato pravi prema lažnom SAP servisu sa istim API-jima i izmišljenim podacima.",
+        "Isti obrazac važi za svaki ERP sa dokumentovanim API-jem. U svom radu ga primenjujem na Odoo: Doc Intake pretvara ulazni račun u nacrt u Odoo-u, a osoba ga pregleda pre nego što išta ode dalje. Dizajn je završen, a prvi deo je u izradi.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/sr/projects/doc-intake", detail: "Stranica projekta i trenutna faza." },
+      ] },
+    ],
+    sources: [
+      { label: "SAP: šta je SAP Business Accelerator Hub", url: "https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/what-is-sap-business-accelerator-hub" },
+      { label: "SAP: isprobavanje API-ja u probnom okruženju", url: "https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/trying-out-apis-in-sandbox-environment" },
+      { label: "SAP: pravila za korišćenje API-ja", url: "https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf" },
+      { label: "SAP: EDI i IDoc interfejs u prodaji", url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/3854b753128eb44ce10000000a174cb4.html" },
+      { label: "SAP Multi-Bank Connectivity: poruke koje se obrađuju automatski", url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/b8e68a90bfff4ff0906d5db5342bdece/aed382d64352443b987e43d91e001da6.html" },
+      { label: "ISO 20022: definicije poruka", url: "https://www.iso20022.org/iso-20022-message-definitions" },
+      { label: "SAP: knjiženje zarada iz SuccessFactors Employee Central Payroll", url: "https://help.sap.com/docs/SAP_S4HANA_CLOUD/6b39bd1d0e5e4099a5b65d835c29c696/25d820f179854df1ac53c0dd50fb1c12.html" },
+      { label: "Sistem e-faktura: specifikacija API-ja", url: "https://www.efaktura.gov.rs/tekst/368/specifikacija-aplikativnog-interfejsa-za-neposredan-pristup-sistemu-elektronskih-faktura.php" },
+    ],
+  },
+  {
     slug: "ai-u-svakodnevnom-radu",
     category: "AI i automatizacija",
     title: "Gde AI stvarno štedi vreme?",
@@ -809,4 +856,4 @@ export const systemArticle = "kako-projekti-rade-zajedno";
 
 /** When the blog went public (bok1c4/prtf#74) and when its text last changed. */
 export const journalPublished = "2026-12-22";
-export const journalUpdated = "2026-12-24";
+export const journalUpdated = "2026-12-26";

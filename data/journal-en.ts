@@ -21,6 +21,43 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
     ],
     sourceLabels: ["Square Appointments: online booking", "Astro: pages", "Next.js: server API", "Odoo: field service worksheets", "Expo: camera", "Expo: local SQLite database", "MDN: progressive web apps"],
   },
+  "erp-banka-distributeri-logistika": {
+    category: "Business applications",
+    title: "How does an ERP connect to the bank, distributors and logistics?",
+    description: "A map of one SAP system and everything around it: what flows between them, over which channel, and where AI helps while a person approves.",
+    sections: [
+      { title: "What is actually connected?", systems: ["erpMap"], paragraphs: [
+        "Take a wholesaler that runs its business in SAP S/4HANA. Orders come from distributors, goods travel with carriers, money moves through the bank, and supplier invoices arrive through SEF, Serbia's e-invoice system, or as PDFs. The ERP is in the middle, but most of the work happens at its edges.",
+        "The diagram below is a map of that system. Every line is one integration: it has its own format, its own channel and its own way of failing.",
+      ], solutions: [
+        { title: "Distributors", detail: "send orders as EDI messages or through a portal. A translator turns them into sales orders in SAP." },
+        { title: "Carriers", detail: "get the pickup order and send back the delivery status." },
+        { title: "Bank", detail: "statements arrive as camt.053, and payment orders leave as pain.001." },
+        { title: "Suppliers", detail: "invoices arrive through SEF or as PDFs. AI reads the fields, and a person approves the differences." },
+        { title: "HR", detail: "payroll arrives in finance as a posting, without the personal data that is not needed there." },
+      ] },
+      { title: "Why an integration layer and not direct links?", paragraphs: [
+        "An outside system never writes straight into the ERP's database. Everything goes through documented APIs, and in between sits a layer that translates formats, remembers every message and sends again when the other side does not answer.",
+        "That way an SAP upgrade does not break the links. When the bank changes its format, one translator changes, not the whole system.",
+      ], solutions: [
+        { title: "Every message leaves a trace", detail: "you can see when it arrived, what it became in the ERP and who approved it." },
+        { title: "Retries without duplicates", detail: "the same message sent twice makes one order, not two." },
+        { title: "An error goes to a person", detail: "a message that fails the check waits in a queue with its reason, instead of disappearing." },
+      ] },
+      { title: "Where does AI help, and where does a person decide?", systems: ["erpInvoice"], paragraphs: [
+        "AI is good at reading documents. Plain rules compare the invoice with the purchase order and the goods receipt, and a person decides about money. So AI proposes the fields, and a person confirms the differences and the payment.",
+        "AI never calls SAP here. SAP's rules do not allow its APIs to be used with AI systems that choose and run sequences of calls on their own, except through the routes SAP provides for that. So an ordinary program sends the call, always in the same order, and only after a person has approved.",
+        "The same shape holds for bank statements and for orders that arrive by email: a document comes in, AI proposes, a person approves, and a program writes the result through the ERP's API.",
+      ], relatedArticle: { slug: "n8n-ai-workflow", label: "Related · What can we automate?" } },
+      { title: "What is an example like this built on?", paragraphs: [
+        "This shows an approach, not a client's project. SAP S/4HANA is licensed software, but its APIs are publicly documented, and the sandbox for them is free and for testing only. A working example is therefore built against a mock SAP service with the same APIs and made-up data.",
+        "The same pattern holds for any ERP with a documented API. In my own work I apply it to Odoo: Doc Intake turns an incoming invoice into a draft in Odoo, and a person reviews it before anything goes further. The design is finished and the first part is being built.",
+      ], solutions: [
+        { title: "Doc Intake", href: "/projects/doc-intake", detail: "The project page and its current phase." },
+      ] },
+    ],
+    sourceLabels: ["SAP: what SAP Business Accelerator Hub is", "SAP: trying out APIs in a sandbox", "SAP: API policy", "SAP: EDI and the IDoc interface in sales", "SAP Multi-Bank Connectivity: message types processed automatically", "ISO 20022: message definitions", "SAP: payroll posting from SuccessFactors Employee Central Payroll", "Sistem e-faktura: API specification"],
+  },
   "ai-u-svakodnevnom-radu": {
     category: "AI and automation",
     title: "Where does AI really save time?",
