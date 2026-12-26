@@ -4,7 +4,7 @@ import styles from "./TechnologyLogos.module.css";
 
 const names = {
   astro: "Astro", react: "React", nextdotjs: "Next.js", expo: "Expo", typescript: "TypeScript",
-  python: "Python", go: "Go", odoo: "Odoo", postgresql: "PostgreSQL", sqlite: "SQLite",
+  python: "Python", go: "Go", odoo: "Odoo", sap: "SAP", postgresql: "PostgreSQL", sqlite: "SQLite",
   git: "Git", docker: "Docker", kubernetes: "Kubernetes", linux: "Linux", n8n: "n8n",
   ollama: "Ollama", nvidia: "NVIDIA", stripe: "Stripe",
   torproject: "Tor", grapheneos: "GrapheneOS", monero: "Monero", owasp: "OWASP",
@@ -19,6 +19,7 @@ export const portfolioTechnologies: Technology[] = [
 
 export const articleTechnologies: Partial<Record<string, Technology[]>> = {
   "web-ili-mobilna-aplikacija": ["astro", "react", "nextdotjs", "postgresql", "expo", "sqlite"],
+  "erp-banka-distributeri-logistika": ["sap", "odoo"],
   "privatni-ai": ["ollama", "nvidia"],
   "online-naplata": ["stripe"],
   "digitalna-privatnost": ["grapheneos", "torproject", "simplex", "xmpp", "monero"],

@@ -78,6 +78,15 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 - The seven diagrams in `data/architecture/systems.ts` are made-up examples of an approach, drawn for the three infrastructure articles, and each says so in its caption. They add no statement about the owner's work, a client or a running system: the portal for a computer repair shop is the same made-up example the articles already use. General practice in them rests on the sources each article links.
 - An article's date is the day the blog's text last changed (`journalUpdated`), and its first day the day the blog went public, 2026-12-22 (`bok1c4/prtf` pull request 74). The reading time is counted from the article's own words.
 
+## ERP integration article (2026-12-26)
+
+- Asked for by the owner in chat on 2026-12-26: ERP and SAP, with integration to banks, distributors, logistics and HR, shown with a diagram like the infrastructure ones. The owner approved a mockup of the article and its two diagrams the same day ("Odgovara, stavi na blog").
+- The article states no SAP work of the owner's or of a client: it says it shows an approach, and the wholesaler is made up. The owner said the same day that nobody on the team has worked with SAP, so no text may claim it.
+- Product facts link their source in the article and were read on 2026-12-26: SAP Business Accelerator Hub and its free sandbox for non-productive testing, the EDI and IDoc interface with the message types ORDERS, DESADV and INVOIC, pain.001 and camt.053 in ISO 20022 and in SAP Multi-Bank Connectivity, payroll posting from SAP SuccessFactors Employee Central Payroll, and the API specification of Serbia's e-invoice system. The module short names (SD, MM, FI, EWM) are SAP's own component names.
+- "AI never calls SAP" rests on SAP API Policy v.4.2026a, section 2.2.2, which prohibits API use with autonomous or generative AI systems that plan, select or execute sequences of API calls, except through SAP-endorsed routes. The article gives it as a rule to design around and does not say that any particular solution complies.
+- The sentence on Doc Intake repeats what the automation article already says (an incoming invoice becomes a draft in Odoo, a person reviews it, the design is finished and the first part is being built) and adds nothing to it.
+- The two diagrams `erpMap` and `erpInvoice` in `data/architecture/systems.ts` are made-up examples and each says so in its caption, like the seven before them.
+
 ## Free AI guide (2026-12-23)
 
 - Limits, prices and terms: the makers' own pages, linked in the article and read on 2026-12-23. The trial's figures are the published runs, as recorded for the earlier version of the article. The repair shop is made up.
