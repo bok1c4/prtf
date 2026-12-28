@@ -194,11 +194,34 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
   },
   "nadzor-i-oporavak-servisa": {
     category: "Infrastructure and DevOps",
-    title: "How do we know a service still works after five days?",
-    description: "Monitoring, logs, health checks, backups and automatic recovery, with the faults that appear only once a system has run for days.",
+    title: "How do we know a service works well under load?",
+    description: "How many people a system can serve, where it fails first and what the user sees past the limit, with the faults that appear only once a system has run for days.",
     sections: [
+      { title: "What does “under load” mean?", paragraphs: [
+        "A service that works for ten people does not have to work for a thousand. Load comes in three forms: many people at the same moment, a lot of data in the database, and long running without a break. Each one reveals a different fault.",
+        "Before a test we agree three numbers: how many people we expect in the busiest hour, how long a request may take and how many requests may fail. Without that agreement a test can neither pass nor fail.",
+      ] },
+      { title: "What do we measure?", systems: ["observability"], paragraphs: [
+        "We start with four things a user feels: how long they wait, how many requests there are, how many fail and how close the system is to its limit.",
+        "We don't look at waiting time as an average. If 95 of 100 requests arrive in half a second and five wait eight seconds, the average looks good, and five people leave. So we track how long the slowest five per cent of requests wait.",
+        "To that we add a number that matters to the business. If a shop usually gets an order every ten minutes and none for two hours, something is wrong even when every server looks healthy.",
+      ], solutions: [
+        { title: "Metrics", detail: "numbers over time. They say that something is wrong and since when." },
+        { title: "Logs", detail: "records of events. They say what happened in one request." },
+        { title: "Traces", detail: "a request's path through the frontend, backend, database and outside services. They say where it waited." },
+      ] },
+      { title: "Which tests do we run?", paragraphs: [
+        "Each test answers one question. We start with the shortest.",
+        "We run the test in an environment that resembles production, with the amount of data the system holds in real use. A query that is fast over a thousand rows can be slow over a million.",
+      ], solutions: [
+        { title: "A short test", detail: "a few users for a couple of minutes. It shows that the test script and the system work before we spend hours." },
+        { title: "An ordinary day", detail: "the expected number of users, rising and falling gradually. It shows whether the system meets the agreed numbers." },
+        { title: "Past the limit", detail: "more users than we expect, until something fails. It shows where the limit is and what breaks first." },
+        { title: "A sudden spike", detail: "traffic multiplies within a minute, as after an announcement or a campaign. It shows whether the system adapts in time." },
+        { title: "A long run", detail: "an ordinary day, but for hours or days. It catches what runs out slowly." },
+      ] },
       { title: "What breaks only after a few days?", paragraphs: [
-        "An app that works on release day can stop later without a single code change. Usually something is slowly running out or expiring.",
+        "An app that works on release day can stop later without a single code change. Usually something is slowly running out or expiring. That is why a long run takes days, not minutes.",
       ], solutions: [
         { title: "The disk fills up", detail: "logs and temporary files grow. We limit their size and age and send an alert before space runs out." },
         { title: "Memory grows", detail: "a process does not release it. This shows in a trial of several days, not in a five-minute test." },
@@ -206,17 +229,23 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "A certificate or access expires", detail: "renewal is automatic, and an alert arrives weeks earlier." },
         { title: "The job queue grows", detail: "new jobs arrive faster than they are processed. We track the age of the oldest job." },
       ] },
-      { title: "What do we measure?", systems: ["observability"], paragraphs: [
-        "We start with four things a user feels: how long they wait, how many requests there are, how many fail and how close the system is to its limit.",
-        "To that we add a number that matters to the business. If a shop usually gets an order every ten minutes and none for two hours, something is wrong even when every server looks healthy.",
+      { title: "Where does the system fail first?", paragraphs: [
+        "The limit is rarely where we expect it. When waiting time grows, we follow one slow request through the whole system and see where it stood still.",
+        "After a fix we repeat the same test. One change, one measurement.",
       ], solutions: [
-        { title: "Metrics", detail: "numbers over time. They say that something is wrong and since when." },
-        { title: "Logs", detail: "records of events. They say what happened in one request." },
-        { title: "Traces", detail: "a request's path through the frontend, backend, database and outside services. They say where it waited." },
+        { title: "Database connections", detail: "a database accepts a limited number of connections. When the application holds them all, new requests wait even though the processor is idle." },
+        { title: "A slow query", detail: "an index is missing or the query reads the whole table. With little data this does not show." },
+        { title: "An outside service", detail: "payments, email or an AI model have limits of their own. Our system waits for them." },
+        { title: "A shared part", detail: "adding copies of a service helps until the database or a shared queue becomes the bottleneck." },
+        { title: "The job queue", detail: "jobs arrive faster than they are processed, so confirmations and reports are late." },
       ] },
-      { title: "What makes a log useful?", paragraphs: [
-        "Every request gets a number that appears in all parts of the system. When a customer reports an error, that number finds the whole path, so we don't have to guess by the time.",
-        "We don't log passwords, keys, card details or whole messages. Logs are kept away from the server, with a set retention period, so they stay available if the server fails or someone takes it over.",
+      { title: "What does the user see past the limit?", paragraphs: [
+        "A system past its limit must not stop for everyone. We agree in advance what it does when there are more requests than it can handle.",
+      ], solutions: [
+        { title: "Refuse early", detail: "the excess requests get a clear message at once, instead of everyone waiting and everyone failing." },
+        { title: "A time limit", detail: "every call to the database and to an outside service has a time limit. A request that waits too long frees its place." },
+        { title: "Less, but working", detail: "secondary features, such as recommendations and reports, are switched off so that buying stays available." },
+        { title: "Into the queue", detail: "work that can wait goes into a queue and is processed when the rush is over." },
       ] },
       { title: "How does a system recover on its own?", flow: ["A check fails", "The copy gets no traffic", "Restart", "The check passes", "Traffic returns"], paragraphs: [
         "Automatic recovery handles known, short faults. The service checks itself, and its environment reacts to the answer.",
@@ -227,6 +256,10 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Circuit breaker", detail: "when an outside service keeps failing, we stop calling it for a while and show the user what still works." },
         { title: "Resuming a job", detail: "a queued job is repeated with the same key, so an email or payment is not processed twice." },
       ] },
+      { title: "What makes a log useful?", paragraphs: [
+        "Every request gets a number that appears in all parts of the system. When a customer reports an error, that number finds the whole path, so we don't have to guess by the time.",
+        "We don't log passwords, keys, card details or whole messages. Logs are kept away from the server, with a set retention period, so they stay available if the server fails or someone takes it over.",
+      ] },
       { title: "Where does automation have to stop?", paragraphs: [
         "A restart can also hide a fault. If a service comes back ten times in an hour, users still feel it and the cause remains. So we count restarts and call a person after an agreed limit.",
         "We don't restore a database from a backup automatically, because that could erase correct new data. A person makes that decision, using instructions written before the fault.",
@@ -235,12 +268,22 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "We send an alert when a user has a problem or soon will, and when someone can do something about it. The rest waits for the morning review. If the phone rings for every small thing, people stop looking at it.",
         "At least one check comes from outside, from another network. When a whole server is down, it cannot report that itself.",
       ] },
+      { title: "Example · A shop before a campaign", flow: ["Agree the numbers", "Run the test", "Find the bottleneck", "Fix and repeat"], paragraphs: [
+        "The numbers in this example are made up. On an ordinary day the shop has 40 visitors at the same time. For a campaign it expects 400. The agreement: 95 per cent of pages open in under a second, and fewer than one request in a hundred fails.",
+        "The ordinary-day test passes. In the test past the limit, at 250 visitors, waiting time jumps to six seconds. The trace of a slow request shows that the catalogue page holds a database connection while it waits for an outside price service.",
+        "After the fix, prices are remembered for a short time and the call to that service has a time limit. The same test now passes up to 450 visitors. A two-day long run shows that the memory of one process grows slowly, so we fix that as well before the campaign.",
+      ] },
+      { title: "From my work · Work over millions of records", paragraphs: [
+        "On FairMaterials, I reduced dashboard load time from 2.8 to 0.55 seconds by moving some work from opening the dashboard to refreshing its data. The two modules I work on process 12–15 million accounting, purchasing and inventory records. Recalculations can resume after an interruption and are safe to repeat, so a failed run never leaves a reporting period empty.",
+        "With that much data, the load is not visitors but work that runs for a long time. What matters then is how long the whole run takes, not a single request.",
+      ] },
       { title: "The checks we repeat", systems: ["backup"], paragraphs: [
+        "We repeat the load test after every larger change, with the same script, and compare it with the previous result.",
         "Once a month we restore the database from a backup to a separate place and measure how long it takes. From time to time we deliberately stop one copy of a service and see whether a user would notice.",
         "After every serious fault we write down what happened and add a test or an alert that would catch it earlier next time.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Related · Simulation of a slow database and recovery" } },
     ],
-    sourceLabels: ["Google SRE: the four golden signals", "Kubernetes: health probes", "OpenTelemetry: metrics, logs and traces", "OWASP: what to log", "PostgreSQL: backup and restore"],
+    sourceLabels: ["Google SRE: the four golden signals", "k6: types of load test", "Google SRE: handling overload", "PostgreSQL: connection limits", "Kubernetes: health probes", "OpenTelemetry: metrics, logs and traces", "OWASP: what to log", "PostgreSQL: backup and restore"],
   },
   "kako-prepoznati-napad": {
     category: "Infrastructure and DevOps",

@@ -68,7 +68,7 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 
 ## Infrastructure articles (2026-12-23)
 
-- General practice with made-up examples and sources linked in each article; they claim no client work and no running system of the owner's. The one real example is this site's own release, from `.github/workflows/site.yml`.
+- General practice with made-up examples and sources linked in each article; they claim no client work and no running system of the owner's. The one real example is this site's own release, from `.github/workflows/site.yml`. Since 2026-12-29 the article on load has one section from the owner's work, recorded under "Service under load article" below.
 
 ## Main CV summary (2026-12-24)
 
@@ -87,6 +87,13 @@ Source of truth: the content in `data/`, from which `/resume` and the CV PDF (`p
 - "AI never calls SAP" rests on SAP API Policy v.4.2026a, section 2.2.2, which prohibits API use with autonomous or generative AI systems that plan, select or execute sequences of API calls, except through SAP-endorsed routes. The article gives it as a rule to design around and does not say that any particular solution complies.
 - The sentence on Doc Intake repeats what the automation article already says (an incoming invoice becomes a draft in Odoo, a person reviews it, the design is finished and the first part is being built) and adds nothing to it.
 - The two diagrams `erpMap` and `erpInvoice` in `data/architecture/systems.ts` are made-up examples and each says so in its caption, like the seven before them.
+
+## Service under load article (2026-12-29)
+
+- Asked for by the owner in another session of 2026-12-28 ("How do we know a service works optimally under load"), where the owner chose to replace the existing article `nadzor-i-oporavak-servisa` and to hand the text to the site's session for a pull request. The owner had not read the text when the pull request was opened.
+- General practice, written as a procedure: no load test of the owner's is published, so the article states no measured result of one. The shop before a campaign is made up, and the section's first sentence says its numbers are.
+- "From my work · Work over millions of records" adds no new fact. The dashboard load time, 2.8 to 0.55 seconds, and the sentence on moving work from opening the dashboard to refreshing its data repeat the article `provera-pre-produkcije`. The 12–15 million records and the resumable recalculations repeat `fairphoneWork` in `data/experience.ts`. The client is not named.
+- The three new sources were read on 2026-12-29: k6's test types (smoke, average-load, stress, spike, soak and breakpoint; the article's five tests follow them under plain names), Google SRE's chapter on handling overload (degraded responses, rejecting requests early, retries) and PostgreSQL's connection settings (`max_connections`).
 
 ## Free AI guide (2026-12-23)
 
