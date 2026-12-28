@@ -7,10 +7,19 @@ export const serbianCvHeader = {
   languages: "Srpski: maternji · Engleski: tečno, svakodnevna poslovna komunikacija",
 };
 
-const fairphone = (...bullets: string[]): CvRole => ({
+// The Fairphone entry of the owner's LinkedIn profile, in Serbian (owner's request, 2026-12-28).
+const fairphone: CvRole = {
   heading: "Softverski inženjer (B2B ugovor) · Fairphone", period: "Maj 2025 – danas",
-  meta: "Angažman preko KIBNET-a, Beograd · Python, Odoo, PostgreSQL, OWL, GitLab", bullets,
-});
+  meta: "Angažman preko KIBNET-a, Beograd · Python, Odoo, PostgreSQL, OWL, GitLab",
+  bullets: [
+    "Razvoj i održavanje Odoo ERP modula kompanije: sa korisnicima definišem zahteve, pregledam kod u GitLab-u i isporučujem izmene u produkciju.",
+    "Osmislio i izradio FairMaterials, koji povezuje nabavku sa praćenjem odgovornog porekla materijala: svaka isporuka dobavljača pretvara se u grame zlata, kobalta, kalaja i volframa prema sastavu materijala svakog proizvoda kakav je bio u tom trenutku, zatim se raspodeljuje po programima odgovorne nabavke i beleži u potpisanoj evidenciji materijala.",
+    "Razvio GHG modul, koji povezuje finansije i nabavku sa obračunom emisija: emisije (kgCO₂e) računa iz knjigovodstvenih stavki i porudžbina dobavljačima, pomoću pravila za izbor emisionih faktora i kursa za svaki period.",
+    "Ova dva modula zajedno obrađuju 12–15 miliona knjigovodstvenih, nabavnih i skladišnih zapisa, mesečno, kvartalno ili godišnje.",
+    "Omogućio da se ponovni obračuni nastave posle prekida i bezbedno ponove, uz PostgreSQL advisory zaključavanja, pa neuspeo obračun nikad ne ostavlja izveštajni period praznim.",
+    "Napravio prototip CDC (change data capture) API-ja, preko kog drugi poslovni sistemi prate svaku izmenu u ERP-u po redu, bez preskakanja.",
+  ],
+};
 const freelance = (...bullets: string[]): CvRole => ({
   heading: "Samostalni full-stack inženjer", period: "2024", bullets,
 });
@@ -37,12 +46,6 @@ const intern: CvRole = {
   bullets: ["Izrada i stilizovanje sajtova u HTML-u, CSS-u i JavaScript-u."],
 };
 const earlier = "Frontend programer (nepuno radno vreme), Zaječar, 2023. · Praksa u veb razvoju, školski program, Zaječar, 2022.";
-const ownership = "Vodim razvoj novih Odoo modula i održavam postojeće. Sa korisnicima definišem zahteve, pregledam kod u GitLab-u i vodim izmene do produkcije.";
-const materials = "Izradio FairMaterials od početka (u produkciji od avgusta 2026). Stavke nabavke pretvara u grame zlata, kobalta, kalaja i volframa prema verzionisanim recepturama, raspodeljuje ih po programima odgovorne nabavke i beleži u potpisanoj evidenciji uz zaokruživanje na 1 µg metodom najvećeg ostatka.";
-const carbon = "Razvio GHG modul za obračun emisija. Finansijske i nabavne stavke pretvaraju se u kgCO₂e pomoću pravila za izbor emisionih faktora i kursa za odgovarajući period.";
-const volume = "Moduli FairMaterials i GHG obrađuju oko 12–15 miliona knjigovodstvenih, nabavnih i skladišnih zapisa, od toga preko 5 miliona proknjiženih stavki za 2025. godinu.";
-const rebuild = "Omogućio ponovni obračun u delovima i nastavak posle prekida. PostgreSQL zaključavanja, atomsko preuzimanje posla i idempotentna obrada omogućavaju zamenu rezultata u jednom koraku.";
-const cdc = "Napravio prototip CDC API-ja. Spoljni sistemi preuzimaju Odoo izmene u grupama sa kursorom i potvrdom redosleda.";
 const admin = "Izradio administraciju prodavnice u Next.js-u i TypeScript-u za proizvode, kategorije, porudžbine i istoriju.";
 const events = "Go servis šalje nove porudžbine i izmene proizvoda administraciji u realnom vremenu preko WebSocket-a. PostgreSQL sa Prisma i GORM alatima.";
 const repo = "github.com/bok1c4/portfolio-workspace";
@@ -72,7 +75,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Korisnički interfejs", "React, Next.js, Tailwind CSS, Odoo OWL"],
       ["Cloud i DevOps", "Docker, GitHub Actions, GitLab CI, Vercel, Heroku, Neon, Supabase, AWS, Railway, Cloudflare Workers i D1, Firebase, Grafana, Azure (studije), OpenTelemetry, Linux"],
     ],
-    experience: [founder, fairphone(ownership, materials, carbon, volume), micro1, freelance(admin, events)],
+    experience: [founder, fairphone, micro1, freelance(admin, events)],
     earlier,
     projects: [studioAssistant, {
       ...platform,
@@ -94,7 +97,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, libpqxx, Redis, RabbitMQ, CDC"],
       ["Izgradnja i rad", "Make, CMake, sanitizatori, Docker, GitHub Actions, GitLab CI, Railway, Neon, AWS, Cloudflare Workers, Azure (studije), Prometheus, Grafana i OpenTelemetry"],
     ],
-    experience: [fairphone(rebuild, cdc, materials, volume, ownership), founder, micro1, freelance(events)],
+    experience: [fairphone, founder, micro1, freelance(events)],
     earlier,
     projects: [
       project("HTTP-Proxy: višeslojni šifrovani proksi", "· C++17, OpenSSL, niti · github.com/bok1c4/HTTP-Proxy", "HTTP putuje kroz 1–5 proksi čvorova uz AES-256-GCM po slojevima. CI pokriva jedinice mrežnog koda i end-to-end testove sa 1, 2 i 5 čvorova."),
@@ -114,7 +117,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["DevOps", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Heroku, Neon, Supabase, AWS, Railway, Cloudflare, Firebase, Azure (studije), OpenTelemetry, Prometheus, Grafana, Linux"],
       ["AI", "OpenAI API, RAG, evaluacije LLM-a, Claude Code, Codex"],
     ],
-    experience: [fairphone(materials, carbon, rebuild, volume, cdc, ownership), founder, micro1, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
+    experience: [fairphone, founder, micro1, freelance(admin, events, "Izradio i NestJS REST servise sa autentikacijom, PostgreSQL-om i React interfejsom.")],
     earlier,
     projects: [
       studioAssistant,
@@ -134,7 +137,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, PL/pgSQL, materijalizovani prikazi, Redis, RabbitMQ, Prisma, GORM"],
       ["DevOps i AI", "Docker, Compose, Nginx, GitHub Actions, GitLab CI, Vercel, Heroku, AWS, Railway, Cloudflare, Firebase, Azure (studije), Linux, MCP, RAG, OpenAI API"],
     ],
-    experience: [fairphone(ownership, materials, carbon, volume, rebuild), founder, micro1, freelance(admin, events), frontend],
+    experience: [fairphone, founder, micro1, freelance(admin, events), frontend],
     earlier: "Praksa u veb razvoju, školski program, Zaječar, 2022.",
     projects: [studioAssistant, copilot, insight],
     also: "MindLockr · Go, Wails, React, TypeScript, Zustand · desktop trezor za lokalno OpenPGP šifrovanje.",
@@ -150,7 +153,7 @@ const translated: Record<Cv["slug"], Content> = {
       ["Podaci", "PostgreSQL, Redis, Prisma"],
       ["Platforme", "Vercel, Heroku, Supabase, AWS, Cloudflare, Firebase, GitHub Pages, Railway, Azure (studije), Docker, Nginx, Linux"],
     ],
-    experience: [fairphone(materials, carbon, volume, ownership), founder, micro1, freelance(admin, events), frontend, intern],
+    experience: [fairphone, founder, micro1, freelance(admin, events), frontend, intern],
     projects: [
       project("bok1c4.com: lični portfolio", "· Next.js 15, React 19, TypeScript, Tailwind CSS · github.com/bok1c4/prtf",
         "Statički sajt iz fiksiranih verzija repozitorijuma prikazuje dokumentaciju i rezultate evaluacija. Browser testovi proveravaju privatnost, a build priprema verzije CV-ja za štampu na jednoj strani."),

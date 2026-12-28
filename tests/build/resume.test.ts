@@ -32,7 +32,7 @@ describe("the five CVs (S-17)", () => {
       expect(textOf(html, "data-headline")).toBe(cv.headline);
       const role = cv.experience.find((entry) => entry.heading.includes("Fairphone"));
       const sr = cv.path.startsWith("/sr/");
-      expect(role?.bullets.join(" "), cv.path).toContain(sr ? "razvoj novih Odoo modula i održavam postojeće" : "development of new Odoo modules and maintain existing ones");
+      expect(role?.bullets.join(" "), cv.path).toContain(sr ? "Razvoj i održavanje Odoo ERP modula" : "Development and maintenance of the company's Odoo ERP modules");
       expect(role?.bullets.join(" "), cv.path).toContain(sr ? "pregledam kod u GitLab-u" : "review code in GitLab");
       expect(roles, cv.path).toContain(sr ? "Samostalni full-stack inženjer" : "Freelance Full-Stack Developer");
       expect(text, cv.path).not.toMatch(/Tokos/i);
