@@ -9,7 +9,7 @@ export const serbianCvHeader = {
 
 // The Fairphone entry of the owner's LinkedIn profile, in Serbian (owner's request, 2026-12-28).
 const fairphone: CvRole = {
-  heading: "Softverski inženjer (B2B ugovor) · Fairphone", period: "Maj 2025 – danas",
+  heading: "Softverski inženjer (B2B ugovor) · Fairphone", period: "Sep 2025 – danas",
   meta: "Angažman preko KIBNET-a, Beograd · Python, Odoo, PostgreSQL, OWL, GitLab",
   bullets: [
     "Razvoj i održavanje Odoo ERP modula kompanije: sa korisnicima definišem zahteve, pregledam kod u GitLab-u i isporučujem izmene u produkciju.",

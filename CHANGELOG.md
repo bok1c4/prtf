@@ -2,7 +2,7 @@
 
 ## 2026-12-28
 
-- CVs in both languages: the Fairphone entry now reads as on the owner's LinkedIn profile, at the owner's request. All ten CVs carry the same six lines: development and maintenance of the Odoo ERP modules, FairMaterials, the GHG module, the 12–15 million records both modules process (monthly, quarterly or yearly), resumable recalculations, and the CDC prototype. Before, each CV had its own selection and wording. Gone from the CVs with it: "live since August 2026", the rounding at 1 µg, the 5+ million journal lines for 2025 and the dashboards line. The Serbian CVs carry a translation of the same lines. The start date stays May 2025, as recorded. PDFs printed again, each on one A4 page.
+- CVs in both languages: the Fairphone entry now reads as on the owner's LinkedIn profile, at the owner's request. All ten CVs carry the same six lines: development and maintenance of the Odoo ERP modules, FairMaterials, the GHG module, the 12–15 million records both modules process (monthly, quarterly or yearly), resumable recalculations, and the CDC prototype. Before, each CV had its own selection and wording. Gone from the CVs with it: "live since August 2026", the rounding at 1 µg, the 5+ million journal lines for 2025 and the dashboards line. The Serbian CVs carry a translation of the same lines. The start of the Fairphone contract is now September 2025 on every CV, as on the profile and as the owner confirmed the same day; the CVs said May 2025 before. PDFs printed again, each on one A4 page.
 
 ## 2026-12-26
 

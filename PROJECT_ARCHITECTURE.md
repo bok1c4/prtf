@@ -2,7 +2,7 @@
 
 What may be said about each system on the site and where it comes from. Client work is licensed and under agreement; the owner confirmed on 2026-11-07 that the agreement allows the level of detail below, and nothing beyond it.
 
-## Fairphone (since May 2025, B2B contract via KIBNET)
+## Fairphone (since September 2025, B2B contract via KIBNET)
 
 Odoo 16, Python, PostgreSQL, OWL, GitLab; the owner is responsible for the EU-side sustainability modules (FairMaterials and GHG, both in production) and works the full cycle (requirements with stakeholders, GitLab merge-request review, deployment to production on Odoo.sh / Dooba). The details added on 2026-11-07 for the resume (tungsten, 1 µg rounding, the collectors, the job mechanics, the reporting stack, and the dashboard load time) are the owner's own resume text.
 

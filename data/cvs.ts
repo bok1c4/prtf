@@ -84,7 +84,7 @@ export const cvs: Cv[] = [
       founder,
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       micro1Short,
@@ -141,7 +141,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -212,7 +212,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -272,7 +272,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -330,7 +330,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
