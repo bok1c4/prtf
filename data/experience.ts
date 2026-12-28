@@ -9,15 +9,17 @@ export const founderRole: Role = {
   ],
 };
 
-export const fairphoneScope =
-  "Lead development of new Odoo modules and maintain existing ones. Work with stakeholders on requirements, review code in GitLab, and take changes through to production.";
-
-export const fairphoneVolume =
-  "Process roughly 12–15 million accounting, purchasing and stock records across the FairMaterials and GHG modules, including 5+ million posted journal lines for 2025.";
-
-export const fairphoneOverview = [
-  fairphoneScope,
-  "Work includes material traceability and greenhouse-gas reporting from finance and purchasing data.",
+/**
+ * The Fairphone entry, word for word as on the owner's LinkedIn profile
+ * (owner's request, 2026-12-28). Every CV shows these six lines.
+ */
+export const fairphoneWork = [
+  "Development and maintenance of the company's Odoo ERP modules: gather requirements with stakeholders, review code in GitLab and ship changes to production.",
+  "Designed and built FairMaterials, which links purchasing to responsible-sourcing tracking: every supplier delivery is converted into grams of gold, cobalt, tin and tungsten, based on each product's material composition as it stood at the time, then allocated to fair-sourcing programs and recorded in a signed material ledger.",
+  "Built the GHG module, which links finance and purchasing to carbon accounting: it calculates emissions (kgCO₂e) from accounting entries and supplier orders, using rule-matched emission factors and the exchange rate of each period.",
+  "Together the two modules process 12–15 million accounting, purchasing and inventory records, running monthly, quarterly or yearly.",
+  "Made recalculations resumable and safe to repeat, using PostgreSQL advisory locks, so a failed run never leaves a reporting period empty.",
+  "Prototyped a change data capture (CDC) API that lets other business systems follow every change in the ERP in order, with none skipped.",
 ];
 
 /**
@@ -48,15 +50,7 @@ export const roles: Role[] = [
     meta: "Contracted via KIBNET, Belgrade",
     summary:
       "Python · Odoo · PostgreSQL · OWL · GitLab. Odoo module development, maintenance and delivery.",
-    highlights: [
-      "FairMaterials, designed and built from scratch (live since August 2026): turns received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, splits them across fair-sourcing programs with largest-remainder rounding at 1 µg, and posts them to a signed material ledger.",
-      "GHG module for carbon accounting: finance and supply collectors turn journal items and received purchase lines into kgCO₂e, using rule-matched emission factors and per-period currency rates.",
-      "Resumable background jobs: chunked rebuilds under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
-      "Reporting: OWL dashboards on JSON routes backed by materialized SQL views refreshed in dependency order.",
-      fairphoneVolume,
-      "CDC API (prototype): external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-      fairphoneScope,
-    ],
+    highlights: fairphoneWork,
     note: "Client-owned, licensed software; details limited by agreement.",
   },
   {

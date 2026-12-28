@@ -1,5 +1,5 @@
 import { portfolioRole } from "./site";
-import { fairphoneScope, fairphoneVolume, micro1Work } from "./experience";
+import { fairphoneWork, micro1Work } from "./experience";
 
 // The five CVs the owner accepted on 2026-12-09, as written for the site by
 // the CV-rework session (amendment S-17 in the workspace; sources in
@@ -84,13 +84,8 @@ export const cvs: Cv[] = [
       founder,
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
-        bullets: [
-          fairphoneScope,
-          "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
-          "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
-          fairphoneVolume,
-        ],
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        bullets: fairphoneWork,
       },
       micro1Short,
       {
@@ -146,14 +141,8 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
-        bullets: [
-          "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
-          "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-          "Designed and built FairMaterials from scratch (live since August 2026): converts purchase lines into grams of four metals through time-versioned recipes, with largest-remainder rounding at 1 µg, posted to a signed material ledger.",
-          fairphoneVolume,
-          fairphoneScope,
-        ],
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        bullets: fairphoneWork,
       },
       founder,
       micro1,
@@ -223,15 +212,8 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
-        bullets: [
-          "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes, allocates them across fair-sourcing programs (largest-remainder rounding at 1 µg) and posts them to a signed material ledger.",
-          "Built the GHG module for carbon accounting: finance and supply collectors compute kgCO₂e from journal items and purchase lines using rule-matched emission factors and per-period currency rates.",
-          "Made rebuilds resumable and safe to rerun: chunked jobs under PostgreSQL advisory locks, an atomic UPDATE … RETURNING job claim and idempotent replays; new rows are swapped in one step, so a failed run never leaves a period empty.",
-          fairphoneVolume,
-          "Prototyped a change data capture (CDC) API: external systems such as data warehouses read Odoo changes in cursor-based batches, acknowledged in order so no change is skipped.",
-          fairphoneScope,
-        ],
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        bullets: fairphoneWork,
       },
       founder,
       micro1Short,
@@ -290,14 +272,8 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
-        bullets: [
-          fairphoneScope,
-          "Designed and built FairMaterials from scratch (live since August 2026): converts received purchase lines into grams of gold, cobalt, tin and tungsten through time-versioned product recipes and posts them to a signed material ledger.",
-          "Built the GHG module for carbon accounting: collectors compute kgCO₂e from journal items and purchase lines.",
-          fairphoneVolume,
-          "Made rebuilds resumable with chunked jobs under PostgreSQL advisory locks and idempotent replays, so a failed run never leaves a period empty.",
-        ],
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        bullets: fairphoneWork,
       },
       founder,
       micro1,
@@ -354,12 +330,8 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "May 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
-        bullets: [
-          "Designed and built FairMaterials from scratch (live since August 2026), which tracks gold, cobalt, tin and tungsten in purchased products, and the GHG module, which reports kgCO₂e from finance and supply data.",
-          fairphoneVolume,
-          fairphoneScope,
-        ],
+        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
+        bullets: fairphoneWork,
       },
       founder,
       micro1,
