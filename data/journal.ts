@@ -273,11 +273,34 @@ export const journal: Article[] = [
   {
     slug: "nadzor-i-oporavak-servisa",
     category: "Infrastruktura i DevOps",
-    title: "Kako znamo da servis radi i posle pet dana?",
-    description: "Praćenje rada, logovi, provere zdravlja, rezervne kopije i automatski oporavak, uz kvarove koji se pojave tek kad sistem radi danima.",
+    title: "Kako znamo da servis radi dobro i pod opterećenjem?",
+    description: "Koliko ljudi sistem podnosi, gde prvo popusti i šta korisnik vidi kad se granica pređe, uz kvarove koji se pojave tek kad sistem radi danima.",
     sections: [
+      { title: "Šta znači „pod opterećenjem“?", paragraphs: [
+        "Servis koji radi za deset ljudi ne mora da radi za hiljadu. Opterećenje dolazi u tri oblika: mnogo ljudi u istom trenutku, mnogo podataka u bazi i dug rad bez prekida. Svaki otkriva drugačiji kvar.",
+        "Pre probe dogovaramo tri broja: koliko ljudi očekujemo u najprometnijem satu, koliko sme da se čeka i koliko zahteva sme da ne uspe. Bez tog dogovora proba nema ni prolaz ni pad.",
+      ] },
+      { title: "Šta merimo?", systems: ["observability"], paragraphs: [
+        "Krećemo od četiri stvari koje korisnik oseti: koliko se čeka, koliko ima zahteva, koliko njih ne uspe i koliko je sistem blizu granice.",
+        "Čekanje ne gledamo kao prosek. Ako 95 od 100 zahteva stigne za pola sekunde, a pet čeka osam sekundi, prosek izgleda dobro, a petoro ljudi odlazi. Zato pratimo koliko čeka najsporijih pet odsto zahteva.",
+        "Na to dodajemo brojku važnu za posao. Ako prodavnica obično ima porudžbinu svakih deset minuta, a dva sata nema nijedne, nešto nije u redu i kad svi serveri izgledaju zdravo.",
+      ], solutions: [
+        { title: "Metrike", detail: "brojevi kroz vreme. Kažu da nešto nije u redu i od kada." },
+        { title: "Logovi", detail: "zapisi o događajima. Kažu šta se desilo u jednom zahtevu." },
+        { title: "Tragovi", detail: "put zahteva kroz frontend, backend, bazu i spoljne servise. Kažu gde se čekalo." },
+      ] },
+      { title: "Koje probe radimo?", paragraphs: [
+        "Svaka proba odgovara na jedno pitanje. Krećemo od najkraće.",
+        "Probu radimo na okruženju koje liči na produkciju i sa količinom podataka kakvu sistem ima u radu. Upit koji je brz nad hiljadu redova može da bude spor nad milion.",
+      ], solutions: [
+        { title: "Kratka proba", detail: "nekoliko korisnika, par minuta. Pokazuje da skripta probe i sistem rade pre nego što potrošimo sate." },
+        { title: "Običan dan", detail: "očekivan broj korisnika, uz postepen rast i pad. Pokazuje da li sistem ispunjava dogovorene brojeve." },
+        { title: "Preko granice", detail: "više korisnika nego što očekujemo, dok nešto ne popusti. Pokazuje gde je granica i šta prvo puca." },
+        { title: "Nagli skok", detail: "saobraćaj poraste višestruko za minut, kao posle objave ili kampanje. Pokazuje da li sistem stigne da se prilagodi." },
+        { title: "Duga proba", detail: "običan dan, ali satima ili danima. Hvata ono što se polako troši." },
+      ] },
       { title: "Šta pukne tek posle nekoliko dana?", paragraphs: [
-        "Aplikacija koja radi na dan objave može da stane kasnije, bez ijedne izmene koda. Obično se nešto polako troši ili ističe.",
+        "Aplikacija koja radi na dan objave može da stane kasnije, bez ijedne izmene koda. Obično se nešto polako troši ili ističe. Zato duga proba traje danima, a ne minutima.",
       ], solutions: [
         { title: "Disk se napuni", detail: "logovi i privremeni fajlovi rastu. Ograničavamo im veličinu i trajanje i šaljemo upozorenje pre nego što ponestane mesta." },
         { title: "Memorija raste", detail: "proces je ne oslobađa. Vidi se na višednevnoj probi, a ne na testu od pet minuta." },
@@ -285,17 +308,23 @@ export const journal: Article[] = [
         { title: "Istekne sertifikat ili pristup", detail: "obnavljanje je automatsko, a upozorenje stiže nedeljama ranije." },
         { title: "Red poslova raste", detail: "novi poslovi stižu brže nego što se obrađuju. Pratimo starost najstarijeg posla." },
       ] },
-      { title: "Šta merimo?", systems: ["observability"], paragraphs: [
-        "Krećemo od četiri stvari koje korisnik oseti: koliko se čeka, koliko ima zahteva, koliko njih ne uspe i koliko je sistem blizu granice.",
-        "Na to dodajemo brojku važnu za posao. Ako prodavnica obično ima porudžbinu svakih deset minuta, a dva sata nema nijedne, nešto nije u redu i kad svi serveri izgledaju zdravo.",
+      { title: "Gde sistem prvo popusti?", paragraphs: [
+        "Granica je retko tamo gde je očekujemo. Kad čekanje poraste, pratimo jedan spor zahtev kroz ceo sistem i gledamo gde je stajao.",
+        "Posle ispravke ponavljamo istu probu. Jedna izmena, jedno merenje.",
       ], solutions: [
-        { title: "Metrike", detail: "brojevi kroz vreme. Kažu da nešto nije u redu i od kada." },
-        { title: "Logovi", detail: "zapisi o događajima. Kažu šta se desilo u jednom zahtevu." },
-        { title: "Tragovi", detail: "put zahteva kroz frontend, backend, bazu i spoljne servise. Kažu gde se čekalo." },
+        { title: "Konekcije ka bazi", detail: "baza prima ograničen broj konekcija. Kad ih aplikacija sve zauzme, novi zahtevi čekaju iako procesor miruje." },
+        { title: "Spor upit", detail: "nedostaje indeks ili upit čita celu tabelu. Na malo podataka se to ne vidi." },
+        { title: "Spoljni servis", detail: "naplata, slanje pošte ili AI model imaju svoja ograničenja. Naš sistem čeka njih." },
+        { title: "Zajednički deo", detail: "dodavanje kopija servisa pomaže dok baza ili zajednički red ne postanu usko grlo." },
+        { title: "Red poslova", detail: "poslovi stižu brže nego što se obrađuju, pa potvrde i izveštaji kasne." },
       ] },
-      { title: "Kakav log zaista pomaže?", paragraphs: [
-        "Svaki zahtev dobije broj koji se vidi u svim delovima sistema. Kad kupac prijavi grešku, po tom broju nalazimo ceo tok, umesto da pogađamo po vremenu.",
-        "U log ne upisujemo lozinke, ključeve, podatke o kartici ni ceo sadržaj poruka. Logove držimo odvojeno od servera, sa rokom čuvanja, da ostanu dostupni i ako server padne ili ga neko preuzme.",
+      { title: "Šta korisnik vidi kad se granica pređe?", paragraphs: [
+        "Sistem preko granice ne sme da stane za sve. Unapred dogovaramo šta radi kad zahteva ima više nego što može da obradi.",
+      ], solutions: [
+        { title: "Odbija ranije", detail: "višak zahteva odmah dobija jasnu poruku, umesto da svi čekaju i svi propadnu." },
+        { title: "Rok za čekanje", detail: "svaki poziv baze i spoljnog servisa ima rok. Zahtev koji predugo čeka oslobađa mesto." },
+        { title: "Manje, ali radi", detail: "sporedne stvari, kao što su preporuke i izveštaji, isključuju se da bi kupovina ostala dostupna." },
+        { title: "Posao u red", detail: "ono što može da sačeka ide u red i obrađuje se kad gužva prođe." },
       ] },
       { title: "Kako se sistem sam oporavlja?", flow: ["Provera ne prolazi", "Kopija ne dobija saobraćaj", "Ponovno pokretanje", "Provera prolazi", "Saobraćaj se vraća"], paragraphs: [
         "Automatski oporavak rešava poznate i kratke kvarove. Servis sam sebe proverava, a okruženje reaguje na odgovor.",
@@ -306,6 +335,10 @@ export const journal: Article[] = [
         { title: "Prekid poziva", detail: "kad spoljni servis stalno greši, neko vreme ga ne zovemo i korisniku prikazujemo ono što još radi." },
         { title: "Nastavak posla", detail: "posao iz reda se ponavlja sa istim ključem, pa se mejl ili uplata ne obrade dvaput." },
       ] },
+      { title: "Kakav log zaista pomaže?", paragraphs: [
+        "Svaki zahtev dobije broj koji se vidi u svim delovima sistema. Kad kupac prijavi grešku, po tom broju nalazimo ceo tok, umesto da pogađamo po vremenu.",
+        "U log ne upisujemo lozinke, ključeve, podatke o kartici ni ceo sadržaj poruka. Logove držimo odvojeno od servera, sa rokom čuvanja, da ostanu dostupni i ako server padne ili ga neko preuzme.",
+      ] },
       { title: "Gde automatika mora da stane?", paragraphs: [
         "Ponovno pokretanje može i da sakrije kvar. Ako se servis podigne deset puta za sat, korisnici ga i dalje osećaju, a uzrok ostaje. Zato brojimo ponovna pokretanja i posle dogovorene granice zovemo osobu.",
         "Bazu ne vraćamo automatski iz kopije, jer bismo mogli da obrišemo ispravne nove podatke. Tu odluku donosi čovek, uz uputstvo napisano pre kvara.",
@@ -314,13 +347,26 @@ export const journal: Article[] = [
         "Upozorenje šaljemo kad korisnik ima problem ili će ga uskoro imati, i kad neko može nešto da uradi. Ostalo čeka jutarnji pregled. Ako telefon zvoni zbog svake sitnice, ljudi prestanu da ga gledaju.",
         "Bar jedna provera dolazi spolja, sa druge mreže. Kad padne ceo server, on ne može sam da javi da je pao.",
       ] },
+      { title: "Primer · Prodavnica pred kampanju", flow: ["Dogovorimo brojeve", "Pustimo probu", "Nađemo usko grlo", "Ispravimo i ponovimo"], paragraphs: [
+        "Brojevi u ovom primeru su izmišljeni. Prodavnica na običan dan ima 40 posetilaca u isto vreme. Za kampanju očekuje 400. Dogovor: 95 odsto stranica se otvara za manje od sekunde, a ne uspe manje od jednog zahteva na sto.",
+        "Proba običnog dana prolazi. U probi preko granice, kod 250 posetilaca, čekanje skače na šest sekundi. Trag sporog zahteva pokazuje da stranica kataloga drži konekciju ka bazi dok čeka spoljni servis za cene.",
+        "Posle ispravke cene se kratko pamte, a poziv tog servisa ima rok. Ista proba sada prolazi do 450 posetilaca. Duga proba od dva dana pokazuje da memorija jednog procesa polako raste, pa i to ispravljamo pre kampanje.",
+      ] },
+      { title: "Iz mog rada · Posao nad milionima zapisa", paragraphs: [
+        "U radu na FairMaterials-u skratio sam učitavanje izveštaja sa 2,8 na 0,55 sekundi, prebacivanjem dela rada sa otvaranja ekrana na osvežavanje izveštaja. Dva modula na kojima radim obrađuju 12 do 15 miliona zapisa iz računovodstva, nabavke i zaliha. Ponovna računanja mogu da se nastave posle prekida i bezbedno ponove, pa neuspeo prolaz ne ostavlja izveštajni period prazan.",
+        "Kod tolike količine podataka opterećenje nisu posetioci, nego posao koji traje dugo. Tada je važno koliko traje ceo prolaz, a ne jedan zahtev.",
+      ] },
       { title: "Provera koju ponavljamo", systems: ["backup"], paragraphs: [
+        "Probu opterećenja ponavljamo posle svake veće izmene, istom skriptom, i poredimo je sa prethodnim rezultatom.",
         "Jednom mesečno vratimo bazu iz rezervne kopije na odvojeno mesto i izmerimo koliko traje. Povremeno namerno ugasimo jednu kopiju servisa i gledamo da li korisnik nešto primeti.",
         "Posle svakog ozbiljnog kvara zapišemo šta se desilo i dodamo test ili upozorenje koje bi ga sledeći put uhvatilo ranije.",
       ], relatedArticle: { slug: "provera-pre-produkcije", label: "Povezano · Simulacija usporene baze i oporavka" } },
     ],
     sources: [
       { label: "Google SRE: četiri osnovna signala", url: "https://sre.google/sre-book/monitoring-distributed-systems/" },
+      { label: "k6: vrste proba opterećenja", url: "https://grafana.com/docs/k6/latest/testing-guides/test-types/" },
+      { label: "Google SRE: kad zahteva ima previše", url: "https://sre.google/sre-book/handling-overload/" },
+      { label: "PostgreSQL: broj konekcija", url: "https://www.postgresql.org/docs/current/runtime-config-connection.html" },
       { label: "Kubernetes: provere zdravlja servisa", url: "https://kubernetes.io/docs/concepts/workloads/pods/probes/" },
       { label: "OpenTelemetry: metrike, logovi i tragovi", url: "https://opentelemetry.io/docs/concepts/signals/" },
       { label: "OWASP: šta upisati u log", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" },
@@ -856,4 +902,4 @@ export const systemArticle = "kako-projekti-rade-zajedno";
 
 /** When the blog went public (bok1c4/prtf#74) and when its text last changed. */
 export const journalPublished = "2026-12-22";
-export const journalUpdated = "2026-12-26";
+export const journalUpdated = "2026-12-29";
