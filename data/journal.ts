@@ -18,6 +18,7 @@ type Section = {
   calendarReminderWorkflow?: true;
   inventoryIntegration?: true;
   pullRequestReview?: true;
+  notesFilter?: true;
   /** System diagrams drawn after the section's text. */
   systems?: SystemId[];
   solutions?: { title: string; detail: string; anchor?: string; href?: string }[];
@@ -179,6 +180,81 @@ export const journal: Article[] = [
       { label: "Open WebUI: rad bez interneta", url: "https://docs.openwebui.com/tutorials/maintenance/offline-mode/" },
       { label: "Apple Mac mini: tehničke specifikacije", url: "https://www.apple.com/mac-mini/specs/" },
       { label: "Runpod: dostupnost GPU-a posle gašenja instance", url: "https://docs.runpod.io/pods/troubleshooting/zero-gpus" },
+    ],
+  },
+  {
+    slug: "baza-znanja-u-beleskama",
+    category: "AI i automatizacija",
+    title: "Kako smo znanje studija složili u beleške koje čita i AI?",
+    description: "Projekti, iskustvo, repozitorijumi i studio na jednom mestu, u običnim fajlovima na našem računaru.",
+    sections: [
+      { title: "Gde znanje male firme obično nestane", paragraphs: [
+        "Odluka zašto je nešto urađeno baš tako ostane u prepisci. Stanje projekta je u repozitorijumu, opis usluga na sajtu, a ono što je klijent rekao u glavi onoga ko je vodio razgovor. Kad zatreba odgovor, traži se na pet mesta.",
+        "Isto je bilo i kod nas. Zato smo sve što znamo o svom radu složili u jedan folder običnih tekstualnih fajlova, povezanih linkovima. Ovde opisujemo kako je složen, šta u njega ne ulazi i kako ga koristi AI asistent.",
+      ] },
+      { title: "Šta je u beležnici", systems: ["knowledgeNotes"], paragraphs: [
+        "Koristimo Obsidian, program koji beleške čuva kao Markdown fajlove u folderu na disku. Te fajlove otvara bilo koji uređivač teksta, pa beleške ne zavise od jednog programa.",
+        "Folder ima nekoliko celina: projekte, teme i alate koji ih povezuju, studio, razgovore sa klijentima i kratko znanje koje nam treba tokom razgovora. Dijagram pokazuje isti raspored na izmišljenom primeru.",
+      ] },
+      { title: "Jedna beleška po projektu, ista svojstva", notesFilter: true, paragraphs: [
+        "Svaki projekat ima belešku sa istim svojstvima na vrhu: kategorija, tip, status, vidljivost repozitorijuma i tehnologije. Veći projekat dobija i sekciju: kako izgleda, arhitekturu i šta smo iz njega izdvojili.",
+        "Pošto su svojstva ista, beleške mogu da se gledaju kao tabela: svi aktivni projekti, sav rad za klijente ili sve što koristi istu bazu. Tabela je samo pogled na fajlove, pa nema posebne baze koju treba održavati.",
+      ] },
+      { title: "Odakle je svaka tvrdnja", flow: ["Pročitaj repozitorijum", "Sažmi u belešku", "Navedi izvore", "Čovek pregleda"], paragraphs: [
+        "Beleška ne prepisuje repozitorijum. U nekoliko rečenica kaže čime se projekat bavi i u kom je stanju, a na dnu navodi fajlove iz kojih je to pročitano. Kad se repozitorijum promeni, znamo šta treba ponovo pročitati.",
+        "Isto važi i za ostalo. Radni put je u beleške prepisan iz CV-ja na ovom sajtu, a opis studija iz tekstova na sajtu studija. Beleška je mesto gde se stvari nalaze, a izvor ostaje tamo gde je i bio.",
+      ] },
+      { title: "Teme i alati povezuju projekte", paragraphs: [
+        "Beleška projekta linkuje teme kojih se dotiče i alate kojima je pravljena. Tema i alat su takođe beleške, i svaka ima spisak mesta na kojima se javlja.",
+        "Tako pitanje „gde smo sve radili sa ovom bazom?“ ili „šta smo naučili o prenosu podataka?“ ima odgovor na jednoj strani, sa linkovima do projekata. Te spiskove pravi skripta iz postojećih linkova, pa ih posle veće izmene treba napraviti ponovo.",
+      ] },
+      { title: "Lekcija ima pet polja", paragraphs: [
+        "Najkorisniji deo sekcije je beleška o tome šta smo iz projekta izdvojili. Svaka lekcija u njoj ima istih pet polja.",
+        "Poslednje polje kaže šta sme na blog. Lekcija označena sa „da“ može da postane članak. Iz one označene sa „samo uopšteno“ uzimamo pouku, bez detalja o klijentu.",
+      ], solutions: [
+        { title: "Šta se desilo", detail: "činjenice, bez tumačenja." },
+        { title: "Šta smo naučili", detail: "jedna ili dve rečenice koje važe i za sledeći projekat." },
+        { title: "Tema", detail: "link do teme, da lekcija ne ostane vezana za jedan projekat." },
+        { title: "Izvor", detail: "fajl ili dokument u kom to piše." },
+        { title: "Za javni sadržaj", detail: "da, samo uopšteno ili ne." },
+      ] },
+      { title: "Nacrt dok ga čovek ne pročita", paragraphs: [
+        "Većinu beleški je iz repozitorijuma napisao AI asistent. Zato svaka takva beleška nosi oznaku da je nacrt i ko ju je napisao, sve dok je ne pročitamo.",
+        "Oznaka menja način na koji beleške koristimo. Nacrt je dobar za snalaženje: brzo kaže gde šta stoji. Pre nego što nešto iz njega kažemo klijentu ili objavimo, proverimo to u izvoru koji beleška navodi.",
+        "Većina naših beleški je još nacrt, i tako ih i čitamo.",
+      ] },
+      { title: "Šta ne ulazi u beleške", paragraphs: [
+        "Pravila su zapisana u fajlu u istom folderu, pa važe i za nas i za asistenta.",
+        "Folder nema udaljeni repozitorijum. Istoriju izmena čuva Git na jednom računaru, automatski na svaki sat. Fajlove između naših uređaja prenosi Syncthing, direktno, bez čuvanja u oblaku.",
+      ], solutions: [
+        { title: "Lozinke i ključevi", detail: "nikad, ni u belešci ni u primeru." },
+        { title: "Rad za klijente", detail: "beleška nosi upozorenje i ne ulazi u javni sadržaj bez naše izričite potvrde." },
+        { title: "Imena osoba", detail: "u beleškama o drugim firmama stoji ime firme, bez imena ljudi." },
+        { title: "Zapisi razgovora", detail: "piše ih samo alat za razgovore. Asistent ih čita, ali ih ne menja." },
+        { title: "Javni repozitorijumi", detail: "iz beleški se u njih ništa ne upisuje." },
+      ] },
+      { title: "Kako je AI koristi, i šta ne sme", flow: ["Pročitaj beleške", "Predloži izmenu", "Čovek potvrdi", "Upiši"], paragraphs: [
+        "Asistent radi nad istim fajlovima kao i mi. Nema posebnu bazu ni indeks: čita beleške koje mu zadatak traži i pravila iz foldera.",
+        "Za poslove koji se ponavljaju imamo kratke komande. Jedna priprema razgovor sa klijentom na jednoj strani, sa beleškom uz svaku tvrdnju. Druga posle razgovora predlaže dopunu beleške klijenta i čeka potvrdu. Treća pravi nedeljni pregled, a četvrta predlaže gde da ide beleška koja je ostala nerazvrstana.",
+        "Za razgovore smo napravili odvojen alat. On beleži šta je rečeno i na pitanje odgovara iz malog foldera sa opisom usluga i podsetnicima po temama. U tom folderu stoji samo ono što treba tokom razgovora, jer ceo ide uz svako pitanje.",
+      ] },
+      { title: "Primer · Firma od deset ljudi počinje sa tri foldera", flow: ["Napravi tri foldera", "Jedan šablon po folderu", "Zapiši pravila", "AI dodaj kasnije"], paragraphs: [
+        "Uzmimo servis sa deset zaposlenih. Za početak su dovoljna tri foldera: poslovi, klijenti i procedure. Svaki dobija šablon sa nekoliko svojstava, na primer status, odgovorna osoba i datum poslednje izmene.",
+        "Pravilo je jedno: beleška kaže odakle je podatak. Ponuda ostaje u programu za fakturisanje, a u belešci stoji link do nje i šta je dogovoreno. Tek kad beleške neko stvarno otvara, ima smisla dodati AI asistenta, sa pisanim pravilima šta sme da čita, a šta ne sme da menja.",
+      ] },
+      { title: "Gde su granice", paragraphs: [
+        "Beleške zastarevaju. Sažetak repozitorijuma važi do sledeće veće izmene, a spiskovi po temama do sledećeg novog linka. Zato beleška nosi datum poslednje izmene i izvore, da se vidi koliko joj se može verovati.",
+        "AI ubrzava pisanje, ali ne i proveru. Nacrt koji niko nije pročitao ostaje nacrt, koliko god uredno izgledao.",
+        "Beležnica ne zamenjuje sistem u kom se posao vodi. Fakture, nalozi i kod ostaju tamo gde jesu. Beleške kažu gde šta stoji, zašto je tako odlučeno i šta smo iz toga naučili.",
+      ], relatedArticle: { slug: "privatni-ai", label: "Povezano · Privatni AI na računaru ili u firmi" } },
+    ],
+    sources: [
+      { label: "Obsidian: kako se čuvaju beleške", url: "https://obsidian.md/help/data-storage" },
+      { label: "Obsidian: svojstva beleške", url: "https://obsidian.md/help/properties" },
+      { label: "Obsidian: tabele nad beleškama", url: "https://obsidian.md/help/bases" },
+      { label: "Obsidian: linkovi između beleški", url: "https://obsidian.md/help/links" },
+      { label: "Git: o praćenju verzija", url: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control" },
+      { label: "Syncthing: česta pitanja", url: "https://docs.syncthing.net/users/faq.html" },
     ],
   },
   {

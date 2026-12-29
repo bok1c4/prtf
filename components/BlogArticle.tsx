@@ -16,6 +16,7 @@ import InvoiceWorkflow from "@/components/architecture/InvoiceWorkflow";
 import CalendarReminderWorkflow from "@/components/architecture/CalendarReminderWorkflow";
 import InventoryIntegration from "@/components/architecture/InventoryIntegration";
 import PullRequestReview from "@/components/architecture/PullRequestReview";
+import NotesFilter from "@/components/architecture/NotesFilter";
 import SystemDiagram from "@/components/architecture/SystemDiagram";
 import TechnologyLogos, { articleTechnologies } from "@/components/TechnologyLogos";
 import { englishArchitecture } from "@/data/architecture/en";
@@ -153,6 +154,7 @@ export default function BlogArticle({ slug, language }: { slug: string; language
             {section.calendarReminderWorkflow && <CalendarReminderWorkflow language={language} />}
             {section.inventoryIntegration && <InventoryIntegration language={language} />}
             {section.pullRequestReview && <PullRequestReview language={language} />}
+            {section.notesFilter && <NotesFilter language={language} />}
             {section.systems?.map((id) => <SystemDiagram key={id} id={id} language={language} />)}
             {section.relatedArticle && (
               <SmartLink className="editorial-secondary" href={localizedPath(language, `/blog/${section.relatedArticle.slug}`)}>
