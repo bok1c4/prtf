@@ -237,7 +237,7 @@ export const journal: Article[] = [
         "Asistent radi nad istim fajlovima kao i mi. Nema posebnu bazu ni indeks: čita beleške koje mu zadatak traži i pravila iz foldera.",
         "Za poslove koji se ponavljaju imamo kratke komande. Jedna priprema razgovor sa klijentom na jednoj strani, sa beleškom uz svaku tvrdnju. Druga posle razgovora predlaže dopunu beleške klijenta i čeka potvrdu. Treća pravi nedeljni pregled, a četvrta predlaže gde da ide beleška koja je ostala nerazvrstana.",
         "Za razgovore smo napravili odvojen alat. On beleži šta je rečeno i na pitanje odgovara iz malog foldera sa opisom usluga i podsetnicima po temama. U tom folderu stoji samo ono što treba tokom razgovora, jer ceo ide uz svako pitanje.",
-      ] },
+      ], relatedArticle: { slug: "beleznik-za-google-meet", label: "Povezano · Beležnik za Google Meet na našoj mašini" } },
       { title: "Primer · Firma od deset ljudi počinje sa tri foldera", flow: ["Napravi tri foldera", "Jedan šablon po folderu", "Zapiši pravila", "AI dodaj kasnije"], paragraphs: [
         "Uzmimo servis sa deset zaposlenih. Za početak su dovoljna tri foldera: poslovi, klijenti i procedure. Svaki dobija šablon sa nekoliko svojstava, na primer status, odgovorna osoba i datum poslednje izmene.",
         "Pravilo je jedno: beleška kaže odakle je podatak. Ponuda ostaje u programu za fakturisanje, a u belešci stoji link do nje i šta je dogovoreno. Tek kad beleške neko stvarno otvara, ima smisla dodati AI asistenta, sa pisanim pravilima šta sme da čita, a šta ne sme da menja.",
@@ -255,6 +255,79 @@ export const journal: Article[] = [
       { label: "Obsidian: linkovi između beleški", url: "https://obsidian.md/help/links" },
       { label: "Git: o praćenju verzija", url: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control" },
       { label: "Syncthing: česta pitanja", url: "https://docs.syncthing.net/users/faq.html" },
+    ],
+  },
+  {
+    slug: "beleznik-za-google-meet",
+    category: "AI i automatizacija",
+    title: "Kako smo napravili beležnika za Google Meet na kartici od 8 GB?",
+    description: "Bot ulazi u razgovor, transkript teče uživo, a odgovor stiže na dugme. Zvuk se obrađuje na našoj mašini, a modelu u oblaku ide samo tekst.",
+    sections: [
+      { title: "Šta beležnik radi tokom razgovora", flow: ["Pošalji bota", "Pusti ga u poziv", "Prati transkript", "Pritisni dugme"], paragraphs: [
+        "Razgovor otvaramo u Google Meet-u kao i inače. U panel nalepimo link i pošaljemo bota, koji traži ulazak kao vidljiv učesnik pod imenom „Beležnik“. Na početku pitamo sagovornika: „Ovaj razgovor se transkribuje radi beleški, da li je to u redu?“",
+        "Transkript zatim teče u panelu, sa imenom govornika i vremenom. Kad zatreba, pritisnemo dugme. Odgovor počinje onim što je klijent rekao, sa najviše tri doslovna citata i vremenom uz svaki. Sve što ne potiče iz transkripta ili iz naših beleški nosi oznaku PROVERITI.",
+        "Četiri dugmeta daju gotove vrste odgovora, a peto prima pitanje koje sami upišemo.",
+      ], solutions: [
+        { title: "Pitanja", detail: "tri sledeća pitanja za klijenta, najvažnije prvo." },
+        { title: "Na šta paziti", detail: "do četiri stvari: rizici, nejasnoće i protivrečnosti u onome što je klijent rekao." },
+        { title: "Skica", detail: "gruba skica rešenja u najviše šest koraka, označena kao pretpostavka, sa nabrojanim pretpostavkama." },
+        { title: "Činjenice", detail: "do tri proverljive činjenice sa interneta, svaka sa izvorom. Jedino dugme koje pretražuje internet." },
+      ] },
+      { title: "Zašto bot, i zašto na našoj mašini", paragraphs: [
+        "Bot u pozivu ne zavisi od uređaja sa kog razgovaramo. U probi smo razgovor vodili sa telefona, a panel držali otvoren na laptopu. Ako bot stane, razgovor ide dalje, jer Meet ne zavisi od našeg alata. I to smo probali: bota smo ugasili usred poziva, a poziv se nastavio.",
+        "Bota pokreće Vexa, alat otvorenog koda koji radi na istoj mašini. Govor u tekst pretvara Whisper, model za prepoznavanje govora, na grafičkoj kartici te mašine.",
+      ] },
+      { title: "Šta odlazi sa mašine, a šta ne", paragraphs: [
+        "Sa mašine odlaze dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst koji pošaljemo modelu u oblaku kad pritisnemo dugme.",
+        "Tekst razgovora dakle ipak stiže do spoljnog servisa. Kome ni to ne odgovara, za odgovore mu treba model koji radi lokalno.",
+      ], solutions: [
+        { title: "Zvuk", detail: "obrađuje se na našoj grafičkoj kartici i ne napušta mašinu." },
+        { title: "Tekst", detail: "deo transkripta, naše beleške i beleška o klijentu idu modelu u oblaku, i to tek na dugme. Posle razgovora, kad to izaberemo, idu i raniji razgovori sa istim klijentom." },
+        { title: "Snimak", detail: "posle razgovora ostaje na disku i briše se sam posle 30 dana." },
+        { title: "Transkript i odgovori", detail: "ostaju u arhivi na disku dok ih ne obrišemo." },
+        { title: "Panel", detail: "nema prijavu, pa se otvara samo na toj mašini i sa naše privatne mreže." },
+      ], relatedArticle: { slug: "privatni-ai", label: "Povezano · Privatni AI na računaru ili u firmi" } },
+      { title: "Šta staje na 8 GB", paragraphs: [
+        "Kartica je RTX 4060 sa 8 GB memorije. Radna površina i otvorene aplikacije već drže oko 2,1 GB. Whisper koji radi tokom razgovora uzima još oko 2 GB, pa je pre bilo čega drugog zauzeto oko 4,1 GB.",
+        "Posle razgovora ceo snimak obrađujemo još jednom, drugim primerkom istog modela. U punoj preciznosti taj primerak nije stao: obrada je pala jer je nestalo memorije. Sa modelom zapisanim u 8 bita staje. Kartica tada drži najviše 6,6 GB, a slobodno ostaje oko 1,6 GB. Snimak od 451 sekunde obrađen je za 7 sekundi.",
+        "Procena pre gradnje je predvidela da puna preciznost neće stati, ali smo odluku doneli tek posle merenja. Koliko se kraćim zapisom gubi na tačnosti nismo merili, jer puna preciznost pod istim uslovima nije mogla da se pokrene.",
+      ] },
+      { title: "Zašto transkript nastaje dva puta", flow: ["Tekst uživo", "Kraj razgovora", "Ponovna obrada snimka", "Konačan zapis"], paragraphs: [
+        "U probnom pozivu je nacrt rečenice u polovini slučajeva stizao za najviše 1,8 sekundi posle izgovorenog, a završena rečenica za najviše 4,1 sekundu. To je dovoljno da pratimo razgovor.",
+        "Tačnost uživo je osrednja. Bilo je grešaka u srpskom, a u tišini se pojavila rečenica koju niko nije izgovorio: „Hvala što pratite kanal.“ Nacrti su povremeno stizali ćirilicom, u 11 od 442 čitanja, pa sav tekst preslovljavamo u latinicu.",
+        "Zato konačan zapis nastaje posle razgovora, ponovnom obradom celog snimka. U njemu se izmišljena rečenica nije pojavila. Rezime, predlog arhitekture i imejl posle razgovora pišemo iz tog zapisa. Ako ponovna obrada ne uspe, u arhivi ostaje transkript nastao uživo.",
+      ] },
+      { title: "Srpski sa engleskim izrazima", paragraphs: [
+        "U našim razgovorima usred srpske rečenice stoje engleski stručni izrazi. Na istom snimku uporedili smo opšti model large-v3 i model dotreniran za srpski.",
+        "Dotrenirani model je na nekoliko mesta dao čistiji srpski, ali je izostavljao poštapalice i delove rečenica. Engleske izraze je pisao po izgovoru, pa je „deploy-a“ postalo „diploja“. Tekst je delio na odlomke od oko 30 sekundi.",
+        "Opšti model piše engleske izraze izvorno, a u srpskom pravi sitne greške. Daje odlomke od oko 9 sekundi, a kraći odlomak znači tačnije vreme uz citat i tačnije ime govornika. Izabrali smo njega. Odluku nije donela metrika: pročitali smo oba transkripta.",
+      ] },
+      { title: "Koliko se čeka odgovor na dugme", paragraphs: [
+        "Odgovore piše Claude, model kompanije Anthropic. Cilj je bio da prvi tekst stigne za najviše 20 sekundi. Izmerili smo tri pokretanja sa upitom od 1.530 reči. Srednje od tri merenja: prvi tekst za 1,7 sekundi, ceo odgovor za 5,2 sekunde.",
+        "Model odgovara samo kad pritisnemo dugme, i piše jedan odgovor u isto vreme, pa se ne oglašava sam usred razgovora. Biramo i koliko razgovora dobija: poslednjih pet minuta ili ceo poziv.",
+        "Pravila su ista za svako dugme: bez izmišljanja činjenica o proizvodima, cenama i rokovima, a skica rešenja je uvek označena kao pretpostavka.",
+      ] },
+      { title: "Šta smo ispravili pre prvog razgovora sa klijentom", paragraphs: [
+        "Pregledali smo sve što može da pokvari transkript ili odgovor usred razgovora. Našli smo 17 stvari. Svaka je dobila ispravku i proveru, testom ili na pravom servisu. Sam razgovor u Meet-u ne zavisi ni od jedne od njih.",
+        "Tri primera:",
+      ], solutions: [
+        { title: "Lažan kraj razgovora", detail: "dva prazna odgovora servisa zatvarala su zapis dok je bot još bio u pozivu. Kraj sada važi tek kad ga servis potvrdi, ili posle deset praznih odgovora zaredom." },
+        { title: "Tih izlazak bota", detail: "bot je sam izlazio posle 10 minuta tišine, bez poruke. Rok je sada 20 minuta, a izlazak koji nismo tražili ostavlja poruku." },
+        { title: "Transkripcija stane", detail: "bot ostaje u pozivu, a tekst ne stiže. Panel to proverava na 30 sekundi i prikazuje crvenu poruku." },
+      ] },
+      { title: "Gde su granice", paragraphs: [
+        "Radi jedan razgovor u isto vreme, jer je kartica jedna. Dok traje ponovna obrada snimka, na kartici ne pokrećemo ništa drugo.",
+        "Na besplatnom Google nalogu poziv sa tri ili više učesnika traje najviše 60 minuta, a bot se računa kao učesnik. Panel upozorava u 50. minutu. Sam prekid još nismo probali, kao ni novi rok od 20 minuta tišine.",
+        "Brojevi u ovom tekstu su sa jedne mašine, iz probnih poziva i jednog snimka. U probama je govorio jedan čovek. Citate sagovornika sa vremenom proverili smo na probnom transkriptu sa dva govornika, a u pravom razgovoru još ne.",
+        "Alat je za jednog korisnika, na sopstvenoj mašini. Kod, uputstvo i dnevnik proba su javni.",
+      ], relatedArticle: { slug: "baza-znanja-u-beleskama", label: "Povezano · Kako smo znanje studija složili u beleške" } },
+    ],
+    sources: [
+      { label: "Beležnik: kod, uputstvo i dnevnik proba", url: "https://github.com/bok1c4/second-brain" },
+      { label: "Vexa: bot za sastanke otvorenog koda", url: "https://github.com/Vexa-ai/vexa" },
+      { label: "faster-whisper: Whisper sa 8-bitnim zapisom modela", url: "https://github.com/SYSTRAN/faster-whisper" },
+      { label: "Whisper: model za prepoznavanje govora", url: "https://github.com/openai/whisper" },
+      { label: "Google Meet: koliko poziv može da traje", url: "https://support.google.com/meet/answer/7317473" },
     ],
   },
   {
