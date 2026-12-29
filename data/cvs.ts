@@ -46,7 +46,7 @@ const founder: CvRole = {
 // After Kibnet and Fairphone, which lead since S-20.
 const micro1: CvRole = {
   heading: "AI Trainer, Software Engineering (contract) · micro1",
-  period: "Dec 2026 – Present", meta: "Remote · details limited by agreement",
+  period: "Dec 2026 – Present", meta: "United States · Remote · details limited by agreement",
   bullets: micro1Work,
 };
 // The same facts in less room, for the two fullest CVs (one A4 page, R-079).
@@ -84,7 +84,7 @@ export const cvs: Cv[] = [
       founder,
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       micro1Short,
@@ -141,7 +141,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -212,7 +212,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -272,7 +272,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, PostgreSQL, OWL, GitLab",
+        period: "Sep 2025 – Present", meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET · Python, Odoo, PostgreSQL, OWL, GitLab",
         bullets: fairphoneWork,
       },
       founder,
@@ -330,7 +330,7 @@ export const cvs: Cv[] = [
     experience: [
       {
         heading: "Software Developer (B2B contract) · Fairphone",
-        period: "Sep 2025 – Present", meta: "Contracted via KIBNET, Belgrade · Python, Odoo, OWL, PostgreSQL, GitLab",
+        period: "Sep 2025 – Present", meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET · Python, Odoo, OWL, PostgreSQL, GitLab",
         bullets: fairphoneWork,
       },
       founder,

@@ -10,7 +10,7 @@ export const serbianCvHeader = {
 // The Fairphone entry of the owner's LinkedIn profile, in Serbian (owner's request, 2026-12-28).
 const fairphone: CvRole = {
   heading: "Softverski inženjer (B2B ugovor) · Fairphone", period: "Sep 2025 – danas",
-  meta: "Angažman preko KIBNET-a, Beograd · Python, Odoo, PostgreSQL, OWL, GitLab",
+  meta: "Amsterdam, Severna Holandija, Holandija · Rad na daljinu · Angažman preko KIBNET-a · Python, Odoo, PostgreSQL, OWL, GitLab",
   bullets: [
     "Razvoj i održavanje Odoo ERP modula kompanije: sa korisnicima definišem zahteve, pregledam kod u GitLab-u i isporučujem izmene u produkciju.",
     "Osmislio i izradio FairMaterials, koji povezuje nabavku sa praćenjem odgovornog porekla materijala: svaka isporuka dobavljača pretvara se u grame zlata, kobalta, kalaja i volframa prema sastavu materijala svakog proizvoda kakav je bio u tom trenutku, zatim se raspodeljuje po programima odgovorne nabavke i beleži u potpisanoj evidenciji materijala.",
@@ -30,7 +30,7 @@ const founder: CvRole = {
 };
 const micro1: CvRole = {
   heading: "AI trener za softversko inženjerstvo (ugovor) · micro1", period: "Dec 2026 – danas",
-  meta: "Rad na daljinu · detalji ograničeni ugovorom",
+  meta: "Sjedinjene Američke Države · Rad na daljinu · detalji ograničeni ugovorom",
   bullets: [
     "Pišem zadatke iz softverskog inženjerstva za obuku i proveru AI modela za programiranje. Svaki polazi od stvarne ispravke greške u projektu otvorenog koda.",
     "Za svaki zadatak pripremam ponovljivo Docker okruženje, referentno rešenje i testove koji prihvataju svaku ispravnu popravku i odbijaju pogrešnu. Kad model ne uspe, proveravam da li je zadatak težak ili test nije fer.",

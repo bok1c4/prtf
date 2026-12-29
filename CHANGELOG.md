@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- CVs in both languages: the Fairphone and micro1 entries give the location as on the owner's LinkedIn profile, at the owner's request. Fairphone reads "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET" before its stack; it said "Contracted via KIBNET, Belgrade". micro1 reads "United States · Remote"; it said "Remote". The owner's own place, Belgrade, stays in the header of every CV. PDFs printed again, each on one A4 page.
 - Blog, both languages: "How do we know a service still works after five days?" becomes "How do we know a service works well under load?" ("Kako znamo da servis radi dobro i pod opterećenjem?"), at the owner's request; the address `/blog/nadzor-i-oporavak-servisa` stays. The article now opens with what load means and the three numbers agreed before a test, then the tests we run, where a system fails first and what the user sees past the limit. Thirteen sections in place of seven: six are new, three have one added paragraph or sentence, four are unchanged. New: a made-up example of a shop before a campaign, and a "From my work" section that repeats what the site already says about FairMaterials and the volume both Fairphone modules process. Three sources added (k6 test types, Google SRE on handling overload, PostgreSQL connection settings), eight in all. The blog's date moves to 2026-12-29.
 
 ## 2026-12-28
