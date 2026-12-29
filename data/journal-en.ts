@@ -122,28 +122,28 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
     description: "Projects, experience, repositories and the studio in one place, in plain files on our own computer.",
     sections: [
       { title: "Where a small company's knowledge usually gets lost", paragraphs: [
-        "The reason something was built a certain way stays in a chat thread. The state of a project is in the repository, the description of the services is on the website, and what the client said is in the head of whoever took the call. When an answer is needed, people look in five places.",
+        "The reason something was built a certain way stays in a chat thread. The state of a project is in the repository, the services are described on the website, and what the client said is in the head of whoever took the call. When an answer is needed, people look in five places.",
         "It was the same for us. So we put everything we know about our work into one folder of plain text files, connected by links. This article describes how it is arranged, what stays out of it and how an AI assistant uses it.",
       ] },
       { title: "What is in the notebook", systems: ["knowledgeNotes"], paragraphs: [
-        "We use Obsidian, a program that keeps notes as Markdown files in a folder on disk. Any text editor opens those files, so the notes do not depend on one program.",
-        "The folder has a few parts: projects, the topics and tools that connect them, the studio, client calls, and the short knowledge we need during a call. The diagram shows the same arrangement on a made-up example.",
+        "We use Obsidian, a program that keeps notes as Markdown files in a folder on disk. Any text editor can open those files, so the notes do not depend on one program.",
+        "The folder has a few parts: projects, the topics and tools that connect them, the studio, client calls, and the short reference notes we need during a call. The diagram shows the same arrangement in a made-up example.",
       ] },
       { title: "One note per project, the same properties", notesFilter: true, paragraphs: [
-        "Every project has a note with the same properties at the top: category, type, status, repository visibility and technologies. A larger project also gets a section: what it looks like, its architecture and what we took away from it.",
+        "Every project has a note with the same properties at the top: category, type, status, repository visibility and technologies. A larger project also gets a set of notes: what it looks like, its architecture and what we took away from it.",
         "Because the properties are the same, the notes can be viewed as a table: all active projects, all client work, or everything that uses the same database. The table is only a view of the files, so there is no separate database to maintain.",
       ] },
       { title: "Where every claim comes from", flow: ["Read the repository", "Summarise in a note", "List the sources", "A person reviews"], paragraphs: [
-        "A note does not copy the repository. In a few sentences it says what the project does and what state it is in, and at the bottom it lists the files that was read from. When the repository changes, we know what to read again.",
-        "The same goes for the rest. The work history in the notes was copied from the CV on this site, and the description of the studio from the text of the studio's website. A note is where things are found, and the source stays where it was.",
+        "A note does not copy the repository. In a few sentences it says what the project does and what state it is in, and at the bottom it lists the files it was read from. When the repository changes, we know what to read again.",
+        "The same goes for the rest. The work history in the notes was copied from the CV on this site, and the description of the studio from the text on the studio's website. A note is where things are found, and the source stays where it was.",
       ] },
       { title: "Topics and tools connect the projects", paragraphs: [
-        "A project note links the topics it touches and the tools it was built with. A topic and a tool are notes too, and each has a list of the places where it appears.",
-        "So a question such as “where have we worked with this database?” or “what did we learn about moving data?” has its answer on one page, with links to the projects. A script builds those lists from the existing links, so after a larger change they need to be built again.",
+        "A project note links to the topics it touches and the tools it was built with. Topics and tools are notes too, and each lists the places where it appears.",
+        "So a question such as “where have we worked with this database?” or “what did we learn about moving data?” has its answer on one page, with links to the projects. A script builds those lists from the existing links, so after a big change they need to be built again.",
       ] },
       { title: "A lesson has five fields", paragraphs: [
-        "The most useful part of a section is the note on what we took away from the project. Every lesson in it has the same five fields.",
-        "The last field says what may go on the blog. A lesson marked “yes” can become an article. From one marked “in general terms only” we take the point, without details about the client.",
+        "The most useful note in that set is the one on what we took away from the project. Every lesson in it has the same five fields.",
+        "The last field says what may go on the blog. A lesson marked “yes” can become an article. From one marked “in general terms only” we take only the general point, without details about the client.",
       ], solutions: [
         { title: "What happened", detail: "the facts, without interpretation." },
         { title: "What we learned", detail: "one or two sentences that hold for the next project too." },
@@ -152,36 +152,36 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "For public content", detail: "yes, in general terms only, or no." },
       ] },
       { title: "A draft until a person reads it", paragraphs: [
-        "Most of the notes were written from the repositories by an AI assistant. So every such note is marked as a draft, with who wrote it, until we have read it.",
-        "The mark changes how we use the notes. A draft is good for finding your way: it quickly says what is where. Before we tell a client something from it or publish it, we check it in the source the note names.",
+        "Most of the notes were written from the repositories by an AI assistant. So each of those notes is marked as a draft and says who wrote it, until we have read it.",
+        "The mark changes how we use the notes. A draft is good for finding your way: it quickly says what is where. Before we repeat something from it to a client or publish it, we check it against the source the note names.",
         "Most of our notes are still drafts, and that is how we read them.",
       ] },
       { title: "What stays out of the notes", paragraphs: [
-        "The rules are written in a file in the same folder, so they hold for us and for the assistant.",
-        "The folder has no remote repository. Git keeps the history of changes on one computer, automatically every hour. Syncthing moves the files between our own devices, directly, without storing them in a cloud.",
+        "The rules are written in a file in the same folder, so they apply to us and to the assistant.",
+        "The folder has no remote repository. Git keeps the history of changes on one computer, saving it automatically every hour. Syncthing copies the files between our own devices directly, without storing them in the cloud.",
       ], solutions: [
-        { title: "Passwords and keys", detail: "never, neither in a note nor in an example." },
-        { title: "Client work", detail: "the note carries a warning and does not enter public content without our explicit yes." },
+        { title: "Passwords and keys", detail: "never, in a note or in an example." },
+        { title: "Client work", detail: "the note carries a warning and does not enter public content without our explicit approval." },
         { title: "People's names", detail: "notes about other companies name the company, not the people." },
-        { title: "Call records", detail: "only the call tool writes them. The assistant reads them and does not change them." },
+        { title: "Call records", detail: "only the call tool writes them. The assistant reads them but does not change them." },
         { title: "Public repositories", detail: "nothing is written into them from the notes." },
       ] },
-      { title: "How the AI uses it, and what it may not do", flow: ["Read the notes", "Propose a change", "A person confirms", "Write it"], paragraphs: [
-        "The assistant works on the same files as we do. It has no separate database or index: it reads the notes the task needs and the rules from the folder.",
-        "For recurring jobs we have short commands. One prepares a client call on a single page, with a note behind every claim. Another proposes an update to the client's note after a call and waits for a yes. A third writes the weekly review, and a fourth proposes where an unsorted note should go.",
-        "For calls we built a separate tool. It records what was said and answers a question from a small folder with the description of our services and reminders by topic. That folder holds only what is needed during a call, because all of it goes along with every question.",
+      { title: "How the AI uses the notes, and what it may not do", flow: ["Read the notes", "Propose a change", "A person confirms", "Write the change"], paragraphs: [
+        "The assistant works on the same files as we do. It has no separate database or index: it reads the notes a task needs and the rules in the folder.",
+        "For recurring jobs we have short commands. One prepares a client call on a single page, with the source note next to every claim. Another proposes an update to the client's note after a call and waits for approval. A third writes the weekly review, and a fourth proposes where an unsorted note should go.",
+        "For calls we built a separate tool. It records what was said and answers questions from a small folder that holds the description of our services and reminders by topic. That folder holds only what is needed during a call, because all of it is sent with every question.",
       ] },
       { title: "Example · A company of ten starts with three folders", flow: ["Make three folders", "One template per folder", "Write down the rules", "Add AI later"], paragraphs: [
         "Take a repair shop with ten employees. Three folders are enough to start: jobs, clients and procedures. Each gets a template with a few properties, for example status, the person responsible and the date of the last change.",
-        "There is one rule: a note says where a fact comes from. The quote stays in the invoicing program, and the note holds a link to it and what was agreed. Only once someone really opens the notes does it make sense to add an AI assistant, with written rules on what it may read and what it may not change.",
+        "There is one rule: a note says where a fact comes from. The quote stays in the invoicing program, and the note holds a link to it and what was agreed. Only once people actually open the notes does it make sense to add an AI assistant, with written rules on what it may read and what it must not change.",
       ] },
       { title: "Where the limits are", paragraphs: [
-        "Notes go out of date. A summary of a repository holds until the next larger change, and the lists by topic until the next new link. So a note carries the date of its last change and its sources, to show how far it can be trusted.",
+        "Notes go out of date. A summary of a repository is good until the next big change, and the lists by topic until the next new link. So a note carries the date of its last change and its sources, to show how far it can be trusted.",
         "AI speeds up the writing, not the checking. A draft nobody has read stays a draft, however tidy it looks.",
-        "The notebook does not replace the system the work is run in. Invoices, work orders and code stay where they are. The notes say what is where, why it was decided that way and what we learned from it.",
+        "The notebook does not replace the systems the work is done in. Invoices, work orders and code stay where they are. The notes say what is where, why it was decided that way and what we learned from it.",
       ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
     ],
-    sourceLabels: ["Obsidian: how notes are stored", "Obsidian: note properties", "Obsidian: tables over notes", "Obsidian: links between notes", "Git: about version control", "Syncthing: frequently asked questions"],
+    sourceLabels: ["Obsidian: how notes are stored", "Obsidian: note properties", "Obsidian: tables built from notes", "Obsidian: links between notes", "Git: about version control", "Syncthing: frequently asked questions"],
   },
   "online-naplata": {
     category: "Payments",
