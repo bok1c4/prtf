@@ -808,3 +808,39 @@ for (const [language, width] of [["sr", 320], ["en", 1100]] as const) {
     expect(await section.evaluate((node) => node.getBoundingClientRect().height)).toBe(height);
   });
 }
+
+// R-084: an example uses made-up data and says so. The notes example filters
+// six made-up project notes by two of their properties.
+for (const language of ["sr", "en"] as const) {
+  test(`r084_the_${language}_notes_example_filters_made_up_notes_by_their_properties`, async ({ page }) => {
+    const sr = language === "sr";
+    const copy = sr ? {
+      title: "Šest beleški kao jedna tabela", status: "Status", technology: "Tehnologija", all: "Sve", paused: "Pauziran",
+      shown: (count: number) => `Prikazano ${count} od 6`, orders: "Nalozi na terenu", bakery: "Sajt pekare",
+      none: "Nijedna beleška nema oba svojstva.", madeUp: "Beleške su izmišljene.",
+    } : {
+      title: "Six notes as one table", status: "Status", technology: "Technology", all: "All", paused: "Paused",
+      shown: (count: number) => `Showing ${count} of 6`, orders: "Field work orders", bakery: "Bakery website",
+      none: "No note has both properties.", madeUp: "The notes are made up.",
+    };
+    const width = sr ? 360 : 1100;
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${sr ? "/sr" : ""}/blog/baza-znanja-u-beleskama#notes-filter`);
+    const example = page.getByRole("region", { name: copy.title });
+    const status = example.getByRole("group", { name: copy.status });
+    await expect(example.getByText(copy.shown(6))).toBeVisible();
+    await expect(example.getByText(copy.madeUp)).toBeVisible();
+
+    await status.getByRole("button", { name: copy.paused, exact: true }).click();
+    await expect(example.getByText(copy.shown(2))).toBeVisible();
+    await expect(example.getByText(copy.orders, { exact: true })).toBeVisible();
+    await expect(example.getByText(copy.bakery, { exact: true })).toBeHidden();
+
+    await example.getByRole("group", { name: copy.technology }).getByRole("button", { name: "PostgreSQL", exact: true }).click();
+    await expect(example.getByText(copy.none)).toBeVisible();
+
+    await status.getByRole("button", { name: copy.all, exact: true }).click();
+    await expect(example.getByText(copy.shown(3))).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
