@@ -170,7 +170,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         "The assistant works on the same files as we do. It has no separate database or index: it reads the notes a task needs and the rules in the folder.",
         "For recurring jobs we have short commands. One prepares a client call on a single page, with the source note next to every claim. Another proposes an update to the client's note after a call and waits for approval. A third writes the weekly review, and a fourth proposes where an unsorted note should go.",
         "For calls we built a separate tool. It records what was said and answers questions from a small folder that holds the description of our services and reminders by topic. That folder holds only what is needed during a call, because all of it is sent with every question.",
-      ] },
+      ], relatedArticle: { slug: "beleznik-za-google-meet", label: "Related · A note-taker for Google Meet on our own machine" } },
       { title: "Example · A company of ten starts with three folders", flow: ["Make three folders", "One template per folder", "Write down the rules", "Add AI later"], paragraphs: [
         "Take a repair shop with ten employees. Three folders are enough to start: jobs, clients and procedures. Each gets a template with a few properties, for example status, the person responsible and the date of the last change.",
         "There is one rule: a note says where a fact comes from. The quote stays in the invoicing program, and the note holds a link to it and what was agreed. Only once people actually open the notes does it make sense to add an AI assistant, with written rules on what it may read and what it must not change.",
@@ -182,6 +182,72 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
     ],
     sourceLabels: ["Obsidian: how notes are stored", "Obsidian: note properties", "Obsidian: tables built from notes", "Obsidian: links between notes", "Git: about version control", "Syncthing: frequently asked questions"],
+  },
+  "beleznik-za-google-meet": {
+    category: "AI and automation",
+    title: "How did we build a note-taker for Google Meet on an 8 GB graphics card?",
+    description: "A bot joins the call, the transcript runs live and an answer comes at the press of a button. Sound is processed on our own machine, and only text goes to a cloud model.",
+    sections: [
+      { title: "What the note-taker does during a call", flow: ["Send the bot", "Let it into the call", "Follow the transcript", "Press a button"], paragraphs: [
+        "We open the call in Google Meet as usual. We paste the link into the panel and send the bot, which asks to join as a visible participant named “Beležnik”, Serbian for note-taker. At the start we ask the other person: “This call is being transcribed for our notes, is that all right?”",
+        "The transcript then runs in the panel, with the speaker's name and the time. When we need it, we press a button. An answer starts with what the client said, in up to three word-for-word quotes, each with its time. Anything that does not come from the transcript or from our notes is marked PROVERITI, Serbian for “to be checked”.",
+        "Four buttons give fixed kinds of answer, and a fifth takes a question we type ourselves.",
+      ], solutions: [
+        { title: "Questions", detail: "the three next questions for the client, the most important first." },
+        { title: "What to watch", detail: "up to four things: risks, unclear points and contradictions in what the client said." },
+        { title: "Sketch", detail: "a rough solution in six steps at most, marked as an assumption, with the assumptions listed." },
+        { title: "Facts", detail: "up to three checkable facts from the internet, each with its source. The only button that searches the web." },
+      ] },
+      { title: "Why a bot, and why on our own machine", paragraphs: [
+        "A bot in the call does not depend on the device we talk from. In a trial we took the call on a phone and kept the panel open on a laptop. If the bot stops, the call goes on, because Meet does not depend on our tool. We tried that too: we shut the bot down in the middle of a call, and the call continued.",
+        "The bot is run by Vexa, an open-source tool that runs on the same machine. Speech is turned into text by Whisper, a speech recognition model, on that machine's graphics card.",
+      ] },
+      { title: "What leaves the machine, and what does not", paragraphs: [
+        "Two things leave the machine: the call itself, which goes to Google Meet like any other, and the text we send to a cloud model when we press a button.",
+        "So the text of the conversation does reach an outside service. If that is not acceptable either, the answers need a model that runs locally.",
+      ], solutions: [
+        { title: "Sound", detail: "processed on our own graphics card. It does not leave the machine." },
+        { title: "Text", detail: "part of the transcript, our notes and the note on the client go to a cloud model, and only when we press a button. After the call, when we choose to, earlier calls with the same client go too." },
+        { title: "Recording", detail: "stays on disk after the call and is deleted automatically after 30 days." },
+        { title: "Transcript and answers", detail: "stay in the archive on disk until we delete them." },
+        { title: "Panel", detail: "has no sign-in, so it opens only on that machine and from our private network." },
+      ], relatedArticle: { slug: "privatni-ai", label: "Related · Private AI on a computer or in a company" } },
+      { title: "What fits in 8 GB", paragraphs: [
+        "The card is an RTX 4060 with 8 GB of memory. The desktop and open applications already hold about 2.1 GB. The Whisper that runs during a call takes about 2 GB more, so about 4.1 GB is in use before anything else starts.",
+        "After the call we process the whole recording once more, with a second copy of the same model. At full precision that copy did not fit: the run failed because memory ran out. With the model stored in 8 bits it fits. The card then holds 6.6 GB at most, and about 1.6 GB stays free. A recording of 451 seconds was processed in 7 seconds.",
+        "The estimate before building had predicted that full precision would not fit, but we decided only after measuring. We did not measure how much accuracy the shorter format costs, because full precision could not be run under the same conditions.",
+      ] },
+      { title: "Why the transcript is made twice", flow: ["Live text", "End of the call", "Recording processed again", "Final transcript"], paragraphs: [
+        "In the trial call, half of the draft sentences arrived within 1.8 seconds of being spoken, and half of the finished sentences within 4.1 seconds. That is enough to follow a conversation.",
+        "Live accuracy is middling. There were mistakes in the Serbian, and during a silence a sentence appeared that nobody had said: “Hvala što pratite kanal.”, which means “Thanks for following the channel.” Drafts sometimes arrived in Cyrillic, in 11 of 442 reads, so we convert all text to the Latin alphabet.",
+        "So the final transcript is made after the call, by processing the whole recording again. The invented sentence did not appear in it. We write the summary, the architecture proposal and the follow-up email from that transcript. If the second run fails, the live transcript stays in the archive.",
+      ] },
+      { title: "Serbian with English terms", paragraphs: [
+        "In our calls, English technical terms sit in the middle of Serbian sentences. On the same recording we compared the general large-v3 model with a model fine-tuned for Serbian.",
+        "The fine-tuned model gave cleaner Serbian in a few places, but it dropped filler words and parts of sentences. It wrote English terms as they sound, so “deploy-a”, the word deploy with a Serbian ending, became “diploja”. It split the text into passages of about 30 seconds.",
+        "The general model writes English terms as they are spelt and makes small mistakes in the Serbian. Its passages are about 9 seconds long, and a shorter passage means a more exact time next to a quote and a more exact speaker name. We chose the general model. No metric made the decision: we read both transcripts.",
+      ] },
+      { title: "How long an answer takes", paragraphs: [
+        "The answers are written by Claude, a model made by Anthropic. The goal was a first piece of text within 20 seconds. We measured three runs with a prompt of 1,530 words. The middle of the three: the first text after 1.7 seconds, the whole answer after 5.2 seconds.",
+        "The model answers only when we press a button, and writes one answer at a time, so it never speaks up on its own in the middle of a call. We also choose how much of the call it gets: the last five minutes or all of it.",
+        "The rules are the same for every button: no invented facts about products, prices or deadlines, and a sketch of a solution is always marked as an assumption.",
+      ] },
+      { title: "What we fixed before the first client call", paragraphs: [
+        "We went through everything that could spoil the transcript or an answer in the middle of a call. We found 17 things. Each got a fix and a check, by a test or on the running service. The call itself in Meet depends on none of them.",
+        "Three examples:",
+      ], solutions: [
+        { title: "A false end of the call", detail: "two empty replies from the service closed the record while the bot was still in the call. The end now counts only once the service confirms it, or after ten empty replies in a row." },
+        { title: "The bot leaving quietly", detail: "the bot left on its own after 10 minutes of silence, with no message. The limit is now 20 minutes, and a departure we did not ask for leaves a message." },
+        { title: "Transcription stops", detail: "the bot stays in the call but no text arrives. The panel checks for this every 30 seconds and shows a red message." },
+      ] },
+      { title: "Where the limits are", paragraphs: [
+        "One call runs at a time, because there is one card. While the recording is being processed again, we run nothing else on the card.",
+        "On a free Google account a call with three or more participants lasts 60 minutes at most, and the bot counts as a participant. The panel warns us at minute 50. We have not yet tried the cut-off itself, or the new limit of 20 minutes of silence.",
+        "The numbers in this article come from one machine, from trial calls and one recording. Only one person spoke in the trials. We checked quotes from the other speaker, with their times, on a trial transcript with two speakers, and not yet in a real call.",
+        "The tool is for one user, on their own machine. The code, the instructions and the log of trials are public.",
+      ], relatedArticle: { slug: "baza-znanja-u-beleskama", label: "Related · How we put the studio's knowledge into notes" } },
+    ],
+    sourceLabels: ["The note-taker: code, instructions and the log of trials", "Vexa: an open-source meeting bot", "faster-whisper: Whisper with the model stored in 8 bits", "Whisper: a speech recognition model", "Google Meet: how long a call can last"],
   },
   "online-naplata": {
     category: "Payments",
