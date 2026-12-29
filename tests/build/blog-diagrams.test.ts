@@ -56,19 +56,26 @@ describe("system diagrams in articles", () => {
   );
 
   // S-24: a drawing of a real system says that it is real, in place of "made-up example".
-  it.each([["/sr/blog/beleznik-za-google-meet", "Stvaran sistem", "Izmišljen primer"], ["/blog/beleznik-za-google-meet", "A real system", "Made-up example"]])(
+  it.each([
+    ["/sr/blog/beleznik-za-google-meet", "callNotetaker", "Stvaran sistem", "Izmišljen primer"],
+    ["/blog/beleznik-za-google-meet", "callNotetaker", "A real system", "Made-up example"],
+    ["/sr/blog/baza-znanja-u-beleskama", "knowledgeNotes", "Stvaran sistem", "Izmišljen primer"],
+    ["/blog/baza-znanja-u-beleskama", "knowledgeNotes", "A real system", "Made-up example"],
+  ] as const)(
     "r084_a_diagram_of_a_real_system_says_so_and_lists_its_steps %s",
-    async (address, note, madeUp) => {
+    async (address, id, note, madeUp) => {
       const { html, text } = await page(address);
-      expect(html.match(/<figure[^>]*\bsysd\b/g)?.length).toBe(1);
-      expect(text).toContain(note);
-      expect(text).not.toContain(madeUp);
-      for (const step of systems.callNotetaker.steps[address.startsWith("/sr") ? "sr" : "en"]) expect(text).toContain(step);
+      // The page has one diagram. Its caption is read on its own, since an example on the same page may say that it is made up.
+      const figures = html.match(/<figure[^>]*\bsysd\b[\s\S]*?<\/figcaption>/g) ?? [];
+      expect(figures).toHaveLength(1);
+      expect(figures[0]).toContain(note);
+      expect(figures[0]).not.toContain(madeUp);
+      for (const step of systems[id].steps[address.startsWith("/sr") ? "sr" : "en"]) expect(text).toContain(step);
     },
   );
 
   // S-24: only a diagram whose source CONTENT_REVIEW.md records is marked as real.
-  it("r084_only_the_recorded_diagram_is_marked_as_real", () => {
-    expect(all.filter(([, system]) => system.real).map(([id]) => id)).toEqual(["callNotetaker"]);
+  it("r084_only_the_recorded_diagrams_are_marked_as_real", () => {
+    expect(all.filter(([, system]) => system.real).map(([id]) => id).sort()).toEqual(["callNotetaker", "knowledgeNotes"]);
   });
 });

@@ -485,7 +485,11 @@ export const systems = {
       ],
     },
   },
+  // S-24: a drawing of a real system, the owner's notes folder (local, not
+  // public). It shows what PROJECT_ARCHITECTURE.md states; its source is in
+  // CONTENT_REVIEW.md.
   knowledgeNotes: {
+    real: true,
     title: { sr: "Odakle znanje ulazi u beleške i čemu služi", en: "Where knowledge enters the notes and what it is for" },
     summary: {
       sr: "Repozitorijumi, sajt i razgovori pune beleške o projektima, studiju i pozivima. Iz projekata nastaju lekcije, a teme ih povezuju. AI asistent radi po pisanim pravilima, predlaže dopunu beleške klijenta, a sve izmene ulaze u lokalnu istoriju. Iz beleški nastaju ideje za blog i priprema za razgovor.",
@@ -497,7 +501,7 @@ export const systems = {
       { label: { sr: "Beleške", en: "Notes" }, col: 0, row: 1, cols: 3, rows: 2 },
     ],
     nodes: [
-      { id: "repos", col: 0, row: 0, tone: "client", step: 1, label: { sr: "Repozitorijumi", en: "Repositories" }, note: { sr: "opis, stanje, odluke", en: "readme, status, decisions" } },
+      { id: "repos", col: 0, row: 0, tone: "client", step: 1, label: { sr: "Repozitorijumi", en: "Repositories" }, note: { sr: "opis, stanje, dokumentacija", en: "readme, status, docs" } },
       { id: "site", col: 1, row: 0, tone: "client", label: { sr: "Sajt i CV", en: "Website and CV" }, note: { sr: "uloge i tvrdnje", en: "roles and claims" } },
       { id: "calls", col: 2, row: 0, tone: "client", label: { sr: "Razgovori", en: "Calls" }, note: { sr: "zapis po pozivu", en: "a record per call" } },
       { id: "projects", col: 0, row: 1, tone: "data", step: 2, label: { sr: "Projekti", en: "Projects" }, note: { sr: "ista svojstva, izvori", en: "same properties, sources" } },
@@ -508,7 +512,7 @@ export const systems = {
       { id: "topics", col: 1, row: 2, tone: "data", label: { sr: "Teme i alati", en: "Topics and tools" }, note: { sr: "veze između projekata", en: "links between projects" } },
       { id: "clients", col: 2, row: 2, tone: "data", label: { sr: "Beleške klijenata", en: "Client notes" }, note: { sr: "kratke, sa sledećim korakom", en: "short, with a next step" } },
       { id: "assistant", col: 3, row: 2, tone: "app", step: 5, label: { sr: "AI asistent", en: "AI assistant" }, note: { sr: "predlaže, čeka potvrdu", en: "proposes, then waits" } },
-      { id: "ideas", col: 0, row: 3, tone: "ops", label: { sr: "Ideje za blog", en: "Blog ideas" }, note: { sr: "samo iz javnih lekcija", en: "from public lessons only" } },
+      { id: "ideas", col: 0, row: 3, tone: "ops", label: { sr: "Ideje za blog", en: "Blog ideas" }, note: { sr: "ništa bez našeg pregleda", en: "nothing without our review" } },
       { id: "prep", col: 2, row: 3, tone: "ops", step: 6, label: { sr: "Priprema razgovora", en: "Call preparation" }, note: { sr: "jedna strana, sa izvorima", en: "one page, with sources" } },
       { id: "history", col: 3, row: 3, tone: "ops", step: 7, label: { sr: "Istorija izmena", en: "Change history" }, note: { sr: "lokalno, na svaki sat", en: "local, every hour" } },
     ],
@@ -532,8 +536,8 @@ export const systems = {
         "Svaki projekat ima ista svojstva: vrstu, status, vidljivost i tehnologije. Po njima se beleške filtriraju kao tabela.",
         "Lekcija kaže šta se desilo i šta smo naučili, i nosi oznaku da li sme u javnost. Preko teme je povezana sa drugim projektima.",
         "Pravila su običan fajl u istom folderu: bez lozinki i ključeva, beleške poziva se ne menjaju, interno ne izlazi bez potvrde.",
-        "Posle razgovora asistent pročita belešku poziva i predloži dopunu beleške klijenta. Upisuje je tek kad je čovek potvrdi.",
-        "Priprema za sledeći razgovor staje na jednu stranu, a uz svaku tvrdnju stoji beleška iz koje je.",
+        "Posle razgovora asistent na komandu pročita belešku poziva i predloži dopunu beleške klijenta. Upisuje je tek kad je čovek potvrdi.",
+        "Druga komanda priprema sledeći razgovor na jednoj strani, a uz svaku tvrdnju stoji beleška iz koje je.",
         "Sve izmene, naše i asistentove, ulaze u lokalnu istoriju, pa pogrešna izmena može da se vrati.",
       ],
       en: [
@@ -541,8 +545,8 @@ export const systems = {
         "Every project has the same properties: kind, status, visibility and technologies. The notes can be filtered by them, like a table.",
         "A lesson says what happened and what we learned, and is marked as public or not. Its topic connects it to other projects.",
         "The rules are a plain file in the same folder: no passwords or keys, call notes are never changed, internal notes are not made public without approval.",
-        "After a call the assistant reads the call note and proposes an update to the client's note. It writes the change only once a person confirms it.",
-        "Preparation for the next call fits on one page, and every claim names the note it comes from.",
+        "After a call, on a command, the assistant reads the call note and proposes an update to the client's note. It writes the change only once a person confirms it.",
+        "Another command prepares the next call on one page, and every claim names the note it comes from.",
         "Every change, ours and the assistant's, goes into a local history, so a wrong change can be undone.",
       ],
     },
