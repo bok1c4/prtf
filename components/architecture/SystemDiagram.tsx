@@ -71,8 +71,8 @@ export default function SystemDiagram({ id, language }: { id: SystemId; language
     <figure className={`${styles.figure} sysd`} aria-labelledby={`sysd-${id}`}>
       <figcaption id={`sysd-${id}`} className={styles.caption}>
         {say(system.title, language)}
-        {/* R-084, rule 3: an example says that it is made up. */}
-        <span>{sr ? "Izmišljen primer" : "Made-up example"}</span>
+        {/* R-084, rule 3: an example says that it is made up. S-24: a drawing of a real system says that instead. */}
+        <span>{system.real ? (sr ? "Stvaran sistem" : "A real system") : sr ? "Izmišljen primer" : "Made-up example"}</span>
       </figcaption>
       {/* A wide drawing scrolls in its own box on a narrow screen (R-061). */}
       <div className={styles.scroll} tabIndex={0} role="group" aria-label={sr ? "Dijagram, može da se pomera u stranu" : "Diagram, scrolls sideways"}>

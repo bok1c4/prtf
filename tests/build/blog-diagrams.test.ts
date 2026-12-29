@@ -1,5 +1,6 @@
 // R-084 as S-23 adds to it: a system diagram in an article is the same
 // drawing in both languages, and everything it draws is also given as text.
+// S-24: a diagram is a made-up example or a drawing of a real system, and says which.
 import { describe, expect, it } from "vitest";
 import { systems, type SystemDiagram } from "@/data/architecture/systems";
 import { journal } from "@/data/journal";
@@ -53,4 +54,21 @@ describe("system diagrams in articles", () => {
       for (const id of ["monolith", "microservices", "canary"] as const) for (const step of systems[id].steps[language]) expect(text).toContain(step);
     },
   );
+
+  // S-24: a drawing of a real system says that it is real, in place of "made-up example".
+  it.each([["/sr/blog/beleznik-za-google-meet", "Stvaran sistem", "Izmišljen primer"], ["/blog/beleznik-za-google-meet", "A real system", "Made-up example"]])(
+    "r084_a_diagram_of_a_real_system_says_so_and_lists_its_steps %s",
+    async (address, note, madeUp) => {
+      const { html, text } = await page(address);
+      expect(html.match(/<figure[^>]*\bsysd\b/g)?.length).toBe(1);
+      expect(text).toContain(note);
+      expect(text).not.toContain(madeUp);
+      for (const step of systems.callNotetaker.steps[address.startsWith("/sr") ? "sr" : "en"]) expect(text).toContain(step);
+    },
+  );
+
+  // S-24: only a diagram whose source CONTENT_REVIEW.md records is marked as real.
+  it("r084_only_the_recorded_diagram_is_marked_as_real", () => {
+    expect(all.filter(([, system]) => system.real).map(([id]) => id)).toEqual(["callNotetaker"]);
+  });
 });
