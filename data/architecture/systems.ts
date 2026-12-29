@@ -13,6 +13,8 @@ export type SystemZone = { label: Text; col: number; row: number; cols: number; 
 /** `route`: h and v bend in the gap between the two boxes; hv leaves sideways and arrives from above or below; vh the reverse. `s` and `e` move the two ends along their sides. */
 export type SystemEdge = { from: string; to: string; flow: Flow; label?: Text; route?: "h" | "v" | "hv" | "vh"; s?: number; e?: number };
 export type SystemDiagram = {
+  /** S-24: a drawing of a real system of the owner's, not a made-up example. Its source is recorded in CONTENT_REVIEW.md. */
+  real?: true;
   title: Text;
   summary: Text;
   cols: number;
@@ -542,6 +544,59 @@ export const systems = {
         "After a call the assistant reads the call note and proposes an update to the client's note. It writes the change only once a person confirms it.",
         "Preparation for the next call fits on one page, and every claim names the note it comes from.",
         "Every change, ours and the assistant's, goes into a local history, so a wrong change can be undone.",
+      ],
+    },
+  },
+  // S-24: a drawing of a real system, the owner's call note-taker (public
+  // repository bok1c4/second-brain). Its source is in CONTENT_REVIEW.md.
+  callNotetaker: {
+    real: true,
+    title: { sr: "Put jednog razgovora kroz beležnik", en: "One call's path through the note-taker" },
+    summary: {
+      sr: "Bot ulazi u Google Meet poziv i šalje zvuk Whisper-u na istoj mašini. Servis čita transkript i prikazuje ga u panelu, a na dugme šalje tekst modelu u oblaku. Posle razgovora snimak se obrađuje još jednom u konačan zapis. Osim samog poziva i tog teksta, sve ostaje na našoj mašini.",
+      en: "A bot joins the Google Meet call and sends the audio to Whisper on the same machine. The service reads the transcript and shows it in the panel, and at the press of a button it sends text to a cloud model. After the call the recording is processed once more into the final transcript. Apart from the call itself and that text, everything stays on our machine.",
+    },
+    cols: 4,
+    rows: 3,
+    zones: [
+      { label: { sr: "Naša mašina", en: "Our machine" }, col: 0, row: 1, cols: 3, rows: 2 },
+    ],
+    nodes: [
+      { id: "meet", col: 1, row: 0, tone: "client", label: "Google Meet", note: { sr: "mi i sagovornik", en: "us and the client" } },
+      { id: "model", col: 2, row: 0, tone: "edge", step: 4, label: { sr: "Model u oblaku", en: "Cloud model" }, note: { sr: "Claude, samo tekst", en: "Claude, text only" } },
+      { id: "whisper", col: 0, row: 1, tone: "app", step: 2, label: { sr: "Whisper uživo", en: "Live Whisper" }, note: { sr: "govor u tekst, na kartici", en: "speech to text, on the card" } },
+      { id: "bot", col: 1, row: 1, tone: "app", step: 1, label: { sr: "Bot u pozivu", en: "Bot in the call" }, note: { sr: "Vexa, vidljiv učesnik", en: "Vexa, a visible participant" } },
+      { id: "service", col: 2, row: 1, tone: "app", step: 3, label: { sr: "Servis beležnika", en: "Note-taker service" }, note: { sr: "transkript, arhiva, pravila", en: "transcript, archive, rules" } },
+      { id: "panel", col: 3, row: 1, tone: "client", label: "Panel", note: { sr: "preko privatne mreže", en: "over our private network" } },
+      { id: "recording", col: 1, row: 2, tone: "data", step: 5, label: { sr: "Snimak razgovora", en: "Call recording" }, note: { sr: "briše se posle 30 dana", en: "deleted after 30 days" } },
+      { id: "second", col: 2, row: 2, tone: "ops", step: 6, label: { sr: "Druga obrada", en: "Second pass" }, note: { sr: "ceo snimak, posle poziva", en: "whole recording, afterwards" } },
+    ],
+    edges: [
+      { from: "meet", to: "bot", flow: "data", label: { sr: "poziv", en: "call" } },
+      { from: "bot", to: "whisper", flow: "data", label: { sr: "zvuk, tekst", en: "audio, text" } },
+      { from: "bot", to: "service", flow: "data", label: { sr: "transkript", en: "transcript" } },
+      { from: "service", to: "panel", flow: "data" },
+      { from: "service", to: "model", flow: "request", label: { sr: "na dugme", en: "on a button" } },
+      { from: "bot", to: "recording", flow: "data", label: { sr: "snimak", en: "recording" } },
+      { from: "recording", to: "second", flow: "data" },
+      { from: "second", to: "service", flow: "data", s: -34, e: -34, label: { sr: "konačan zapis", en: "final transcript" } },
+    ],
+    steps: {
+      sr: [
+        "Bot traži ulazak u poziv kao vidljiv učesnik. Pokreće ga Vexa na našoj mašini, a kvar bota ne prekida poziv.",
+        "Zvuk poziva ide Whisper-u na grafičkoj kartici iste mašine, a nazad stiže tekst.",
+        "Servis čita transkript na svake dve sekunde i prikazuje ga u panelu, koji otvaramo sa telefona ili laptopa preko privatne mreže.",
+        "Kad pritisnemo dugme, servis šalje modelu u oblaku pravila, naše beleške i deo transkripta. Osim samog poziva, to je jedino što napušta mašinu.",
+        "Posle razgovora servis preuzima snimak. Čuva ga na disku 30 dana, a zatim ga briše.",
+        "Ceo snimak se obrađuje još jednom. Iz tog konačnog zapisa nastaju rezime, predlog arhitekture i imejl posle razgovora.",
+      ],
+      en: [
+        "The bot asks to join the call as a visible participant. Vexa starts it on our machine, and a fault in the bot does not end the call.",
+        "The call's audio goes to Whisper on the same machine's graphics card, and text comes back.",
+        "The service reads the transcript every two seconds and shows it in the panel, which we open from a phone or a laptop over our private network.",
+        "When we press a button, the service sends the rules, our notes and part of the transcript to a cloud model. Apart from the call itself, that is the only thing that leaves the machine.",
+        "After the call the service takes the recording. It keeps it on disk for 30 days and then deletes it.",
+        "The whole recording is processed once more. The summary, the architecture proposal and the follow-up email are written from that final transcript.",
       ],
     },
   },

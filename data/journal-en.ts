@@ -198,9 +198,9 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
         { title: "Sketch", detail: "a rough solution in at most six steps, marked as an assumption, with its assumptions listed." },
         { title: "Facts", detail: "up to three verifiable facts from the internet, each with its source. The only button that searches the web." },
       ] },
-      { title: "Why a bot, and why on our own machine", paragraphs: [
+      { title: "Why a bot, and why on our own machine", systems: ["callNotetaker"], paragraphs: [
         "A bot in the call does not depend on the device we are calling from. In a test we took the call on a phone and kept the panel open on a laptop. If the bot stops, the call goes on, because Meet does not depend on our tool. We tested that too: we shut the bot down in the middle of a call, and the call continued.",
-        "The bot is started by Vexa, an open-source tool running on the same machine. Speech is turned into text by Whisper, a speech recognition model, on that machine's graphics card.",
+        "The bot is started by Vexa, an open-source tool running on the same machine. Speech is turned into text by Whisper, a speech recognition model, on that machine's graphics card. The diagram shows the path of one call: what runs on our machine and what runs outside it.",
       ] },
       { title: "What leaves the machine, and what does not", paragraphs: [
         "Two things leave the machine: the call itself, which goes to Google Meet like any other call, and the text we send to a cloud model when we press a button.",

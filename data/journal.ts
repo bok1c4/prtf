@@ -273,9 +273,9 @@ export const journal: Article[] = [
         { title: "Skica", detail: "gruba skica rešenja u najviše šest koraka, označena kao pretpostavka, sa nabrojanim pretpostavkama." },
         { title: "Činjenice", detail: "do tri proverljive činjenice sa interneta, svaka sa izvorom. Jedino dugme koje pretražuje internet." },
       ] },
-      { title: "Zašto bot, i zašto na našoj mašini", paragraphs: [
+      { title: "Zašto bot, i zašto na našoj mašini", systems: ["callNotetaker"], paragraphs: [
         "Bot u pozivu ne zavisi od uređaja sa kog razgovaramo. U probi smo razgovor vodili sa telefona, a panel držali otvoren na laptopu. Ako bot stane, razgovor ide dalje, jer Meet ne zavisi od našeg alata. I to smo probali: bota smo ugasili usred poziva, a poziv se nastavio.",
-        "Bota pokreće Vexa, alat otvorenog koda koji radi na istoj mašini. Govor u tekst pretvara Whisper, model za prepoznavanje govora, na grafičkoj kartici te mašine.",
+        "Bota pokreće Vexa, alat otvorenog koda koji radi na istoj mašini. Govor u tekst pretvara Whisper, model za prepoznavanje govora, na grafičkoj kartici te mašine. Dijagram pokazuje put jednog razgovora: šta radi na našoj mašini, a šta van nje.",
       ] },
       { title: "Šta odlazi sa mašine, a šta ne", paragraphs: [
         "Sa mašine odlaze dve stvari: sam poziv, koji ide na Google Meet kao i svaki drugi, i tekst koji pošaljemo modelu u oblaku kad pritisnemo dugme.",
