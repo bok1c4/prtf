@@ -36,7 +36,7 @@ const content = {
   },
   en: {
     title: "Six notes as one table",
-    intro: "Every note has the same properties. Pick a status or a technology and only the matching notes stay.",
+    intro: "Every note has the same properties. Pick a status or a technology and only the matching notes remain.",
     status: "Status",
     technology: "Technology",
     all: "All",
