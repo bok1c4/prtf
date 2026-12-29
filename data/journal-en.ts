@@ -127,7 +127,7 @@ const copy: Record<string, Pick<Article, "category" | "title" | "description" | 
       ] },
       { title: "What is in the notebook", systems: ["knowledgeNotes"], paragraphs: [
         "We use Obsidian, a program that keeps notes as Markdown files in a folder on disk. Any text editor can open those files, so the notes do not depend on one program.",
-        "The folder has a few parts: projects, the topics and tools that connect them, the studio, client calls, and the short reference notes we need during a call. The diagram shows the same arrangement in a made-up example.",
+        "The folder has a few parts: projects, the topics and tools that connect them, the studio, client calls, and the short reference notes we need during a call. The diagram shows that arrangement: where knowledge comes in, how it is connected and what it is used for.",
       ] },
       { title: "One note per project, the same properties", notesFilter: true, paragraphs: [
         "Every project has a note with the same properties at the top: category, type, status, repository visibility and technologies. A larger project also gets a set of notes: what it looks like, its architecture and what we took away from it.",

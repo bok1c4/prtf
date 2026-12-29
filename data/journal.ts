@@ -194,7 +194,7 @@ export const journal: Article[] = [
       ] },
       { title: "Šta je u beležnici", systems: ["knowledgeNotes"], paragraphs: [
         "Koristimo Obsidian, program koji beleške čuva kao Markdown fajlove u folderu na disku. Te fajlove otvara bilo koji uređivač teksta, pa beleške ne zavise od jednog programa.",
-        "Folder ima nekoliko celina: projekte, teme i alate koji ih povezuju, studio, razgovore sa klijentima i kratko znanje koje nam treba tokom razgovora. Dijagram pokazuje isti raspored na izmišljenom primeru.",
+        "Folder ima nekoliko celina: projekte, teme i alate koji ih povezuju, studio, razgovore sa klijentima i kratko znanje koje nam treba tokom razgovora. Dijagram pokazuje taj raspored: odakle znanje ulazi, kako se povezuje i čemu služi.",
       ] },
       { title: "Jedna beleška po projektu, ista svojstva", notesFilter: true, paragraphs: [
         "Svaki projekat ima belešku sa istim svojstvima na vrhu: kategorija, tip, status, vidljivost repozitorijuma i tehnologije. Veći projekat dobija i sekciju: kako izgleda, arhitekturu i šta smo iz njega izdvojili.",
