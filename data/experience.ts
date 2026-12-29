@@ -39,7 +39,7 @@ export const roles: Role[] = [
     title: "AI Trainer, Software Engineering (contract)",
     company: "micro1",
     period: "Dec 2026 – Present",
-    meta: "Remote",
+    meta: "United States · Remote",
     highlights: micro1Work,
     note: "Contract work; details limited by agreement.",
   },
@@ -47,7 +47,7 @@ export const roles: Role[] = [
     title: "Software Developer (B2B contract)",
     company: "Fairphone",
     period: "2025 – Present",
-    meta: "Contracted via KIBNET, Belgrade",
+    meta: "Amsterdam, North Holland, Netherlands · Remote · Contracted via KIBNET",
     summary:
       "Python · Odoo · PostgreSQL · OWL · GitLab. Odoo module development, maintenance and delivery.",
     highlights: fairphoneWork,
