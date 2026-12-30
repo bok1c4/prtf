@@ -2,7 +2,7 @@
 
 ## 2026-12-30
 
-- CV, English full-stack version and the four Serbian versions with odoo-copilot, at the owner's request: the same correction as in the entry below, so every one of them separates what is built from what is only designed.
+- CV, English full-stack and web versions and the four Serbian versions with odoo-copilot, at the owner's request: the same correction as in the entry below, so every one of them separates what is built from what is only designed.
 - CV, English main and backend versions, at the owner's request: the odoo-copilot entry says what is built and what is only designed. It read as if the MCP server, the chat app and the import repair existed; in the workspace they are open tasks (T-11, T-13 and T-12). "over MCP" left the title, and Starlette, MCP and Next.js left the entry's stack, for the same reason.
 - Blog, English only: the two diagrams marked as real systems were proofread, at the owner's request. In the note-taker's diagram "on a button" becomes "on button press", "on the card" becomes "on our GPU", the title reads "The path of one call through the note-taker", and the summary and two steps read more naturally. In the knowledge notes' diagram "Call notes" becomes "Call records" and two steps follow the article's wording ("on a single page, with the source note next to every claim"), "readme" becomes "README", the assistant's box says "proposes, awaits approval", and the title, the summary and three more steps read more naturally. The nine made-up diagrams were read and are unchanged. No statement is added or removed, and the Serbian text is unchanged.
 

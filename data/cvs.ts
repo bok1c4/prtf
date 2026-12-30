@@ -367,10 +367,10 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "odoo-copilot: chat app for an Odoo agent",
-        rest: "· Next.js, React, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        title: "odoo-copilot: Odoo agent, writes only on approval",
+        rest: "· Python · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Designed as a static Next.js app on Vercel that holds no secret, keeps the conversation in React state only and renders record text only as React text nodes; the person approves each change the agent prepares before anything is written. Spec and design approved; built task by task, tests first.",
+          "Built so far, in Python: the agent, change proposals, the approval step and the audit log; a change is written only after the person approves it. Designed, not built yet: the chat app, a static Next.js app that holds no secret, keeps the conversation in React state only and renders record text only as React text nodes.",
         ],
       },
       {
