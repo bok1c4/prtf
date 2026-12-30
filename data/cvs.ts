@@ -108,10 +108,10 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
-        rest: "· Python, Starlette, MCP, Next.js · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        title: "odoo-copilot: Odoo agent, writes only on approval",
+        rest: "· Python · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "Answers plain-language questions from a demo Odoo instance's live data, prepares changes the person approves before anything is written, and repairs import files Odoo refuses; it reaches Odoo through its own MCP server, usable by any MCP client, and records every action in an audit log. Brief, spec and design approved; built task by task, tests first.",
+          "Built so far: the agent that reads a demo Odoo instance's data, change proposals, the approval step and the audit log; a change is written only after the person approves it. Designed, not built yet: the MCP server, the chat app and the repair of import files Odoo refuses. Built task by task, tests first.",
         ],
         after: { label: "Next in the same workspace:", text: "doc-intake (PDFs and scans to structured data and draft Odoo records through a human review queue, with published accuracy; brief approved) · incident-agent (an agent that investigates faults injected into the platform from its metrics, logs and traces; brief in draft)." },
       },
@@ -238,10 +238,10 @@ export const cvs: Cv[] = [
         ],
       },
       {
-        title: "odoo-copilot: Odoo agent over MCP, writes only on approval",
-        rest: "· Python, Starlette, MCP · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        title: "odoo-copilot: Odoo agent, writes only on approval",
+        rest: "· Python · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "One Python service holds the agent, an MCP server any MCP client can use, the approval step and a 30-day audit log; a change reaches the demo Odoo instance only after the person approves it. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake (documents to draft Odoo records through a review queue) and incident-agent (fault investigation from metrics, logs and traces).",
+          "One Python service. Built so far: change proposals, the approval step and the audit log; a change is written only after the person approves it. Designed, not built yet: the MCP server and the chat app. Built task by task, tests first. Next in the same workspace: doc-intake (documents to draft Odoo records through a review queue) and incident-agent (fault investigation from metrics, logs and traces).",
         ],
       },
       {
