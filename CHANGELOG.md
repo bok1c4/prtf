@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30
+
+- Blog, English only: the two diagrams marked as real systems were proofread, at the owner's request. In the note-taker's diagram "on a button" becomes "on button press", "on the card" becomes "on our GPU", the title reads "The path of one call through the note-taker", and the summary and two steps read more naturally. In the knowledge notes' diagram "Call notes" becomes "Call records" and two steps follow the article's wording ("on a single page, with the source note next to every claim"), "readme" becomes "README", the assistant's box says "proposes, awaits approval", and the title, the summary and three more steps read more naturally. The nine made-up diagrams were read and are unchanged. No statement is added or removed, and the Serbian text is unchanged.
+
 ## 2026-12-29
 
 - Blog: the diagram of the knowledge notes article is marked as a real system, asked for by the owner. Its caption now reads "Stvaran sistem" / "A real system", and the article no longer says that the diagram is a made-up example (spec amendment S-25, approved by the owner on 2026-12-29). Checked against the notes folder the same day, which changed three things: blog ideas are not "from public lessons only" (the list collects ideas from the lesson notes and none is published without the owner's review), the repositories' box says "readme, status, docs", and the two steps on calls say that they are commands. The six notes of the example under the next section stay made up and say so.
