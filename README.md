@@ -1,4 +1,8 @@
-# Boris Nikolić, portfolio
+# prtf
+
+Source of bok1c4.com: a terminal-style portfolio, exported as static files. Next.js 15, React 19, TypeScript.
+
+`web` · `Next.js 15` `React 19` `TypeScript` · [![site](https://github.com/bok1c4/prtf/actions/workflows/site.yml/badge.svg)](https://github.com/bok1c4/prtf/actions/workflows/site.yml) · [bok1c4.com](https://bok1c4.com)
 
 The personal site of Boris Nikolić, software engineering consultant and founder of Kibnet: [bok1c4.com](https://bok1c4.com). It holds a short introduction, a blog, a project archive and CVs, in English and Serbian.
 
