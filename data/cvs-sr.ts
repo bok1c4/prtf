@@ -50,8 +50,8 @@ const admin = "Izradio administraciju prodavnice u Next.js-u i TypeScript-u za p
 const events = "Go servis šalje nove porudžbine i izmene proizvoda administraciji u realnom vremenu preko WebSocket-a. PostgreSQL sa Prisma i GORM alatima.";
 const repo = "github.com/bok1c4/portfolio-workspace";
 const project = (title: string, rest: string, ...bullets: string[]): CvProject => ({ title, rest, bullets });
-const copilot = project("odoo-copilot: Odoo agent sa odobravanjem izmena", `· Python, Starlette, MCP, Next.js · U izradi · ${repo}`,
-  "Agent čita podatke iz probne Odoo instance, priprema izmene za ljudsko odobrenje i ispravlja odbijene uvozne fajlove. MCP servis beleži radnje u evidenciji.");
+const copilot = project("odoo-copilot: Odoo agent sa odobravanjem izmena", `· Python · U izradi · ${repo}`,
+  "Napravljeno: agent koji čita podatke iz probne Odoo instance, predlozi izmena, ljudsko odobrenje i evidencija radnji. Osmišljeno, još nije napravljeno: MCP server, aplikacija za razgovor i popravka odbijenih uvoznih fajlova.");
 const platform = project("platform: zajednička infrastruktura", `· Python, Go, TypeScript · Delovi u produkciji · ${repo}`,
   "CI blokira izdanje ako testovi ili evaluacije padnu. Railway pokreće izdanje nakon tih provera. Cloudflare AI Gateway i D1 ograničavaju upotrebu, a OpenTelemetry šalje tragove, metrike i logove u Grafana Cloud.");
 const insight = project("Insightify: analiza veb-sajta uz AI", "· Privatna aplikacija, javni servisi · Next.js, Go, NestJS, OpenAI · website-scraper, Message-Queue",

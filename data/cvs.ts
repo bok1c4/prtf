@@ -297,10 +297,10 @@ export const cvs: Cv[] = [
     projects: [
       studioAssistant,
       {
-        title: "odoo-copilot: Odoo agent with a chat app",
-        rest: "· Python, Starlette, MCP, Next.js, TypeScript · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
+        title: "odoo-copilot: Odoo agent, writes only on approval",
+        rest: "· Python · In build · github.com/bok1c4/portfolio-workspace (odoo-copilot folder)",
         bullets: [
-          "A Python service (the agent, an MCP server, approvals and an audit log) and a static Next.js chat app on Vercel: ask questions of a demo Odoo instance, approve each change before it is written, and get refused import files back repaired. Brief, spec and design approved; built task by task, tests first. Next in the same workspace: doc-intake and incident-agent.",
+          "Built so far, in one Python service: the agent that reads a demo Odoo instance's data, change proposals, the approval step and the audit log; a change is written only after the person approves it. Designed, not built yet: the MCP server, the Next.js chat app and the repair of import files Odoo refuses. Built task by task, tests first. Next in the same workspace: doc-intake and incident-agent.",
         ],
       },
       {
