@@ -15,7 +15,7 @@ import { projectEvidence } from "@/data/project-evidence";
 import { readMeasurements } from "@/lib/metrics";
 import { history } from "@/lib/workspace/evals";
 import { isProject } from "@/lib/workspace/projects";
-import { documentFile, githubUrl, PROJECTS, repositoryBySlug, siteData } from "@/lib/workspace/site-data";
+import { documentFile, githubUrl, PROJECTS, repositoryBySlug, repositoryPurpose, siteData } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
@@ -28,9 +28,10 @@ type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
+  const repo = repositoryBySlug(project);
   return pageMetadata({
-    title: repositoryBySlug(project)?.name ?? project,
-    description: (isProject(project) && siteData().purposes[project]) || undefined,
+    title: repo?.name ?? project,
+    description: (isProject(project) ? siteData().purposes[project] : repo && repositoryPurpose(repo)) || undefined,
     path: `/projects/${project}`,
     language: "en",
     translated: localizedProjects.some(([slug]) => slug === project),

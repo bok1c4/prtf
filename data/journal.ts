@@ -640,7 +640,7 @@ export const journal: Article[] = [
       { label: "OWASP ASVS", url: "https://owasp.org/projects/asvs/" },
       { label: "PostgreSQL: čitanje plana upita", url: "https://www.postgresql.org/docs/current/using-explain.html" },
     ],
-    project: { label: "Primeri objavljenih evaluacija", href: "/projects/evals/evals" },
+    project: { label: "Primeri objavljenih evaluacija", href: "/projects/ask-boris/evals" },
   },
   {
     slug: "od-brenda-do-objave",

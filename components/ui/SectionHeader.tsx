@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Prompt line + markdown-style heading for a pane. */
+/** The heading of a page's first pane, which is the page's main heading, and its lede. */
 export default function SectionHeader({
   id,
   title,
@@ -16,9 +16,9 @@ export default function SectionHeader({
 }) {
   return (
     <div className={cn("mb-6 max-w-[72ch]", className)}>
-      <h2 id={id} className="font-display text-3xl text-ink">
+      <h1 id={id} className="font-display text-3xl text-ink">
         {title}
-      </h2>
+      </h1>
       {lede && <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{lede}</p>}
     </div>
   );

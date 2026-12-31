@@ -33,7 +33,7 @@ function firstSection(readme: string): string | null {
 }
 
 /** The first paragraph of a section: its text up to the first blank line or block. */
-function firstParagraph(body: string): string {
+export function firstParagraph(body: string): string {
   const lines: string[] = [];
   for (const line of body.split("\n")) {
     if (line.trim() === "") {

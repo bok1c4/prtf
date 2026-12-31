@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31
+
+- Blog: the link "Primeri objavljenih evaluacija" / "Examples of published evaluations" at the end of the article `provera-pre-produkcije` led to `/projects/evals/evals`, an address the published site does not have: the results repository holds runs of ask-boris only, so the page exists in the test build and not in the real one. It now leads to `/projects/ask-boris/evals`, the runs the article counts. Found in a review of the live site that the owner asked for.
+- Page descriptions (R-086), from the same review: 186 pages showed the site's description, and a link's preview showed the site's title and address for them: the documents of the projects and of `shared/`, the other repositories and their files, and the eval results. Each now builds its own with `pageMetadata`. A document is described by its own first sentence, or by its title and file when that sentence is too short to say what the page is; a repository by the purpose its page shows; a list of results by its lede; a run by its outcome as the list states it. No text was written for a document.
+- Main heading, asked for by the owner after the same review: on 74 pages (projects, eval results and privacy) the page's title was a level-two heading and the page had none of level one. The title of a page's first pane (`components/ui/SectionHeader.tsx`) is now the main heading and looks as before. No requirement of the spec names heading levels.
+
 ## 2026-12-30
 
 - CV, English full-stack and web versions and the four Serbian versions with odoo-copilot, at the owner's request: the same correction as in the entry below, so every one of them separates what is built from what is only designed.
