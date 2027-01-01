@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DocumentView from "@/components/workspace/DocumentView";
-import { documentAt, documentsOf, documentTitle } from "@/lib/workspace/site-data";
+import { pageMetadata } from "@/lib/seo";
+import { documentAt, documentsOf, documentSummary, documentTitle } from "@/lib/workspace/site-data";
 
 export const dynamicParams = false;
 
@@ -14,7 +15,7 @@ type Props = { params: Promise<{ name: string[] }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
   const doc = documentAt(`/system/docs/${name.join("/")}`);
-  return doc ? { title: documentTitle(doc), alternates: { canonical: doc.address } } : {};
+  return doc ? pageMetadata({ title: documentTitle(doc), description: documentSummary(doc), path: doc.address, language: "en", translated: false }) : {};
 }
 
 /** R-009, R-015: a shared document, or the workspace's README, as a page. */

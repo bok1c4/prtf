@@ -4,6 +4,7 @@ import Container from "@/components/ui/Container";
 import Pane from "@/components/ui/Pane";
 import SectionHeader from "@/components/ui/SectionHeader";
 import SmartLink from "@/components/ui/SmartLink";
+import { pageMetadata } from "@/lib/seo";
 import { isProject } from "@/lib/workspace/projects";
 import { disclosures, githubUrl } from "@/lib/workspace/site-data";
 import { commitUrl, history, projectsWithEvals, reasonWords, share, VERDICT_WORDS, when, type Row } from "@/lib/workspace/evals";
@@ -19,8 +20,14 @@ type Props = { params: Promise<{ project: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project } = await params;
-  return { title: `${project}: eval results`, alternates: { canonical: `/projects/${project}/evals` } };
+  return pageMetadata({ title: `${project}: eval results`, description: lede(project), path: `/projects/${project}/evals`, language: "en", translated: false });
 }
+
+/** What the page shows, under its heading and as its description (R-086). */
+const lede = (project: string) =>
+  project === "evals"
+    ? "Every published measurement of a judge against the owner's labels, newest first, as measured."
+    : "Every published run of this project's eval set, newest first, as measured: failed runs and runs that did not finish are listed like any other.";
 
 const link = "text-gb-aqua underline underline-offset-2";
 
@@ -69,11 +76,7 @@ export default async function EvalHistoryPage({ params }: Props) {
           path={`~/workspace/${project}`}
           command="ls evals"
           title={`${project}: eval results`}
-          lede={
-            judges
-              ? "Every published measurement of a judge against the owner's labels, newest first, as measured."
-              : "Every published run of this project's eval set, newest first, as measured: failed runs and runs that did not finish are listed like any other."
-          }
+          lede={lede(project)}
         />
         <p className="text-[13px]">
           <SmartLink href={`/projects/${project}`} className={link}>

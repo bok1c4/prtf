@@ -6,8 +6,9 @@ import { join } from "node:path";
 import { readManifest, reposDir, workspaceDir, type Manifest } from "@/lib/build/manifest";
 import { listDocuments, readDocument, readStatusFile, type Document } from "./documents";
 import { REPOSITORY_URL, registerIds, renderMarkdown } from "./markdown";
-import { PROJECTS, readPurposes, type Project } from "./projects";
+import { firstSentence, PROJECTS, readPurposes, type Project } from "./projects";
 import { listRepositories, readRepositoryFile, repositoryAddress, type Repository } from "./repositories";
+import { firstParagraph, plainText, repositoryParts } from "./repository-page";
 import { readStatus, type Status } from "./status";
 
 type Data = {
@@ -62,6 +63,22 @@ export function documentTitle(doc: Document): string {
   const text = readDocument(siteData().root, siteData().documents, doc.file);
   // A title is shown as plain text, so the backticks of code in it are dropped.
   return text.match(/^# (.+)$/m)?.[1]?.replace(/`/g, "").trim() ?? doc.file.split("/").pop()!.replace(/\.md$/, "");
+}
+
+/**
+ * What a page of a file says about itself (R-086): the file's own first
+ * sentence, or, when that is too short to say what the page is, its title
+ * and where the file is. Nothing is written for the file.
+ */
+function summary(text: string, title: string, where: string): string {
+  const sentence = firstSentence(plainText(firstParagraph(text.replace(/^# .+$/m, ""))));
+  if (sentence.length < 40) return `${title}. The file ${where}, whole and as written.`;
+  return sentence.length <= 200 ? sentence : `${sentence.slice(0, 200).replace(/\s+\S*$/, "")}…`;
+}
+
+export function documentSummary(doc: Document): string {
+  const text = readDocument(siteData().root, siteData().documents, doc.file);
+  return summary(text, documentTitle(doc), `${doc.file} of the portfolio workspace`);
 }
 
 export function renderDocument(doc: Document): string {
@@ -152,6 +169,15 @@ export function repositoryText(repo: Repository, file: string): string {
 /** The file's first level-one heading, or its name. */
 export function repositoryFileTitle(repo: Repository, file: string): string {
   return repositoryText(repo, file).match(/^# (.+)$/m)?.[1]?.trim() ?? file.split("/").pop()!.replace(/\.md$/, "");
+}
+
+export function repositoryFileSummary(repo: Repository, file: string): string {
+  return summary(repositoryText(repo, file), repositoryFileTitle(repo, file), `${file} of the repository ${repo.name}`);
+}
+
+/** The purpose a repository's page shows under its name, or undefined (R-077 as S-10 changes it). */
+export function repositoryPurpose(repo: Repository): string | undefined {
+  return repositoryParts(repositoryText(repo, "README.md")).purpose ?? undefined;
 }
 
 /**
